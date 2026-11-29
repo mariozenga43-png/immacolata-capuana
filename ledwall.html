@@ -9,6 +9,10 @@
 <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
 <link rel="preconnect" href="https://crmobnweejiepmsbteme.supabase.co" crossorigin>
 <link rel="preload" href="Logo immacolata tondo 2.png" as="image">
+<link rel="preload" href="locandina-izzo.jpg" as="image">
+<link rel="preload" href="locandina-ddm.jpg" as="image">
+<link rel="preload" href="locandina-babbo-natale.jpg" as="image">
+<link rel="preload" href="qr-babbo-natale.png" as="image">
 
 <!-- Tailwind CSS -->
 <script src="https://cdn.tailwindcss.com"></script>
@@ -149,6 +153,7 @@ html, body {
 .gpu-layer {
   transform: translateZ(0);
   backface-visibility: hidden;
+  will-change: opacity, transform;
 }
 
 .text-glow-gold {
@@ -156,7 +161,7 @@ html, body {
 }
 
 .text-glow-red {
-  text-shadow: 0 0 18px rgba(230, 57, 70, 0.9), 0 0 36px rgba(230, 57, 70, 0.5);
+  text-shadow: 0 0 18px rgba(230, 57, 70, 0.95), 0 0 40px rgba(230, 57, 70, 0.7);
 }
 
 .glass-welcome {
@@ -316,10 +321,30 @@ html, body {
 }
 
 /* ========================================================================= */
-/* COUNTDOWN LANCIO OSPITI (15 SECONDI -> LOCANDINA DEDICATA)                */
+/* COUNTDOWN LANCIO OSPITI (15s + EFFETTO SPECIALE FINALE ULTIMI 5 SECONDI)  */
 /* ========================================================================= */
 .countdown-backdrop {
   background: radial-gradient(circle at 50% 45%, #4d1110 0%, #1d0707 58%, #070202 100%);
+  transition: background 0.5s ease;
+}
+
+.countdown-backdrop.final-five-mode {
+  background: radial-gradient(circle at 50% 48%, #8f1419 0%, #3d080a 52%, #090102 100%);
+}
+
+.countdown-backdrop.final-five-mode .pino-beam-blue {
+  background: conic-gradient(from 150deg at 30% 0%, transparent 0deg, rgba(230, 57, 70, 0.65) 24deg, transparent 52deg);
+  animation-duration: 3.2s;
+}
+
+.countdown-backdrop.final-five-mode .pino-beam-gold {
+  background: conic-gradient(from 170deg at 70% 0%, transparent 0deg, rgba(255, 215, 0, 0.72) 24deg, transparent 52deg);
+  animation-duration: 3.6s;
+}
+
+.countdown-backdrop.final-five-mode .gala-aura-ring {
+  animation-duration: 4s;
+  border-color: rgba(255, 215, 0, 0.95);
 }
 
 .artist-gold-title {
@@ -334,8 +359,46 @@ html, body {
   100% { transform: scale(1.0); opacity: 0.96; }
 }
 
+@keyframes finalFiveSlam {
+  0% { transform: scale(1.42); filter: brightness(1.4); }
+  55% { transform: scale(0.96); filter: brightness(1.05); }
+  100% { transform: scale(1.0); filter: brightness(1); }
+}
+
+@keyframes shockwaveBurst {
+  0% { transform: scale(0.85); opacity: 0.95; border-width: 6px; }
+  100% { transform: scale(2.15); opacity: 0; border-width: 1px; }
+}
+
+@keyframes borderClimaxPulse {
+  0%, 100% { border-color: rgba(255, 215, 0, 0.95); box-shadow: inset 0 0 40px rgba(230, 57, 70, 0.65); }
+  50% { border-color: rgba(230, 57, 70, 1); box-shadow: inset 0 0 75px rgba(255, 215, 0, 0.55); }
+}
+
 .countdown-beat {
   animation: pulseBeat 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.countdown-final-slam {
+  animation: finalFiveSlam 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.shockwave-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 6px solid #FFD700;
+  box-shadow: 0 0 35px rgba(255, 215, 0, 0.9), inset 0 0 25px rgba(230, 57, 70, 0.8);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.shockwave-active {
+  animation: shockwaveBurst 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.final-frame-glow {
+  animation: borderClimaxPulse 0.8s ease-in-out infinite;
 }
 </style>
 </head>
@@ -379,6 +442,9 @@ html, body {
     <div id="autoplay-warning" class="hidden absolute top-3 left-1/2 -translate-x-1/2 z-[60] bg-festive-red text-white border-2 border-festive-yellow px-4 py-2 rounded-xl text-xs font-bold shadow-2xl text-center">
       Safari ha bloccato l'avvio automatico (controlla Risparmio Energetico Mac o clicca sullo schermo).
     </div>
+
+    <!-- Flash dorato di transizione finale allo 0 -->
+    <div id="countdown-flash" class="pointer-events-none absolute inset-0 z-[58] opacity-0 transition-opacity duration-300" style="background: radial-gradient(circle, #ffffff 0%, #FFE875 55%, #E63946 100%);"></div>
 
     <!-- ========================================================= -->
     <!-- MODALITÀ 1: SCHERMATA PRINCIPALE DI GALA (DEFAULT)        -->
@@ -477,7 +543,7 @@ html, body {
     <!-- ========================================================= -->
     <!-- MODALITÀ 3: VISUAL MODERNO B&N + FRASI PINO DANIELE       -->
     <!-- ========================================================= -->
-    <div id="show-pino" class="hidden absolute inset-0 z-50 bg-black flex items-center justify-center overflow-hidden">
+    <div id="show-pino" class="opacity-0 pointer-events-none gpu-layer absolute inset-0 z-0 bg-black flex items-center justify-center overflow-hidden">
       
       <img id="pino-photo-a" src="pino00001.jpg" alt="Pino Daniele" class="pino-layer opacity-100" style="object-position: center 25%;">
       <img id="pino-photo-b" src="" alt="Pino Daniele" class="pino-layer opacity-0" style="object-position: center 25%;">
@@ -505,14 +571,20 @@ html, body {
 
     </div>
 
-    <!-- MODALITÀ 4: LOCANDINA FISSA BIAGIO IZZO (Area 2x2m) -->
-    <div id="show-izzo" class="hidden absolute inset-0 z-50 bg-black flex items-center justify-center">
-      <img src="locandina-izzo.jpg" alt="Spettacolo Biagio Izzo" class="w-full h-full object-contain">
+    <!-- ========================================================= -->
+    <!-- MODALITÀ 4: LOCANDINA FISSA BIAGIO IZZO (PRE-DECODIFICATA)-->
+    <!-- ========================================================= -->
+    <div id="show-izzo" class="opacity-0 pointer-events-none gpu-layer absolute inset-0 z-0 bg-black flex items-center justify-center overflow-hidden">
+      <img src="locandina-izzo.jpg" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover scale-110 blur-xl brightness-50 pointer-events-none">
+      <img id="img-locandina-izzo" src="locandina-izzo.jpg" alt="Spettacolo Biagio Izzo" class="relative z-10 w-full h-full object-contain block">
     </div>
 
-    <!-- MODALITÀ 5: LOCANDINA FISSA DDM (Area 2x2m) -->
-    <div id="show-ddm" class="hidden absolute inset-0 z-50 bg-black flex items-center justify-center">
-      <img src="locandina-ddm.jpg" alt="Live Show DJ Set DDM" class="w-full h-full object-contain">
+    <!-- ========================================================= -->
+    <!-- MODALITÀ 5: LOCANDINA FISSA DDM (PRE-DECODIFICATA)        -->
+    <!-- ========================================================= -->
+    <div id="show-ddm" class="opacity-0 pointer-events-none gpu-layer absolute inset-0 z-0 bg-black flex items-center justify-center overflow-hidden">
+      <img src="locandina-ddm.jpg" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover scale-110 blur-xl brightness-50 pointer-events-none">
+      <img id="img-locandina-ddm" src="locandina-ddm.jpg" alt="Live Show DJ Set DDM" class="relative z-10 w-full h-full object-contain block">
     </div>
 
     <!-- ========================================================= -->
@@ -525,16 +597,16 @@ html, body {
     <!-- ========================================================= -->
     <!-- MODALITÀ 7: QR CODE GIGANTE 2x2M INSTAGRAM VILLAGGIO      -->
     <!-- ========================================================= -->
-    <div id="show-babbo-qr" class="hidden absolute inset-0 z-50 bg-white flex items-center justify-center p-4">
-      <img src="qr-babbo-natale.png" alt="QR Code Instagram Villaggio di Babbo Natale" class="w-full h-full object-contain block">
+    <div id="show-babbo-qr" class="opacity-0 pointer-events-none gpu-layer absolute inset-0 z-0 bg-white flex items-center justify-center p-4">
+      <img id="img-babbo-qr" src="qr-babbo-natale.png" alt="QR Code Instagram Villaggio di Babbo Natale" class="w-full h-full object-contain block">
     </div>
 
     <!-- ========================================================= -->
     <!-- MODALITÀ 8: LOCANDINA VILLAGGIO DI BABBO NATALE (2x2m)    -->
     <!-- ========================================================= -->
-    <div id="show-babbo-locandina" class="hidden absolute inset-0 z-50 bg-black flex items-center justify-center overflow-hidden">
+    <div id="show-babbo-locandina" class="opacity-0 pointer-events-none gpu-layer absolute inset-0 z-0 bg-black flex items-center justify-center overflow-hidden">
       <img src="locandina-babbo-natale.jpg" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover scale-110 blur-xl brightness-50 pointer-events-none">
-      <img src="locandina-babbo-natale.jpg" alt="Locandina Villaggio di Babbo Natale" class="relative z-10 h-full w-auto max-w-full object-contain shadow-[0_0_45px_rgba(0,0,0,0.95)] border-x-2 border-festive-yellow/60 block">
+      <img id="img-babbo-locandina" src="locandina-babbo-natale.jpg" alt="Locandina Villaggio di Babbo Natale" class="relative z-10 h-full w-auto max-w-full object-contain shadow-[0_0_45px_rgba(0,0,0,0.95)] border-x-2 border-festive-yellow/60 block">
     </div>
 
     <!-- ========================================================= -->
@@ -550,11 +622,12 @@ html, body {
     <!-- ========================================================= -->
     <!-- MODALITÀ 10: COUNTDOWN 15s -> PASSA ALLA LOCANDINA REALE  -->
     <!-- ========================================================= -->
-    <div id="show-countdown" class="hidden absolute inset-0 z-50 countdown-backdrop flex flex-col items-center justify-between px-6 py-7 text-center overflow-hidden">
-      <div class="pino-beam-blue opacity-70"></div>
-      <div class="pino-beam-gold opacity-80"></div>
+    <div id="show-countdown" class="opacity-0 pointer-events-none gpu-layer absolute inset-0 z-0 countdown-backdrop flex flex-col items-center justify-between px-6 py-7 text-center overflow-hidden">
+      <div class="pino-beam-blue opacity-75"></div>
+      <div class="pino-beam-gold opacity-85"></div>
+      <div id="countdown-sparks-container" class="absolute inset-0 pointer-events-none"></div>
       <div class="absolute inset-0 shadow-[inset_0_0_95px_rgba(0,0,0,0.92)] pointer-events-none"></div>
-      <div class="absolute inset-4 rounded-[2rem] border-2 border-festive-yellow/45 pointer-events-none"></div>
+      <div id="countdown-inner-frame" class="absolute inset-4 rounded-[2rem] border-2 border-festive-yellow/45 pointer-events-none"></div>
 
       <!-- Intestazione superiore pulita -->
       <div class="relative z-10 flex flex-col items-center mt-1">
@@ -571,12 +644,18 @@ html, body {
         </span>
       </div>
 
-      <!-- Cerchio Countdown 15 -> 0 -->
-      <div class="relative z-10 flex items-center justify-center my-auto">
+      <!-- Cerchio Countdown 15 -> 0 con onde d'urto negli ultimi 5 secondi -->
+      <div class="relative z-10 flex flex-col items-center justify-center my-auto">
+        <div id="countdown-final-badge" class="opacity-0 transition-opacity duration-300 mb-3 bg-festive-red border-2 border-festive-yellow text-white font-title tracking-[0.28em] text-lg md:text-xl px-5 py-1 rounded-full shadow-[0_0_25px_rgba(230,57,70,0.9)] uppercase">
+          ★ Ultimi Secondi ★
+        </div>
+
         <div class="relative w-56 h-56 md:w-64 md:h-64 flex items-center justify-center">
+          <div id="countdown-shockwave-1" class="shockwave-ring"></div>
+          <div id="countdown-shockwave-2" class="shockwave-ring"></div>
           <div class="absolute inset-0 rounded-full border-2 border-dashed border-festive-yellow/55 gala-aura-ring"></div>
           <svg viewBox="0 0 220 220" class="w-full h-full -rotate-90 drop-shadow-[0_0_32px_rgba(255,215,0,0.55)]">
-            <circle cx="110" cy="110" r="94" fill="rgba(0,0,0,0.72)" stroke="rgba(255,215,0,0.22)" stroke-width="12"></circle>
+            <circle cx="110" cy="110" r="94" fill="rgba(0,0,0,0.76)" stroke="rgba(255,215,0,0.22)" stroke-width="12"></circle>
             <circle id="countdown-ring-progress" cx="110" cy="110" r="94" fill="none" stroke="#FFD700" stroke-width="12" stroke-linecap="round" stroke-dasharray="590.62" stroke-dashoffset="0" style="transition: stroke-dashoffset 0.92s linear, stroke 0.3s ease;"></circle>
           </svg>
           <span id="countdown-number" class="absolute font-title text-8xl md:text-9xl text-festive-yellow text-glow-gold leading-none select-none">
@@ -630,6 +709,26 @@ const SUPABASE_ANON_KEY = 'sb_publishable_0h_Hv7yY6XMyI6-nQusLfw_EGv4I1TO';
 
 const { createClient } = supabase;
 const _supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+// =========================================================================
+// PRE-DECODIFICA GPU DI TUTTE LE LOCANDINE (ZERO SCATTI ALLA COMPARSA)
+// =========================================================================
+function predecodificaLocandine() {
+  const ids = [
+    'img-locandina-izzo',
+    'img-locandina-ddm',
+    'img-babbo-locandina',
+    'img-babbo-qr',
+    'pino-photo-a'
+  ];
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && typeof el.decode === 'function') {
+      el.decode().catch(() => {});
+    }
+  });
+}
+window.addEventListener('DOMContentLoaded', predecodificaLocandine);
 
 // =========================================================================
 // CONFIGURAZIONE ELENCO SPONSOR A ROTAZIONE (SCAMBIO ZERO-RITARDO)
@@ -767,8 +866,12 @@ let pinoIndex = 0;
 let pinoInterval = null;
 let livelloAttivo = 'a';
 let countdownInterval = null;
+let shockwaveToggle = false;
 
 let ultimoComandoRicevuto = null;
+let ultimoTimestampComando = 0;
+let bloccoCountdownFinoA = 0;
+let richiestaSeq = 0;
 let modalitaCorrente = 'principale';
 let photoList = [];
 let currentIndex = 0;
@@ -972,32 +1075,67 @@ setInterval(() => {
 });
 
 // =========================================================================
-// COUNTDOWN LANCIO OSPITI (15 SECONDI -> PASSA SUBITO ALLA LOCANDINA REALE)
+// COUNTDOWN LANCIO OSPITI (15s + FINALE SPECIALE 5s -> LOCANDINA FLUIDA)
 // =========================================================================
 const CONFIG_COUNTDOWN_OSPITI = {
   countdown_izzo: {
     titolo: 'BIAGIO IZZO',
     sottotitolo: 'CABARET & LIVE SHOW',
-    targetMod: 'izzo' // Mostra locandina-izzo.jpg
+    targetMod: 'izzo'
   },
   countdown_ddm: {
     titolo: 'DJ SET DDM',
     sottotitolo: 'LIVE SHOW',
-    targetMod: 'ddm' // Mostra locandina-ddm.jpg
+    targetMod: 'ddm'
   },
   countdown_pino: {
     titolo: 'PINO DANIELE',
     sottotitolo: 'TRIBUTE LIVE',
-    targetMod: 'pino' // Mostra slideshow 15 foto + frasi storiche
+    targetMod: 'pino'
   }
 };
 
+function attivaOndaUrtoFinale() {
+  shockwaveToggle = !shockwaveToggle;
+  const wave = document.getElementById(shockwaveToggle ? 'countdown-shockwave-1' : 'countdown-shockwave-2');
+  if (!wave) return;
+  wave.classList.remove('shockwave-active');
+  void wave.offsetWidth;
+  wave.classList.add('shockwave-active');
+}
+
+function resetStileCountdown() {
+  const box = document.getElementById('show-countdown');
+  const frame = document.getElementById('countdown-inner-frame');
+  const badge = document.getElementById('countdown-final-badge');
+  const numEl = document.getElementById('countdown-number');
+  const ringEl = document.getElementById('countdown-ring-progress');
+
+  if (box) box.classList.remove('final-five-mode');
+  if (frame) frame.classList.remove('final-frame-glow');
+  if (badge) badge.classList.add('opacity-0');
+  if (numEl) {
+    numEl.classList.remove('text-festive-red', 'text-glow-red', 'countdown-final-slam', 'countdown-beat');
+    numEl.classList.add('text-festive-yellow', 'text-glow-gold');
+  }
+  if (ringEl) {
+    ringEl.style.stroke = '#FFD700';
+    ringEl.style.strokeDashoffset = '0';
+  }
+}
+
 function avviaCountdownOspite(mod) {
+  predecodificaLocandine();
+  resetStileCountdown();
+
   const cfg = CONFIG_COUNTDOWN_OSPITI[mod] || CONFIG_COUNTDOWN_OSPITI.countdown_izzo;
   const titoloEl = document.getElementById('countdown-artist-name');
   const subEl = document.getElementById('countdown-artist-sub');
   const numEl = document.getElementById('countdown-number');
   const ringEl = document.getElementById('countdown-ring-progress');
+  const boxEl = document.getElementById('show-countdown');
+  const frameEl = document.getElementById('countdown-inner-frame');
+  const badgeEl = document.getElementById('countdown-final-badge');
 
   const durataTotale = 15;
   const circonferenza = 590.62;
@@ -1007,19 +1145,34 @@ function avviaCountdownOspite(mod) {
   if (subEl) subEl.textContent = cfg.sottotitolo;
 
   function aggiornaGrafica(sec) {
+    const isFinalFive = sec <= 5 && sec > 0;
+
+    if (boxEl) boxEl.classList.toggle('final-five-mode', sec <= 5);
+    if (frameEl) frameEl.classList.toggle('final-frame-glow', sec <= 5);
+    if (badgeEl) {
+      if (sec <= 5) {
+        badgeEl.classList.remove('opacity-0');
+      } else {
+        badgeEl.classList.add('opacity-0');
+      }
+    }
+
     if (numEl) {
       numEl.textContent = sec;
-      numEl.classList.remove('countdown-beat');
+      numEl.classList.remove('countdown-beat', 'countdown-final-slam');
       void numEl.offsetWidth;
-      numEl.classList.add('countdown-beat');
 
       if (sec <= 5) {
         numEl.classList.remove('text-festive-yellow', 'text-glow-gold');
-        numEl.classList.add('text-festive-red', 'text-glow-red');
+        numEl.classList.add('text-festive-red', 'text-glow-red', 'countdown-final-slam');
       } else {
         numEl.classList.remove('text-festive-red', 'text-glow-red');
-        numEl.classList.add('text-festive-yellow', 'text-glow-gold');
+        numEl.classList.add('text-festive-yellow', 'text-glow-gold', 'countdown-beat');
       }
+    }
+
+    if (isFinalFive) {
+      attivaOndaUrtoFinale();
     }
 
     if (ringEl) {
@@ -1041,33 +1194,66 @@ function avviaCountdownOspite(mod) {
       clearInterval(countdownInterval);
       countdownInterval = null;
 
-      // Passa istantaneamente alla locandina/slideshow dedicato già presente su GitHub
+      // Imposta subito i blocchi anti-rimbalzo prima della transizione
+      const tsFine = Date.now() + 50;
+      const nuovoComando = `${cfg.targetMod}|${tsFine}`;
+      ultimoComandoRicevuto = nuovoComando;
+      ultimoTimestampComando = tsFine;
+      bloccoCountdownFinoA = Date.now() + 3000;
+      richiestaSeq++;
+
+      // Flash scenografico di palco mentre la locandina entra subito sotto senza scatti
+      const flashEl = document.getElementById('countdown-flash');
+      if (flashEl) {
+        flashEl.style.opacity = '0.92';
+      }
+
       setTimeout(() => {
-        const nuovoComando = `${cfg.targetMod}|${Date.now()}`;
-        ultimoComandoRicevuto = nuovoComando;
         modalitaCorrente = cfg.targetMod;
         applicaModalita(cfg.targetMod);
+
+        if (flashEl) {
+          requestAnimationFrame(() => {
+            flashEl.style.opacity = '0';
+          });
+        }
 
         _supabase
           .from('regia_ledwall')
           .update({ modalita: nuovoComando })
           .eq('id', 1)
           .then(() => {});
-      }, 280);
+      }, 140);
     }
   }, 1000);
 }
 
 function gestisciComandoRegia(rawMod) {
     if (!rawMod || rawMod === ultimoComandoRicevuto) return;
-    ultimoComandoRicevuto = rawMod;
 
-    const mod = rawMod.split('|')[0];
+    const parti = rawMod.split('|');
+    const mod = parti[0];
+    const ts = parti[1] ? parseInt(parti[1], 10) : 0;
+
+    // Scarta qualsiasi risposta di rete vecchia (previene il ritorno temporaneo al countdown)
+    if (ts && ultimoTimestampComando && ts < ultimoTimestampComando) {
+        return;
+    }
+
+    // Se il countdown è appena terminato localmente, ignora eventuali echi tardivi di countdown_*
+    if (mod.startsWith('countdown_') && Date.now() < bloccoCountdownFinoA) {
+        return;
+    }
+
+    ultimoComandoRicevuto = rawMod;
+    if (ts) ultimoTimestampComando = ts;
+
     modalitaCorrente = mod;
     applicaModalita(mod);
 }
 
 async function controllaRegia() {
+    const seqCorrente = ++richiestaSeq;
     try {
         const { data, error } = await _supabase
             .from('regia_ledwall')
@@ -1076,12 +1262,24 @@ async function controllaRegia() {
             .single();
 
         if (error) throw error;
+        if (seqCorrente !== richiestaSeq) return;
 
         if (data && data.modalita) {
             gestisciComandoRegia(data.modalita);
         }
     } catch (err) {
         console.error('Errore lettura regia:', err);
+    }
+}
+
+function impostaLivelloGpu(el, attivo) {
+    if (!el) return;
+    if (attivo) {
+        el.classList.remove('opacity-0', 'pointer-events-none', 'z-0');
+        el.classList.add('opacity-100', 'z-50');
+    } else {
+        el.classList.add('opacity-0', 'pointer-events-none', 'z-0');
+        el.classList.remove('opacity-100', 'z-50');
     }
 }
 
@@ -1139,47 +1337,44 @@ function applicaModalita(mod) {
     showPrincipale.classList.add('hidden');
     topBarLive.classList.add('hidden');
     ledwallContainer.classList.add('hidden');
-    showPino.classList.add('hidden');
-    showIzzo.classList.add('hidden');
-    showDdm.classList.add('hidden');
-    showBabboVideo.classList.add('opacity-0', 'pointer-events-none', 'z-0');
-    showBabboVideo.classList.remove('z-50', 'opacity-100');
-    showBabboQr.classList.add('hidden');
-    showBabboLocandina.classList.add('hidden');
-    showBccVideo.classList.add('opacity-0', 'pointer-events-none', 'z-0');
-    showBccVideo.classList.remove('z-50', 'opacity-100');
-    showCountdown.classList.add('hidden');
+
+    impostaLivelloGpu(showPino, false);
+    impostaLivelloGpu(showIzzo, false);
+    impostaLivelloGpu(showDdm, false);
+    impostaLivelloGpu(showBabboVideo, false);
+    impostaLivelloGpu(showBabboQr, false);
+    impostaLivelloGpu(showBabboLocandina, false);
+    impostaLivelloGpu(showBccVideo, false);
+    impostaLivelloGpu(showCountdown, false);
 
     if (mod === 'live') {
         topBarLive.classList.remove('hidden');
         ledwallContainer.classList.remove('hidden');
         fetchPhotosForLedwall();
     } else if (mod === 'pino') {
-        showPino.classList.remove('hidden');
+        impostaLivelloGpu(showPino, true);
         avviaSlideshowPino();
     } else if (mod === 'izzo') {
-        showIzzo.classList.remove('hidden');
+        impostaLivelloGpu(showIzzo, true);
     } else if (mod === 'ddm') {
-        showDdm.classList.remove('hidden');
+        impostaLivelloGpu(showDdm, true);
     } else if (mod === 'countdown_izzo' || mod === 'countdown_ddm' || mod === 'countdown_pino') {
-        showCountdown.classList.remove('hidden');
+        impostaLivelloGpu(showCountdown, true);
         avviaCountdownOspite(mod);
     } else if (mod === 'babbo_video') {
-        showBabboVideo.classList.remove('opacity-0', 'pointer-events-none', 'z-0');
-        showBabboVideo.classList.add('z-50', 'opacity-100');
+        impostaLivelloGpu(showBabboVideo, true);
         avviaVideo(videoPlayer, true);
     } else if (mod === 'babbo_qr') {
-        showBabboQr.classList.remove('hidden');
+        impostaLivelloGpu(showBabboQr, true);
     } else if (mod === 'babbo_locandina') {
-        showBabboLocandina.classList.remove('hidden');
+        impostaLivelloGpu(showBabboLocandina, true);
     } else if (mod === 'bcc_video_1' || mod === 'bcc_video_2' || mod === 'bcc_video_3' || mod === 'bcc_video') {
         let idx = 0;
         if (mod === 'bcc_video_2') idx = 1;
         if (mod === 'bcc_video_3') idx = 2;
 
         const targetPlayer = bccPlayers[idx];
-        showBccVideo.classList.remove('opacity-0', 'pointer-events-none', 'z-0');
-        showBccVideo.classList.add('z-50', 'opacity-100');
+        impostaLivelloGpu(showBccVideo, true);
         if (targetPlayer) {
             targetPlayer.classList.remove('opacity-0', 'pointer-events-none');
             targetPlayer.classList.add('opacity-100');
@@ -1348,7 +1543,7 @@ controllaRegia();
 setInterval(controllaRegia, 800);
 setInterval(fetchPhotosForLedwall, 4000);
 
-// NEVE ANIMATA + PARTICELLE DORATE CONCERTO
+// NEVE ANIMATA + PARTICELLE DORATE CONCERTO & COUNTDOWN
 window.addEventListener('load', () => {
     const centerArea = document.getElementById('center-video-area');
     const snowCount = 25; 
@@ -1386,6 +1581,23 @@ window.addEventListener('load', () => {
         sparksFragment.appendChild(spark);
     }
     sparksContainer.appendChild(sparksFragment);
+
+    const cdSparksContainer = document.getElementById('countdown-sparks-container');
+    if (cdSparksContainer) {
+        const cdFragment = document.createDocumentFragment();
+        for (let i = 0; i < 24; i++) {
+            const spark = document.createElement('div');
+            spark.classList.add('pino-spark');
+            const size = (Math.random() * 7 + 3) + 'px';
+            spark.style.width = size;
+            spark.style.height = size;
+            spark.style.left = (Math.random() * 94 + 3) + '%';
+            spark.style.animationDuration = (Math.random() * 4.5 + 3) + 's';
+            spark.style.animationDelay = (Math.random() * 4) + 's';
+            cdFragment.appendChild(spark);
+        }
+        cdSparksContainer.appendChild(cdFragment);
+    }
 });
 </script>
 </body>
