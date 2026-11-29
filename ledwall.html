@@ -352,6 +352,11 @@ html, body {
   <!-- ========================================================= -->
   <main id="center-video-area">
 
+    <!-- Avviso visibile SOLO se Safari/macOS (es. Risparmio Energetico) blocca l'autoplay -->
+    <div id="autoplay-warning" class="hidden absolute top-3 left-1/2 -translate-x-1/2 z-[60] bg-festive-red text-white border-2 border-festive-yellow px-4 py-2 rounded-xl text-xs font-bold shadow-2xl text-center">
+      Safari ha bloccato l'avvio automatico (controlla Risparmio Energetico Mac o clicca sullo schermo).
+    </div>
+
     <!-- ========================================================= -->
     <!-- MODALITÀ 1: SCHERMATA PRINCIPALE DI GALA (DEFAULT)        -->
     <!-- ========================================================= -->
@@ -490,7 +495,7 @@ html, body {
     <!-- ========================================================= -->
     <!-- MODALITÀ 6: VIDEO SPOILER VILLAGGIO DI BABBO NATALE       -->
     <!-- ========================================================= -->
-    <div id="show-babbo-video" class="hidden absolute inset-0 z-50 bg-black flex items-center justify-center">
+    <div id="show-babbo-video" class="opacity-0 pointer-events-none absolute inset-0 z-0 bg-black flex items-center justify-center">
       <video id="babbo-spoiler-player" src="spoiler-babbo-natale.mp4" class="gpu-layer w-full h-full object-contain" playsinline webkit-playsinline loop preload="auto"></video>
     </div>
 
@@ -512,11 +517,11 @@ html, body {
     <!-- ========================================================= -->
     <!-- MODALITÀ 9: 3 VIDEO SPOT MAIN SPONSOR BCC (SENZA AUDIO)   -->
     <!-- ========================================================= -->
-    <div id="show-bcc-video" class="hidden absolute inset-0 z-50 bg-white flex items-center justify-center overflow-hidden">
+    <div id="show-bcc-video" class="opacity-0 pointer-events-none absolute inset-0 z-0 bg-white flex items-center justify-center overflow-hidden">
       <canvas id="bcc-ambient-canvas" width="24" height="24" class="gpu-layer absolute inset-0 w-full h-full object-cover scale-125 blur-xl opacity-95 pointer-events-none"></canvas>
-      <video id="bcc-player-1" src="spot-bcc-1.mp4" class="hidden gpu-layer relative z-10 w-full h-full object-contain" muted playsinline webkit-playsinline loop preload="auto"></video>
-      <video id="bcc-player-2" src="spot-bcc-2.mp4" class="hidden gpu-layer relative z-10 w-full h-full object-contain" muted playsinline webkit-playsinline loop preload="auto"></video>
-      <video id="bcc-player-3" src="spot-bcc-3.mp4" class="hidden gpu-layer relative z-10 w-full h-full object-contain" muted playsinline webkit-playsinline loop preload="auto"></video>
+      <video id="bcc-player-1" src="spot-bcc-1.mp4" class="opacity-0 pointer-events-none gpu-layer absolute inset-0 z-10 w-full h-full object-contain" autoplay muted playsinline webkit-playsinline loop preload="auto"></video>
+      <video id="bcc-player-2" src="spot-bcc-2.mp4" class="opacity-0 pointer-events-none gpu-layer absolute inset-0 z-10 w-full h-full object-contain" autoplay muted playsinline webkit-playsinline loop preload="auto"></video>
+      <video id="bcc-player-3" src="spot-bcc-3.mp4" class="opacity-0 pointer-events-none gpu-layer absolute inset-0 z-10 w-full h-full object-contain" autoplay muted playsinline webkit-playsinline loop preload="auto"></video>
     </div>
 
   </main>
@@ -701,7 +706,7 @@ let currentIndex = 0;
 let slideshowInterval = null;
 
 // =========================================================================
-// GESTIONE VIDEO ZERO-CLICK DA REGIA REMOTA
+// GESTIONE VIDEO ZERO-CLICK SU SAFARI (SBLOCCO FOTOGRAMMA 0 & WEBKIT)
 // =========================================================================
 let activeBccVideo = null;
 let ambientTimer = null;
@@ -709,7 +714,19 @@ let videoAttivoCorrente = null;
 let audioAttivoCorrente = false;
 const bccVideoIds = ['bcc-player-1', 'bcc-player-2', 'bcc-player-3'];
 
-// Verifica subito se esiste spot-bcc-1.mp4 o spot-bcc.mp4 senza attendere 404 al play
+// Imposta defaultMuted = true su tutti e 3 i player BCC al caricamento
+bccVideoIds.forEach(id => {
+    const v = document.getElementById(id);
+    if (!v) return;
+    v.defaultMuted = true;
+    v.muted = true;
+    v.volume = 0;
+    v.setAttribute('muted', '');
+    v.setAttribute('playsinline', '');
+    v.setAttribute('webkit-playsinline', '');
+});
+
+// Verifica subito se esiste spot-bcc-1.mp4 o spot-bcc.mp4
 (async function verificaSorgenteBcc1() {
     const bcc1 = document.getElementById('bcc-player-1');
     if (!bcc1) return;
@@ -717,6 +734,8 @@ const bccVideoIds = ['bcc-player-1', 'bcc-player-2', 'bcc-player-3'];
         if (!bcc1.dataset.fb) {
             bcc1.dataset.fb = '1';
             bcc1.src = 'spot-bcc.mp4';
+            bcc1.defaultMuted = true;
+            bcc1.muted = true;
             bcc1.load();
         }
     };
@@ -725,10 +744,32 @@ const bccVideoIds = ['bcc-player-1', 'bcc-player-2', 'bcc-player-3'];
         if (!res.ok && !bcc1.dataset.fb) {
             bcc1.dataset.fb = '1';
             bcc1.src = 'spot-bcc.mp4';
+            bcc1.defaultMuted = true;
+            bcc1.muted = true;
             bcc1.load();
         }
     } catch (e) {}
 })();
+
+// Appena la pagina carica, mette in pausa i 3 player BCC dopo aver decodificato il primo frame
+window.addEventListener('DOMContentLoaded', () => {
+    bccVideoIds.forEach(id => {
+        const v = document.getElementById(id);
+        if (!v) return;
+        v.defaultMuted = true;
+        v.muted = true;
+        v.volume = 0;
+        const p = v.play();
+        if (p !== undefined) {
+            p.then(() => {
+                if (v.dataset.attivo !== '1') {
+                    v.pause();
+                    try { v.currentTime = 0.06; } catch (e) {}
+                }
+            }).catch(() => {});
+        }
+    });
+});
 
 function avviaSfondoAmbientale(videoEl) {
     activeBccVideo = videoEl;
@@ -755,14 +796,40 @@ function fermaSfondoAmbientale() {
     }
 }
 
+function nascondiAvvisoAutoplay() {
+    const warn = document.getElementById('autoplay-warning');
+    if (warn) warn.classList.add('hidden');
+}
+
+function mostraAvvisoAutoplay() {
+    const warn = document.getElementById('autoplay-warning');
+    if (warn) warn.classList.remove('hidden');
+}
+
 function eseguiPlayImmediato(player, conAudio) {
     if (!player || player.dataset.attivo !== '1') return;
 
     if (!conAudio) {
+        player.defaultMuted = true;
         player.muted = true;
         player.volume = 0;
+        player.setAttribute('muted', '');
+
+        // Salta il frame 0.00 dove alcuni MP4 restano bloccati in Safari
+        if (player.currentTime < 0.04) {
+            try { player.currentTime = 0.06; } catch (e) {}
+        }
+
         const p = player.play();
-        if (p !== undefined) p.catch(() => {});
+        if (p !== undefined) {
+            p.then(() => {
+                nascondiAvvisoAutoplay();
+            }).catch(err => {
+                if (err && err.name === 'NotAllowedError') {
+                    mostraAvvisoAutoplay();
+                }
+            });
+        }
         return;
     }
 
@@ -771,18 +838,25 @@ function eseguiPlayImmediato(player, conAudio) {
     const p = player.play();
     if (p !== undefined) {
         p.then(() => {
+            nascondiAvvisoAutoplay();
             player.muted = false;
             player.volume = 1.0;
         }).catch(() => {
+            player.defaultMuted = true;
             player.muted = true;
             player.play().then(() => {
+                nascondiAvvisoAutoplay();
                 setTimeout(() => {
                     if (player.dataset.attivo === '1') {
                         player.muted = false;
                         player.volume = 1.0;
                     }
                 }, 80);
-            }).catch(() => {});
+            }).catch(err => {
+                if (err && err.name === 'NotAllowedError') {
+                    mostraAvvisoAutoplay();
+                }
+            });
         });
     }
 }
@@ -793,20 +867,22 @@ function avviaVideo(player, conAudio = true) {
     audioAttivoCorrente = conAudio;
     player.dataset.attivo = '1';
 
-    try { player.currentTime = 0; } catch (e) {}
-    if (player.readyState === 0) {
-        try { player.load(); } catch (e) {}
-    }
+    try { player.currentTime = 0.06; } catch (e) {}
 
-    // 1. Tentativo sincrono immediato
     eseguiPlayImmediato(player, conAudio);
 
-    // 2. Tentativo al frame grafico successivo (dopo il ricalcolo layout di Safari)
     requestAnimationFrame(() => {
         eseguiPlayImmediato(player, conAudio);
     });
 
-    // 3. Riprova automatica appena Safari carica il primo fotogramma
+    // Secondo impulso dopo 250ms per sbloccare eventuali MP4 fermi sul primo keyframe
+    setTimeout(() => {
+        if (player.dataset.attivo === '1' && (player.paused || player.currentTime <= 0.07)) {
+            try { player.currentTime = 0.1; } catch (e) {}
+            eseguiPlayImmediato(player, conAudio);
+        }
+    }, 250);
+
     const onPronto = () => {
         if (player.dataset.attivo === '1' && player.paused) {
             eseguiPlayImmediato(player, conAudio);
@@ -816,7 +892,7 @@ function avviaVideo(player, conAudio = true) {
     player.addEventListener('canplay', onPronto, { once: true });
 }
 
-// Watchdog continuo: se un video attivo è in pausa, lo avvia subito senza bisogno di clic
+// Watchdog continuo ogni 250ms
 setInterval(() => {
     if (videoAttivoCorrente && videoAttivoCorrente.dataset.attivo === '1' && videoAttivoCorrente.paused) {
         eseguiPlayImmediato(videoAttivoCorrente, audioAttivoCorrente);
@@ -825,6 +901,7 @@ setInterval(() => {
 
 ['pointerdown', 'click', 'keydown', 'touchstart'].forEach(evt => {
     document.addEventListener(evt, () => {
+        nascondiAvvisoAutoplay();
         if (videoAttivoCorrente && videoAttivoCorrente.dataset.attivo === '1') {
             eseguiPlayImmediato(videoAttivoCorrente, audioAttivoCorrente);
         }
@@ -883,20 +960,23 @@ function applicaModalita(mod) {
 
     fermaSfondoAmbientale();
     videoAttivoCorrente = null;
+    nascondiAvvisoAutoplay();
 
     if (videoPlayer) {
         videoPlayer.dataset.attivo = '0';
         videoPlayer.pause();
-        try { videoPlayer.currentTime = 0; } catch (e) {}
+        try { videoPlayer.currentTime = 0.06; } catch (e) {}
     }
     bccPlayers.forEach(p => {
         if (p) {
             p.dataset.attivo = '0';
+            p.defaultMuted = true;
             p.muted = true;
             p.volume = 0;
             p.pause();
-            p.classList.add('hidden');
-            try { p.currentTime = 0; } catch (e) {}
+            p.classList.add('opacity-0', 'pointer-events-none');
+            p.classList.remove('opacity-100');
+            try { p.currentTime = 0.06; } catch (e) {}
         }
     });
 
@@ -906,10 +986,12 @@ function applicaModalita(mod) {
     showPino.classList.add('hidden');
     showIzzo.classList.add('hidden');
     showDdm.classList.add('hidden');
-    showBabboVideo.classList.add('hidden');
+    showBabboVideo.classList.add('opacity-0', 'pointer-events-none', 'z-0');
+    showBabboVideo.classList.remove('z-50', 'opacity-100');
     showBabboQr.classList.add('hidden');
     showBabboLocandina.classList.add('hidden');
-    showBccVideo.classList.add('hidden');
+    showBccVideo.classList.add('opacity-0', 'pointer-events-none', 'z-0');
+    showBccVideo.classList.remove('z-50', 'opacity-100');
 
     if (mod === 'live') {
         topBarLive.classList.remove('hidden');
@@ -923,8 +1005,8 @@ function applicaModalita(mod) {
     } else if (mod === 'ddm') {
         showDdm.classList.remove('hidden');
     } else if (mod === 'babbo_video') {
-        showBabboVideo.classList.remove('hidden');
-        void showBabboVideo.offsetWidth;
+        showBabboVideo.classList.remove('opacity-0', 'pointer-events-none', 'z-0');
+        showBabboVideo.classList.add('z-50', 'opacity-100');
         avviaVideo(videoPlayer, true);
     } else if (mod === 'babbo_qr') {
         showBabboQr.classList.remove('hidden');
@@ -936,10 +1018,11 @@ function applicaModalita(mod) {
         if (mod === 'bcc_video_3') idx = 2;
 
         const targetPlayer = bccPlayers[idx];
-        showBccVideo.classList.remove('hidden');
+        showBccVideo.classList.remove('opacity-0', 'pointer-events-none', 'z-0');
+        showBccVideo.classList.add('z-50', 'opacity-100');
         if (targetPlayer) {
-            targetPlayer.classList.remove('hidden');
-            void showBccVideo.offsetWidth;
+            targetPlayer.classList.remove('opacity-0', 'pointer-events-none');
+            targetPlayer.classList.add('opacity-100');
             avviaSfondoAmbientale(targetPlayer);
             avviaVideo(targetPlayer, false);
         }
