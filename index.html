@@ -10,6 +10,9 @@
     <link rel="preconnect" href="https://crmobnweejiepmsbteme.supabase.co" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://www.google.com" crossorigin>
+    <link rel="preconnect" href="https://maps.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://maps.gstatic.com" crossorigin>
 
     <!-- Pre-caricamento del logo tondo -->
     <link rel="preload" href="Logo immacolata tondo 2.png" as="image">
@@ -324,7 +327,7 @@
     </div>
 </section>
 
-<!-- 4. Dove Siamo (Mappa Interattiva) -->
+<!-- 4. Dove Siamo (Mappa Interattiva + Navigatore Rapido) -->
 <section id="dove-siamo" class="relative py-24 z-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="glass-panel border-2 border-festive-red rounded-[3rem] overflow-hidden flex flex-col lg:flex-row shadow-2xl">
@@ -345,15 +348,26 @@
                         <i class="fa-solid fa-train text-festive-red w-6 text-center"></i> <strong>In Treno:</strong> Dalla stazione ferroviaria, le zone dell'evento sono facilmente raggiungibili a piedi.
                     </li>
                 </ul>
+
+                <div>
+                    <a href="https://www.google.com/maps/dir/?api=1&destination=Ponte+Romano,+Capua+CE" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 bg-festive-red hover:bg-red-700 text-white font-bold text-sm md:text-base px-6 py-3 rounded-full transition-all hover:scale-105 shadow-lg">
+                        <i class="fa-solid fa-diamond-turn-right"></i>
+                        <span>Apri Indicazioni su Google Maps</span>
+                    </a>
+                </div>
             </div>
 
-            <div class="lg:w-1/2 relative h-[300px] lg:h-auto min-h-[300px]">
+            <div class="lg:w-1/2 relative h-[320px] lg:h-auto min-h-[320px] bg-festive-dark/90">
+                <div id="map-loader" class="absolute inset-0 flex flex-col items-center justify-center text-center p-4 text-festive-yellow/80 pointer-events-none">
+                    <i class="fa-solid fa-location-dot text-3xl text-festive-red animate-bounce mb-2"></i>
+                    <span class="text-xs uppercase tracking-widest font-bold">Caricamento mappa Capua...</span>
+                </div>
                 <iframe
                         title="Mappa delle zone dell'evento a Capua"
-                        src="https://maps.google.com/maps?q=Ponte%20Romano,%20Capua,%20Italy&t=&z=15&ie=UTF8&iwloc=&output=embed"
-                        class="w-full h-full border-0 absolute inset-0"
+                        src="https://www.google.com/maps?q=Ponte%20Romano,%20Capua,%20Italy&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                        class="w-full h-full border-0 absolute inset-0 opacity-0 transition-opacity duration-300"
+                        onload="this.classList.remove('opacity-0'); const loader = document.getElementById('map-loader'); if (loader) loader.remove();"
                         allowfullscreen=""
-                        loading="lazy"
                         referrerpolicy="no-referrer-when-downgrade">
                 </iframe>
             </div>
