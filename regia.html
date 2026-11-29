@@ -131,7 +131,7 @@ tailwind.config = {
             </div>
             <div class="min-w-0">
               <span class="block font-bold text-base text-white leading-tight">Tribute Live • Pino Daniele</span>
-              <span class="block text-xs text-gray-300 mt-0.5">Visual concerto B&N e frasi storiche</span>
+              <span class="block text-xs text-gray-300 mt-0.5">Visual concerto B&N (15 foto + frasi storiche)</span>
             </div>
           </div>
           <span class="badge-on-air hidden items-center gap-1 bg-festive-yellow text-black text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full flex-shrink-0">
@@ -147,7 +147,7 @@ tailwind.config = {
             </div>
             <div class="min-w-0">
               <span class="block font-bold text-base text-white leading-tight">Locandina Biagio Izzo</span>
-              <span class="block text-xs text-gray-300 mt-0.5">Spettacolo Cabaret & Live Show</span>
+              <span class="block text-xs text-gray-300 mt-0.5">Locandina ufficiale Cabaret & Live Show</span>
             </div>
           </div>
           <span class="badge-on-air hidden items-center gap-1 bg-festive-yellow text-black text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full flex-shrink-0">
@@ -163,7 +163,7 @@ tailwind.config = {
             </div>
             <div class="min-w-0">
               <span class="block font-bold text-base text-white leading-tight">Locandina Live Show DJ Set DDM</span>
-              <span class="block text-xs text-gray-300 mt-0.5">Grafica ufficiale serata DDM</span>
+              <span class="block text-xs text-gray-300 mt-0.5">Locandina ufficiale serata DDM</span>
             </div>
           </div>
           <span class="badge-on-air hidden items-center gap-1 bg-festive-yellow text-black text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full flex-shrink-0">
@@ -174,7 +174,56 @@ tailwind.config = {
     </section>
 
     <!-- ========================================================= -->
-    <!-- 2. VILLAGGIO DI BABBO NATALE (3 PULSANTI)                 -->
+    <!-- 2. COUNTDOWN LANCIO OSPITI (15s -> LOCANDINA DEDICATA)    -->
+    <!-- ========================================================= -->
+    <section aria-label="Countdown Lancio Ospiti">
+      <div class="flex items-center justify-between mb-2.5">
+        <h2 class="font-title text-lg tracking-widest text-festive-yellow uppercase flex items-center gap-2">
+          <i class="fa-solid fa-stopwatch text-festive-red text-sm"></i> Countdown 15s → Locandina
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2.5">
+        <!-- Countdown Biagio Izzo -->
+        <button type="button" data-mod="countdown_izzo" onclick="inviaComando('countdown_izzo')" class="regia-btn text-center bg-festive-panel border-2 border-white/15 rounded-2xl py-3.5 px-2 flex flex-col items-center justify-center gap-1.5 shadow-md">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300">
+            <i class="fa-solid fa-hourglass-start text-base"></i>
+          </div>
+          <span class="font-bold text-sm text-white leading-tight">Biagio Izzo</span>
+          <span class="text-[11px] text-gray-300">15s → Locandina</span>
+          <span class="badge-on-air hidden items-center gap-1 bg-festive-yellow text-black text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full">
+            In corso
+          </span>
+        </button>
+
+        <!-- Countdown DJ Set DDM -->
+        <button type="button" data-mod="countdown_ddm" onclick="inviaComando('countdown_ddm')" class="regia-btn text-center bg-festive-panel border-2 border-white/15 rounded-2xl py-3.5 px-2 flex flex-col items-center justify-center gap-1.5 shadow-md">
+          <div class="w-10 h-10 rounded-xl bg-purple-500/20 border border-purple-400/40 flex items-center justify-center text-purple-300">
+            <i class="fa-solid fa-hourglass-start text-base"></i>
+          </div>
+          <span class="font-bold text-sm text-white leading-tight">DJ Set DDM</span>
+          <span class="text-[11px] text-gray-300">15s → Locandina</span>
+          <span class="badge-on-air hidden items-center gap-1 bg-festive-yellow text-black text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full">
+            In corso
+          </span>
+        </button>
+
+        <!-- Countdown Pino Daniele -->
+        <button type="button" data-mod="countdown_pino" onclick="inviaComando('countdown_pino')" class="regia-btn text-center bg-festive-panel border-2 border-white/15 rounded-2xl py-3.5 px-2 flex flex-col items-center justify-center gap-1.5 shadow-md">
+          <div class="w-10 h-10 rounded-xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-300">
+            <i class="fa-solid fa-hourglass-start text-base"></i>
+          </div>
+          <span class="font-bold text-sm text-white leading-tight">Pino Daniele</span>
+          <span class="text-[11px] text-gray-300">15s → 15 Foto</span>
+          <span class="badge-on-air hidden items-center gap-1 bg-festive-yellow text-black text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full">
+            In corso
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 3. VILLAGGIO DI BABBO NATALE (3 PULSANTI)                 -->
     <!-- ========================================================= -->
     <section aria-label="Villaggio di Babbo Natale">
       <div class="flex items-center justify-between mb-2.5">
@@ -235,7 +284,7 @@ tailwind.config = {
     </section>
 
     <!-- ========================================================= -->
-    <!-- 3. VIDEO SPOT BCC (3 BOTTONI - SENZA AUDIO)               -->
+    <!-- 4. VIDEO SPOT BCC (3 BOTTONI - SENZA AUDIO)               -->
     <!-- ========================================================= -->
     <section aria-label="Video Main Sponsor BCC">
       <div class="flex items-center justify-between mb-2.5">
@@ -281,7 +330,7 @@ tailwind.config = {
     </section>
 
     <!-- ========================================================= -->
-    <!-- 4. IN FONDO: MODERAZIONE SELFIE LIVE                      -->
+    <!-- 5. IN FONDO: MODERAZIONE SELFIE LIVE                      -->
     <!-- ========================================================= -->
     <section aria-label="Moderazione Selfie Live" class="pt-2 border-t border-white/15">
       <div class="flex items-center justify-between gap-2 mb-3">
@@ -322,6 +371,9 @@ const NOMI_MODALITA = {
   pino: 'Tribute Live • Pino Daniele',
   izzo: 'Locandina Biagio Izzo',
   ddm: 'Locandina DJ Set DDM',
+  countdown_izzo: 'Countdown 15s → Biagio Izzo',
+  countdown_ddm: 'Countdown 15s → DJ Set DDM',
+  countdown_pino: 'Countdown 15s → Pino Daniele',
   babbo_video: 'Video Villaggio Babbo Natale',
   babbo_locandina: 'Locandina Villaggio Babbo Natale',
   babbo_qr: 'QR Code Villaggio Babbo Natale',
@@ -460,7 +512,6 @@ async function caricaSelfieModerazione(forzaRender = false) {
       }
     });
 
-    // Prima quelle in attesa di approvazione, poi quelle già approvate
     elencoFinale.sort((a, b) => {
       if (a.approvata !== b.approvata) return a.approvata ? 1 : -1;
       return (b.createdAt || '').localeCompare(a.createdAt || '');
