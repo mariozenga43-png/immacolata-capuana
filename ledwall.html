@@ -53,6 +53,13 @@ html, body {
   justify-content: center;
 }
 
+/* Elimina l'icona grigia Play nativa di Safari dai player video */
+video::-webkit-media-controls-start-playback-button,
+video::-webkit-media-controls {
+  display: none !important;
+  -webkit-appearance: none !important;
+}
+
 /* CONTENITORE TOTALE 3:2 (3,00m x 2,00m) */
 #ledwall-stage {
   position: relative;
@@ -403,11 +410,6 @@ html, body {
   <!-- ========================================================= -->
   <main id="center-video-area">
 
-    <!-- Avviso visibile SOLO se Safari ha bloccato globalmente l'autoplay per questo sito -->
-    <div id="autoplay-warning" class="hidden absolute top-3 left-1/2 -translate-x-1/2 z-[60] bg-festive-red text-white border-2 border-festive-yellow px-4 py-2 rounded-xl text-xs font-bold shadow-2xl text-center">
-      Clicca sullo schermo per attivare il video (oppure in Safari: Impostazioni per questo sito → Riproduzione automatica: Consenti sempre).
-    </div>
-
     <!-- Flash luce morbida allo 0 per dissolvenza senza alcun salto -->
     <div id="countdown-flash" class="pointer-events-none gpu-layer absolute inset-0 z-[58] opacity-0" style="background: radial-gradient(circle, #ffffff 0%, #FFF2A6 55%, #FFD700 100%); transition: opacity 0.14s ease-out;"></div>
 
@@ -568,7 +570,6 @@ html, body {
     <!-- MODALITÀ 8: LOCANDINA VILLAGGIO DI BABBO NATALE (BORDI)   -->
     <!-- ========================================================= -->
     <div id="show-babbo-locandina" class="opacity-0 pointer-events-none gpu-layer absolute inset-0 z-0 flex items-center justify-center overflow-hidden" style="background: radial-gradient(circle at center, #5c1311 0%, #240706 100%);">
-      <!-- Sfondo ambientale sfocato pre-renderizzato dai colori della locandina (zero lag Safari) -->
       <canvas id="babbo-locandina-ambient" width="32" height="32" class="gpu-layer absolute inset-0 w-full h-full object-cover scale-125 blur-xl brightness-95 saturate-150 pointer-events-none"></canvas>
       <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at center, rgba(0,0,0,0.05) 35%, rgba(26,5,5,0.52) 100%);"></div>
       <img id="img-babbo-locandina" src="locandina-babbo-natale.jpg" alt="Locandina Villaggio di Babbo Natale" onload="disegnaSfondoAmbientaleBabbo()" class="relative z-10 h-full w-auto max-w-full object-contain shadow-[0_0_55px_rgba(0,0,0,0.95)] border-x-4 border-festive-yellow block gpu-layer">
@@ -579,16 +580,15 @@ html, body {
     <!-- ========================================================= -->
     <div id="show-bcc-video" class="opacity-0 pointer-events-none absolute inset-0 z-0 bg-white flex items-center justify-center overflow-hidden">
       <canvas id="bcc-ambient-canvas" width="24" height="24" class="gpu-layer absolute inset-0 w-full h-full object-cover scale-125 blur-xl opacity-95 pointer-events-none"></canvas>
-      <video id="bcc-player-1" src="spot-bcc-1.mp4" class="opacity-0 pointer-events-none gpu-layer absolute inset-0 z-10 w-full h-full object-contain" autoplay muted playsinline webkit-playsinline loop preload="auto"></video>
-      <video id="bcc-player-2" src="spot-bcc-2.mp4" class="opacity-0 pointer-events-none gpu-layer absolute inset-0 z-10 w-full h-full object-contain" autoplay muted playsinline webkit-playsinline loop preload="auto"></video>
-      <video id="bcc-player-3" src="spot-bcc-3.mp4" class="opacity-0 pointer-events-none gpu-layer absolute inset-0 z-10 w-full h-full object-contain" autoplay muted playsinline webkit-playsinline loop preload="auto"></video>
+      <video id="bcc-player-1" src="spot-bcc-1.mp4" class="opacity-0 pointer-events-none gpu-layer absolute inset-0 z-10 w-full h-full object-contain" muted playsinline webkit-playsinline loop preload="auto"></video>
+      <video id="bcc-player-2" src="spot-bcc-2.mp4" class="opacity-0 pointer-events-none gpu-layer absolute inset-0 z-10 w-full h-full object-contain" muted playsinline webkit-playsinline loop preload="auto"></video>
+      <video id="bcc-player-3" src="spot-bcc-3.mp4" class="opacity-0 pointer-events-none gpu-layer absolute inset-0 z-10 w-full h-full object-contain" muted playsinline webkit-playsinline loop preload="auto"></video>
     </div>
 
     <!-- ========================================================= -->
     <!-- MODALITÀ 10: COUNTDOWN 15s + SCENOGRAFIA PALCO 5 -> 0     -->
     <!-- ========================================================= -->
     <div id="show-countdown" class="opacity-0 pointer-events-none gpu-layer absolute inset-0 z-0 countdown-backdrop flex flex-col items-center justify-between px-6 py-7 text-center overflow-hidden">
-      <!-- Motore grafico 60fps per fasci luce palco, barre LED laterali e fontana di scintille -->
       <canvas id="countdown-fx-canvas" width="640" height="640" class="gpu-layer absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
       <div class="absolute inset-0 shadow-[inset_0_0_95px_rgba(0,0,0,0.9)] pointer-events-none z-[1]"></div>
@@ -852,7 +852,7 @@ let currentIndex = 0;
 let slideshowInterval = null;
 
 // =========================================================================
-// GESTIONE VIDEO ZERO-CLICK SU SAFARI (AUTOPLAY NATIVO SENZA PAUSE FORZATE)
+// GESTIONE VIDEO ZERO-CLICK SU SAFARI (PULITA, SENZA PAUSE IN BACKGROUND)
 // =========================================================================
 let activeBccVideo = null;
 let ambientTimer = null;
@@ -875,7 +875,9 @@ bccVideoIds.forEach(id => {
             v.src = 'spot-bcc.mp4';
             v.defaultMuted = true;
             v.muted = true;
-            v.play().catch(() => {});
+            if (v.dataset.attivo === '1') {
+                v.play().catch(() => {});
+            }
         }
     };
 });
@@ -905,16 +907,6 @@ function fermaSfondoAmbientale() {
     }
 }
 
-function nascondiAvvisoAutoplay() {
-    const warn = document.getElementById('autoplay-warning');
-    if (warn) warn.classList.add('hidden');
-}
-
-function mostraAvvisoAutoplay() {
-    const warn = document.getElementById('autoplay-warning');
-    if (warn) warn.classList.remove('hidden');
-}
-
 function eseguiPlayImmediato(player, conAudio) {
     if (!player || player.dataset.attivo !== '1') return;
 
@@ -923,51 +915,30 @@ function eseguiPlayImmediato(player, conAudio) {
         player.muted = true;
         player.volume = 0;
         player.setAttribute('muted', '');
-
-        if (!player.paused) {
-            nascondiAvvisoAutoplay();
-            return;
-        }
-
-        const p = player.play();
-        if (p !== undefined) {
-            p.then(() => {
-                nascondiAvvisoAutoplay();
-            }).catch(err => {
-                if (err && err.name === 'NotAllowedError') {
-                    mostraAvvisoAutoplay();
-                }
-            });
-        }
+        if (!player.paused) return;
+        player.play().catch(() => {});
         return;
     }
 
+    player.defaultMuted = false;
     player.muted = false;
     player.volume = 1.0;
-    const p = player.play();
-    if (p !== undefined) {
-        p.then(() => {
-            nascondiAvvisoAutoplay();
-            player.muted = false;
-            player.volume = 1.0;
-        }).catch(() => {
-            player.defaultMuted = true;
-            player.muted = true;
-            player.play().then(() => {
-                nascondiAvvisoAutoplay();
-                setTimeout(() => {
-                    if (player.dataset.attivo === '1') {
-                        player.muted = false;
-                        player.volume = 1.0;
-                    }
-                }, 80);
-            }).catch(err => {
-                if (err && err.name === 'NotAllowedError') {
-                    mostraAvvisoAutoplay();
+    player.removeAttribute('muted');
+    if (!player.paused) return;
+
+    player.play().catch(() => {
+        player.defaultMuted = true;
+        player.muted = true;
+        player.setAttribute('muted', '');
+        player.play().then(() => {
+            setTimeout(() => {
+                if (player.dataset.attivo === '1') {
+                    player.muted = false;
+                    player.volume = 1.0;
                 }
-            });
-        });
-    }
+            }, 60);
+        }).catch(() => {});
+    });
 }
 
 function avviaVideo(player, conAudio = true) {
@@ -999,32 +970,7 @@ setInterval(() => {
     if (videoAttivoCorrente && videoAttivoCorrente.dataset.attivo === '1' && videoAttivoCorrente.paused) {
         eseguiPlayImmediato(videoAttivoCorrente, audioAttivoCorrente);
     }
-}, 300);
-
-// Sblocca in un colpo solo TUTTI i player video alla prima eventuale interazione
-let sbloccoGlobaleEseguito = false;
-['pointerdown', 'click', 'keydown', 'touchstart'].forEach(evt => {
-    document.addEventListener(evt, () => {
-        nascondiAvvisoAutoplay();
-        if (!sbloccoGlobaleEseguito) {
-            sbloccoGlobaleEseguito = true;
-            bccVideoIds.forEach(id => {
-                const v = document.getElementById(id);
-                if (v && v !== videoAttivoCorrente) {
-                    v.defaultMuted = true;
-                    v.muted = true;
-                    v.volume = 0;
-                    v.play().then(() => {
-                        if (v.dataset.attivo !== '1') v.pause();
-                    }).catch(() => {});
-                }
-            });
-        }
-        if (videoAttivoCorrente && videoAttivoCorrente.dataset.attivo === '1') {
-            eseguiPlayImmediato(videoAttivoCorrente, audioAttivoCorrente);
-        }
-    }, { passive: true });
-});
+}, 250);
 
 // =========================================================================
 // SCENOGRAFIA PALCO MODERNA 60FPS (FASCI LUCE + BARRE LED + SCINTILLE ORO)
@@ -1074,7 +1020,6 @@ function avviaCanvasCountdownFX() {
     fxSweepTime += isFinalFive ? 0.045 : 0.016;
     fxBeatPulse *= 0.91;
 
-    // 1. Alone centrale morbido dietro al numero
     const cx = 320;
     const cy = 330;
     const glowRadius = (isFinalFive ? 210 : 155) + fxBeatPulse * 45;
@@ -1090,7 +1035,6 @@ function avviaCanvasCountdownFX() {
     ctx.fillStyle = centerGlow;
     ctx.fillRect(0, 0, 640, 640);
 
-    // 2. Riflettori diagonali di palco (Spotlights) dall'alto verso il centro
     const beamCount = isFinalFive ? 4 : 2;
     for (let b = 0; b < beamCount; b++) {
       const originX = (b % 2 === 0) ? (90 + b * 60) : (550 - (b - 1) * 60);
@@ -1122,7 +1066,6 @@ function avviaCanvasCountdownFX() {
       ctx.restore();
     }
 
-    // 3. Barre luminose LED laterali (stile concerto) negli ultimi 5 secondi
     if (isFinalFive) {
       const barHeight = 140 + (6 - fxSecCorrente) * 58 + fxBeatPulse * 65;
       const barAlpha = 0.55 + fxBeatPulse * 0.4;
@@ -1137,7 +1080,6 @@ function avviaCanvasCountdownFX() {
       ctx.fillRect(612, 620 - barHeight, 6, barHeight);
     }
 
-    // 4. Fontana continua di scintille dorate ascendenti
     if (Math.random() < (isFinalFive ? 0.85 : 0.3)) {
       fxEmbers.push({
         x: 35 + Math.random() * 570,
@@ -1424,14 +1366,10 @@ function applicaModalita(mod) {
     fermaCanvasCountdownFX();
     fermaSfondoAmbientale();
     videoAttivoCorrente = null;
-    nascondiAvvisoAutoplay();
 
     if (videoPlayer) {
         videoPlayer.dataset.attivo = '0';
-        videoPlayer.pause();
-        if (videoPlayer.readyState >= 1) {
-            try { videoPlayer.currentTime = 0; } catch (e) {}
-        }
+        if (!videoPlayer.paused) videoPlayer.pause();
     }
 
     const isBccMode = (mod === 'bcc_video_1' || mod === 'bcc_video_2' || mod === 'bcc_video_3' || mod === 'bcc_video');
@@ -1450,9 +1388,7 @@ function applicaModalita(mod) {
             p.dataset.attivo = '0';
             p.classList.add('opacity-0', 'pointer-events-none');
             p.classList.remove('opacity-100');
-            if (!isBccMode) {
-                p.pause();
-            }
+            if (!p.paused) p.pause();
         }
     });
 
