@@ -314,6 +314,29 @@ html, body {
 .font-quote {
   font-family: 'Cinzel', serif;
 }
+
+/* ========================================================================= */
+/* COUNTDOWN LANCIO OSPITI (15 SECONDI -> LOCANDINA DEDICATA)                */
+/* ========================================================================= */
+.countdown-backdrop {
+  background: radial-gradient(circle at 50% 45%, #4d1110 0%, #1d0707 58%, #070202 100%);
+}
+
+.artist-gold-title {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFE875 45%, #D49B00 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 6px 0 #260908) drop-shadow(0 0 28px rgba(255, 215, 0, 0.65));
+}
+
+@keyframes pulseBeat {
+  0% { transform: scale(1.16); opacity: 1; }
+  100% { transform: scale(1.0); opacity: 0.96; }
+}
+
+.countdown-beat {
+  animation: pulseBeat 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
 </style>
 </head>
 <body>
@@ -524,6 +547,51 @@ html, body {
       <video id="bcc-player-3" src="spot-bcc-3.mp4" class="opacity-0 pointer-events-none gpu-layer absolute inset-0 z-10 w-full h-full object-contain" autoplay muted playsinline webkit-playsinline loop preload="auto"></video>
     </div>
 
+    <!-- ========================================================= -->
+    <!-- MODALITÀ 10: COUNTDOWN 15s -> PASSA ALLA LOCANDINA REALE  -->
+    <!-- ========================================================= -->
+    <div id="show-countdown" class="hidden absolute inset-0 z-50 countdown-backdrop flex flex-col items-center justify-between px-6 py-7 text-center overflow-hidden">
+      <div class="pino-beam-blue opacity-70"></div>
+      <div class="pino-beam-gold opacity-80"></div>
+      <div class="absolute inset-0 shadow-[inset_0_0_95px_rgba(0,0,0,0.92)] pointer-events-none"></div>
+      <div class="absolute inset-4 rounded-[2rem] border-2 border-festive-yellow/45 pointer-events-none"></div>
+
+      <!-- Intestazione superiore pulita -->
+      <div class="relative z-10 flex flex-col items-center mt-1">
+        <div class="inline-flex items-center gap-3 bg-black/75 border-2 border-festive-yellow/80 px-6 py-1.5 rounded-full shadow-[0_0_25px_rgba(255,215,0,0.35)] mb-3">
+          <span class="w-2.5 h-2.5 rounded-full bg-festive-red animate-ping"></span>
+          <span class="font-title text-festive-yellow tracking-[0.28em] text-xl md:text-2xl uppercase">Tra Poco Sul Palco</span>
+        </div>
+
+        <h2 id="countdown-artist-name" class="font-title text-6xl md:text-8xl tracking-[0.06em] uppercase leading-none artist-gold-title px-2">
+          BIAGIO IZZO
+        </h2>
+        <span id="countdown-artist-sub" class="text-white/95 text-sm md:text-base font-bold tracking-[0.28em] uppercase mt-1.5">
+          Cabaret & Live Show
+        </span>
+      </div>
+
+      <!-- Cerchio Countdown 15 -> 0 -->
+      <div class="relative z-10 flex items-center justify-center my-auto">
+        <div class="relative w-56 h-56 md:w-64 md:h-64 flex items-center justify-center">
+          <div class="absolute inset-0 rounded-full border-2 border-dashed border-festive-yellow/55 gala-aura-ring"></div>
+          <svg viewBox="0 0 220 220" class="w-full h-full -rotate-90 drop-shadow-[0_0_32px_rgba(255,215,0,0.55)]">
+            <circle cx="110" cy="110" r="94" fill="rgba(0,0,0,0.72)" stroke="rgba(255,215,0,0.22)" stroke-width="12"></circle>
+            <circle id="countdown-ring-progress" cx="110" cy="110" r="94" fill="none" stroke="#FFD700" stroke-width="12" stroke-linecap="round" stroke-dasharray="590.62" stroke-dashoffset="0" style="transition: stroke-dashoffset 0.92s linear, stroke 0.3s ease;"></circle>
+          </svg>
+          <span id="countdown-number" class="absolute font-title text-8xl md:text-9xl text-festive-yellow text-glow-gold leading-none select-none">
+            15
+          </span>
+        </div>
+      </div>
+
+      <!-- Footer Ledwall -->
+      <div class="relative z-10 flex flex-col items-center mb-1">
+        <div class="w-48 h-0.5 bg-gradient-to-r from-transparent via-festive-yellow to-transparent mb-2"></div>
+        <span class="font-title text-white/90 tracking-[0.26em] text-xl uppercase">Immacolata Capuana • Live</span>
+      </div>
+    </div>
+
   </main>
 
   <!-- ========================================================= -->
@@ -698,6 +766,7 @@ const controlloImmaginiPino = Promise.all(
 let pinoIndex = 0;
 let pinoInterval = null;
 let livelloAttivo = 'a';
+let countdownInterval = null;
 
 let ultimoComandoRicevuto = null;
 let modalitaCorrente = 'principale';
@@ -714,7 +783,6 @@ let videoAttivoCorrente = null;
 let audioAttivoCorrente = false;
 const bccVideoIds = ['bcc-player-1', 'bcc-player-2', 'bcc-player-3'];
 
-// Imposta defaultMuted = true su tutti e 3 i player BCC al caricamento
 bccVideoIds.forEach(id => {
     const v = document.getElementById(id);
     if (!v) return;
@@ -726,7 +794,6 @@ bccVideoIds.forEach(id => {
     v.setAttribute('webkit-playsinline', '');
 });
 
-// Verifica subito se esiste spot-bcc-1.mp4 o spot-bcc.mp4
 (async function verificaSorgenteBcc1() {
     const bcc1 = document.getElementById('bcc-player-1');
     if (!bcc1) return;
@@ -751,7 +818,6 @@ bccVideoIds.forEach(id => {
     } catch (e) {}
 })();
 
-// Appena la pagina carica, mette in pausa i 3 player BCC dopo aver decodificato il primo frame
 window.addEventListener('DOMContentLoaded', () => {
     bccVideoIds.forEach(id => {
         const v = document.getElementById(id);
@@ -815,7 +881,6 @@ function eseguiPlayImmediato(player, conAudio) {
         player.volume = 0;
         player.setAttribute('muted', '');
 
-        // Salta il frame 0.00 dove alcuni MP4 restano bloccati in Safari
         if (player.currentTime < 0.04) {
             try { player.currentTime = 0.06; } catch (e) {}
         }
@@ -875,7 +940,6 @@ function avviaVideo(player, conAudio = true) {
         eseguiPlayImmediato(player, conAudio);
     });
 
-    // Secondo impulso dopo 250ms per sbloccare eventuali MP4 fermi sul primo keyframe
     setTimeout(() => {
         if (player.dataset.attivo === '1' && (player.paused || player.currentTime <= 0.07)) {
             try { player.currentTime = 0.1; } catch (e) {}
@@ -892,7 +956,6 @@ function avviaVideo(player, conAudio = true) {
     player.addEventListener('canplay', onPronto, { once: true });
 }
 
-// Watchdog continuo ogni 250ms
 setInterval(() => {
     if (videoAttivoCorrente && videoAttivoCorrente.dataset.attivo === '1' && videoAttivoCorrente.paused) {
         eseguiPlayImmediato(videoAttivoCorrente, audioAttivoCorrente);
@@ -907,6 +970,93 @@ setInterval(() => {
         }
     }, { passive: true });
 });
+
+// =========================================================================
+// COUNTDOWN LANCIO OSPITI (15 SECONDI -> PASSA SUBITO ALLA LOCANDINA REALE)
+// =========================================================================
+const CONFIG_COUNTDOWN_OSPITI = {
+  countdown_izzo: {
+    titolo: 'BIAGIO IZZO',
+    sottotitolo: 'CABARET & LIVE SHOW',
+    targetMod: 'izzo' // Mostra locandina-izzo.jpg
+  },
+  countdown_ddm: {
+    titolo: 'DJ SET DDM',
+    sottotitolo: 'LIVE SHOW',
+    targetMod: 'ddm' // Mostra locandina-ddm.jpg
+  },
+  countdown_pino: {
+    titolo: 'PINO DANIELE',
+    sottotitolo: 'TRIBUTE LIVE',
+    targetMod: 'pino' // Mostra slideshow 15 foto + frasi storiche
+  }
+};
+
+function avviaCountdownOspite(mod) {
+  const cfg = CONFIG_COUNTDOWN_OSPITI[mod] || CONFIG_COUNTDOWN_OSPITI.countdown_izzo;
+  const titoloEl = document.getElementById('countdown-artist-name');
+  const subEl = document.getElementById('countdown-artist-sub');
+  const numEl = document.getElementById('countdown-number');
+  const ringEl = document.getElementById('countdown-ring-progress');
+
+  const durataTotale = 15;
+  const circonferenza = 590.62;
+  let rimanenti = durataTotale;
+
+  if (titoloEl) titoloEl.textContent = cfg.titolo;
+  if (subEl) subEl.textContent = cfg.sottotitolo;
+
+  function aggiornaGrafica(sec) {
+    if (numEl) {
+      numEl.textContent = sec;
+      numEl.classList.remove('countdown-beat');
+      void numEl.offsetWidth;
+      numEl.classList.add('countdown-beat');
+
+      if (sec <= 5) {
+        numEl.classList.remove('text-festive-yellow', 'text-glow-gold');
+        numEl.classList.add('text-festive-red', 'text-glow-red');
+      } else {
+        numEl.classList.remove('text-festive-red', 'text-glow-red');
+        numEl.classList.add('text-festive-yellow', 'text-glow-gold');
+      }
+    }
+
+    if (ringEl) {
+      const frazione = Math.max(0, sec) / durataTotale;
+      ringEl.style.strokeDashoffset = (circonferenza * (1 - frazione)).toFixed(2);
+      ringEl.style.stroke = sec <= 5 ? '#E63946' : '#FFD700';
+    }
+  }
+
+  aggiornaGrafica(rimanenti);
+
+  countdownInterval = setInterval(() => {
+    rimanenti -= 1;
+
+    if (rimanenti > 0) {
+      aggiornaGrafica(rimanenti);
+    } else {
+      aggiornaGrafica(0);
+      clearInterval(countdownInterval);
+      countdownInterval = null;
+
+      // Passa istantaneamente alla locandina/slideshow dedicato già presente su GitHub
+      setTimeout(() => {
+        const nuovoComando = `${cfg.targetMod}|${Date.now()}`;
+        ultimoComandoRicevuto = nuovoComando;
+        modalitaCorrente = cfg.targetMod;
+        applicaModalita(cfg.targetMod);
+
+        _supabase
+          .from('regia_ledwall')
+          .update({ modalita: nuovoComando })
+          .eq('id', 1)
+          .then(() => {});
+      }, 280);
+    }
+  }, 1000);
+}
 
 function gestisciComandoRegia(rawMod) {
     if (!rawMod || rawMod === ultimoComandoRicevuto) return;
@@ -946,6 +1096,7 @@ function applicaModalita(mod) {
     const showBabboQr = document.getElementById('show-babbo-qr');
     const showBabboLocandina = document.getElementById('show-babbo-locandina');
     const showBccVideo = document.getElementById('show-bcc-video');
+    const showCountdown = document.getElementById('show-countdown');
     const videoPlayer = document.getElementById('babbo-spoiler-player');
     const bccPlayers = [
         document.getElementById('bcc-player-1'),
@@ -956,6 +1107,11 @@ function applicaModalita(mod) {
     if (pinoInterval) {
         clearInterval(pinoInterval);
         pinoInterval = null;
+    }
+
+    if (countdownInterval) {
+        clearInterval(countdownInterval);
+        countdownInterval = null;
     }
 
     fermaSfondoAmbientale();
@@ -992,6 +1148,7 @@ function applicaModalita(mod) {
     showBabboLocandina.classList.add('hidden');
     showBccVideo.classList.add('opacity-0', 'pointer-events-none', 'z-0');
     showBccVideo.classList.remove('z-50', 'opacity-100');
+    showCountdown.classList.add('hidden');
 
     if (mod === 'live') {
         topBarLive.classList.remove('hidden');
@@ -1004,6 +1161,9 @@ function applicaModalita(mod) {
         showIzzo.classList.remove('hidden');
     } else if (mod === 'ddm') {
         showDdm.classList.remove('hidden');
+    } else if (mod === 'countdown_izzo' || mod === 'countdown_ddm' || mod === 'countdown_pino') {
+        showCountdown.classList.remove('hidden');
+        avviaCountdownOspite(mod);
     } else if (mod === 'babbo_video') {
         showBabboVideo.classList.remove('opacity-0', 'pointer-events-none', 'z-0');
         showBabboVideo.classList.add('z-50', 'opacity-100');
