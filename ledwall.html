@@ -138,14 +138,14 @@ video::-webkit-media-controls {
   transform: scale(1.14);
 }
 
-/* Adattamento specifico logo BETTER CAPUA */
+/* Adattamento specifico logo BETTER CAPUA senza tagli ai lati */
 .sponsor-slot img[src*="sponsor-sx-5.png"] {
-  transform: scale(1.24);
+  transform: scale(1.04);
 }
 
 /* Adattamento specifico logo GOLDBET */
 .sponsor-slot img[src*="sponsor-sx-6.png"] {
-  transform: scale(1.26);
+  transform: scale(1.24);
 }
 
 /* Adattamento specifico logo MEC per dare respiro alla C a destra */
@@ -153,9 +153,9 @@ video::-webkit-media-controls {
   transform: scale(0.92);
 }
 
-/* Adattamento specifico logo BAR GIACOBONE */
+/* Adattamento specifico logo BAR GIACOBONE senza tagli ai lati */
 .sponsor-slot img[src*="sponsor-dx-4.png"] {
-  transform: scale(1.16);
+  transform: scale(1.02);
 }
 
 /* Adattamento specifico logo SALZILLO calibrato al millimetro senza tagli */
@@ -163,9 +163,9 @@ video::-webkit-media-controls {
   transform: scale(1.16);
 }
 
-/* Adattamento specifico logo TABACCHI GRAGNANIELLO */
+/* Adattamento specifico logo TABACCHI GRAGNANIELLO senza tagli sull'indirizzo */
 .sponsor-slot img[src*="sponsor-dx-6.png"] {
-  transform: scale(1.26);
+  transform: scale(1.04);
 }
 
 /* AREA VIDEO CENTRALE: 2,00m x 2,00m (66.6667% -> Quadrato 1:1) */
@@ -726,6 +726,7 @@ window.addEventListener('load', disegnaSfondoAmbientaleBabbo);
 
 // =========================================================================
 // CONFIGURAZIONE ELENCO SPONSOR A ROTAZIONE (SCAMBIO ZERO-RITARDO)
+// Per aggiungere altri loghi: aggiungi sponsor-sx-7.png, 8, 9... (sempre multipli di 3 per colonna)
 // =========================================================================
 const sponsorSinistra = [
   { src: 'sponsor-sx-1.png', label: 'SPONSOR SX 1', pronto: null },
@@ -762,18 +763,19 @@ function impostaImmagineSponsor(imgId, fallbackId, item) {
 
   const slot = img.parentElement;
   if (slot) {
-    if (item.src === 'sponsor-sx-2.png') {
+    if (item.src === 'sponsor-sx-2.png' || item.src === 'sponsor-dx-4.png') {
       slot.style.padding = '6px';
     } else if (
       item.src === 'sponsor-sx-3.png' ||
-      item.src === 'sponsor-sx-5.png' ||
       item.src === 'sponsor-sx-6.png' ||
-      item.src === 'sponsor-dx-4.png' ||
-      item.src === 'sponsor-dx-5.png' ||
-      item.src === 'sponsor-dx-6.png'
+      item.src === 'sponsor-dx-5.png'
     ) {
       slot.style.padding = '4px';
-    } else if (item.src === 'sponsor-sx-4.png') {
+    } else if (
+      item.src === 'sponsor-sx-4.png' ||
+      item.src === 'sponsor-sx-5.png' ||
+      item.src === 'sponsor-dx-6.png'
+    ) {
       slot.style.padding = '8px';
     } else if (item.src === 'sponsor-dx-2.png') {
       slot.style.padding = '14px';
