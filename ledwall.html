@@ -34,7 +34,7 @@ tailwind.config = {
 }
 </script>
 
-<!-- Google Fonts (Bebas Neue, Cinzel, Fredoka & Quicksand) & FontAwesome -->
+<!-- Google Fonts & FontAwesome -->
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@700;900&family=Fredoka:wght@700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
@@ -51,9 +51,9 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: center;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Elimina l'icona grigia Play nativa di Safari dai player video */
 video::-webkit-media-controls-start-playback-button,
 video::-webkit-media-controls {
   display: none !important;
@@ -70,6 +70,7 @@ video::-webkit-media-controls {
   display: flex;
   flex-direction: row;
   background-color: #090303;
+  contain: layout style paint;
 }
 
 /* BARRE LATERALI SPONSOR: 0,50m x 2,00m ciascuna (16.6667%) */
@@ -85,9 +86,10 @@ video::-webkit-media-controls {
   z-index: 45;
   flex-shrink: 0;
   box-sizing: border-box;
+  contain: layout style paint;
 }
 
-/* TUTTE LE 8 CASELLE SPONSOR HANNO IDENTICA LARGHEZZA E ALTEZZA AL MILLIMETRO */
+/* TUTTE LE 8 CASELLE SPONSOR IDENTICHE */
 .sponsor-slot {
   flex: none;
   width: 100%;
@@ -95,7 +97,7 @@ video::-webkit-media-controls {
   background-color: #ffffff;
   border-radius: 0.75rem;
   border: 2.5px solid rgba(255, 215, 0, 0.75);
-  box-shadow: 0 0 15px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -103,12 +105,12 @@ video::-webkit-media-controls {
   overflow: hidden;
   position: relative;
   box-sizing: border-box;
+  contain: layout paint;
 }
 
-/* Slot Main Sponsor Fisso in alto */
 .sponsor-slot-fixed {
   border: 2.5px solid #FFD700;
-  box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+  box-shadow: 0 0 16px rgba(255, 215, 0, 0.35);
   padding: 12px;
 }
 
@@ -116,117 +118,74 @@ video::-webkit-media-controls {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  transform: translateZ(0);
 }
 
-/* Adattamento specifico logo MAIN SPONSOR DX (BCC Terra di Lavoro) perfettamente centrato */
-.sponsor-slot img[src*="sponsor-fisso-dx.png"] {
-  transform: translate(0%, 16%) scale(1.65);
-}
+/* Calibrazioni loghi */
+.sponsor-slot img[src*="sponsor-fisso-dx.png"] { transform: translate3d(0%, 16%, 0) scale(1.65); }
+.sponsor-slot img[src*="sponsor-sx-2.png"] { transform: translateZ(0) scale(1.06); }
+.sponsor-slot img[src*="sponsor-sx-3.png"] { transform: translate3d(0, -10%, 0) scale(1.18); }
+.sponsor-slot img[src*="sponsor-sx-4.png"] { transform: translateZ(0) scale(1.14); }
+.sponsor-slot img[src*="sponsor-sx-5.png"] { transform: translateZ(0) scale(1.04); }
+.sponsor-slot img[src*="sponsor-sx-6.png"] { transform: translateZ(0) scale(1.24); }
+.sponsor-slot img[src*="sponsor-dx-2.png"] { transform: translateZ(0) scale(0.92); }
+.sponsor-slot img[src*="sponsor-dx-4.png"] { transform: translateZ(0) scale(1.02); }
+.sponsor-slot img[src*="sponsor-dx-5.png"] { transform: translateZ(0) scale(1.16); }
+.sponsor-slot img[src*="sponsor-dx-6.png"] { transform: translateZ(0) scale(1.04); }
 
-/* Adattamento specifico logo MORDIMI centrato senza tagli ai lati */
-.sponsor-slot img[src*="sponsor-sx-2.png"] {
-  transform: scale(1.06);
-}
-
-/* Adattamento specifico logo PREMIAFINANCE centrato verticalmente e orizzontalmente */
-.sponsor-slot img[src*="sponsor-sx-3.png"] {
-  transform: translateY(-10%) scale(1.18);
-}
-
-/* Adattamento specifico logo ALU SISTEM contenuto interamente nel riquadro */
-.sponsor-slot img[src*="sponsor-sx-4.png"] {
-  transform: scale(1.14);
-}
-
-/* Adattamento specifico logo BETTER CAPUA senza tagli ai lati */
-.sponsor-slot img[src*="sponsor-sx-5.png"] {
-  transform: scale(1.04);
-}
-
-/* Adattamento specifico logo GOLDBET */
-.sponsor-slot img[src*="sponsor-sx-6.png"] {
-  transform: scale(1.24);
-}
-
-/* Adattamento specifico logo MEC per dare respiro alla C a destra */
-.sponsor-slot img[src*="sponsor-dx-2.png"] {
-  transform: scale(0.92);
-}
-
-/* Adattamento specifico logo BAR GIACOBONE senza tagli ai lati */
-.sponsor-slot img[src*="sponsor-dx-4.png"] {
-  transform: scale(1.02);
-}
-
-/* Adattamento specifico logo SALZILLO calibrato al millimetro senza tagli */
-.sponsor-slot img[src*="sponsor-dx-5.png"] {
-  transform: scale(1.16);
-}
-
-/* Adattamento specifico logo TABACCHI GRAGNANIELLO senza tagli sull'indirizzo */
-.sponsor-slot img[src*="sponsor-dx-6.png"] {
-  transform: scale(1.04);
-}
-
-/* AREA VIDEO CENTRALE: 2,00m x 2,00m (66.6667% -> Quadrato 1:1) */
+/* AREA VIDEO CENTRALE: 2,00m x 2,00m (Quadrato 1:1) */
 #center-video-area {
   position: relative;
   width: 66.6667%;
   height: 100%;
   overflow: hidden;
   background: radial-gradient(ellipse at center, #3b1311 0%, #1a0d0c 60%, #090303 100%);
+  contain: layout style paint;
 }
 
 .gpu-layer {
   transform: translate3d(0, 0, 0);
   backface-visibility: hidden;
+  contain: layout style paint;
 }
 
 .text-glow-gold {
-  text-shadow: 0 0 20px rgba(255, 215, 0, 0.9), 0 0 42px rgba(255, 215, 0, 0.5);
+  text-shadow: 0 0 18px rgba(255, 215, 0, 0.85);
 }
 
 .text-glow-finale {
-  text-shadow: 0 0 25px rgba(255, 255, 255, 0.95), 0 0 55px rgba(255, 215, 0, 0.95), 0 0 90px rgba(230, 57, 70, 0.85);
+  text-shadow: 0 0 24px rgba(255, 255, 255, 0.95), 0 0 48px rgba(255, 215, 0, 0.9);
 }
 
 .glass-welcome {
-  background: radial-gradient(circle, rgba(48, 14, 13, 0.92) 0%, rgba(18, 7, 6, 0.96) 100%);
+  background: radial-gradient(circle, rgba(48, 14, 13, 0.94) 0%, rgba(18, 7, 6, 0.98) 100%);
   border: 3px solid rgba(255, 215, 0, 0.65);
-  box-shadow: 0 0 40px rgba(230, 57, 70, 0.5), inset 0 0 25px rgba(255, 215, 0, 0.2);
+  box-shadow: 0 0 30px rgba(230, 57, 70, 0.45);
 }
 
-/* SCENOGRAFIA PRINCIPALE DI GALA IMMACOLATA CAPUANA */
+/* SCENOGRAFIA PRINCIPALE DI GALA */
 .gala-backdrop {
   background: radial-gradient(circle at 50% 50%, #591614 0%, #2a0a09 55%, #0c0303 100%);
 }
 
 @keyframes auraRotate {
-  0% { transform: rotate(0deg) scale(1); }
-  50% { transform: rotate(180deg) scale(1.04); }
-  100% { transform: rotate(360deg) scale(1); }
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
 
 .gala-aura-ring {
-  animation: auraRotate 18s linear infinite;
+  animation: auraRotate 22s linear infinite;
+  will-change: transform;
 }
 
 @keyframes galaFloat {
-  0%, 100% { transform: translateY(0px) scale(1); }
-  50% { transform: translateY(-5px) scale(1.012); }
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -5px, 0); }
 }
 
 .gala-float {
-  animation: galaFloat 4.5s ease-in-out infinite;
-}
-
-@keyframes neonPulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.96; transform: scale(1.006); }
-}
-
-.neon-animation {
-  animation: neonPulse 3s ease-in-out infinite;
+  animation: galaFloat 5s ease-in-out infinite;
+  will-change: transform;
 }
 
 .snowflake {
@@ -237,47 +196,45 @@ video::-webkit-media-controls {
   pointer-events: none;
   z-index: 25;
   opacity: 0.85;
-  box-shadow: 0 0 8px #FFD700;
+  will-change: transform;
   animation: fall linear infinite;
 }
 
 @keyframes fall {
-  0% { transform: translateY(-5%) translateX(0); opacity: 1; }
-  100% { transform: translateY(105%) translateX(20px); opacity: 0.2; }
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(18px, 105vh, 0); }
 }
 
 .fade-transition {
-  transition: opacity 0.8s ease-in-out;
+  transition: opacity 0.6s ease-in-out;
 }
 
-/* ========================================================================= */
-/* VISUAL CONCERTO PINO DANIELE: EFFETTI MODERNI + INQUADRATURE CALIBRATE    */
-/* ========================================================================= */
+/* VISUAL CONCERTO PINO DANIELE */
 @keyframes stageBeamLeft {
-  0%, 100% { transform: rotate(-18deg) scale(1.1); opacity: 0.45; }
-  50% { transform: rotate(8deg) scale(1.25); opacity: 0.85; }
+  0%, 100% { transform: rotate(-16deg) translateZ(0); opacity: 0.45; }
+  50% { transform: rotate(8deg) translateZ(0); opacity: 0.78; }
 }
 
 @keyframes stageBeamRight {
-  0%, 100% { transform: rotate(18deg) scale(1.1); opacity: 0.45; }
-  50% { transform: rotate(-8deg) scale(1.25); opacity: 0.85; }
+  0%, 100% { transform: rotate(16deg) translateZ(0); opacity: 0.45; }
+  50% { transform: rotate(-8deg) translateZ(0); opacity: 0.78; }
 }
 
 @keyframes kenBurnsModern {
-  0% { transform: scale(1.00); }
-  100% { transform: scale(1.08); }
+  0% { transform: scale3d(1.00, 1.00, 1); }
+  100% { transform: scale3d(1.07, 1.07, 1); }
 }
 
 @keyframes quoteReveal {
-  0% { opacity: 0; transform: translateY(18px) scale(0.96); filter: blur(4px); }
-  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+  0% { opacity: 0; transform: translate3d(0, 14px, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
 @keyframes dustFloat {
-  0% { transform: translateY(105%) translateX(0) scale(0.6); opacity: 0; }
-  20% { opacity: 0.9; }
-  80% { opacity: 0.8; }
-  100% { transform: translateY(-10%) translateX(25px) scale(1.2); opacity: 0; }
+  0% { transform: translate3d(0, 100vh, 0); opacity: 0; }
+  20% { opacity: 0.85; }
+  80% { opacity: 0.75; }
+  100% { transform: translate3d(20px, -10vh, 0); opacity: 0; }
 }
 
 .pino-layer {
@@ -286,8 +243,8 @@ video::-webkit-media-controls {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(100%) contrast(1.24) brightness(0.98);
-  transition: opacity 1.5s ease-in-out;
+  filter: grayscale(100%) contrast(1.22);
+  transition: opacity 1.3s ease-in-out;
   will-change: transform, opacity;
 }
 
@@ -301,10 +258,11 @@ video::-webkit-media-controls {
   left: -15%;
   width: 90%;
   height: 130%;
-  background: conic-gradient(from 150deg at 30% 0%, transparent 0deg, rgba(0, 125, 255, 0.42) 22deg, transparent 48deg);
+  background: conic-gradient(from 150deg at 30% 0%, transparent 0deg, rgba(0, 125, 255, 0.38) 22deg, transparent 48deg);
   mix-blend-mode: screen;
-  animation: stageBeamLeft 9s ease-in-out infinite;
+  animation: stageBeamLeft 10s ease-in-out infinite;
   pointer-events: none;
+  will-change: transform, opacity;
 }
 
 .pino-beam-gold {
@@ -313,10 +271,11 @@ video::-webkit-media-controls {
   right: -15%;
   width: 90%;
   height: 130%;
-  background: conic-gradient(from 170deg at 70% 0%, transparent 0deg, rgba(255, 200, 0, 0.38) 22deg, transparent 48deg);
+  background: conic-gradient(from 170deg at 70% 0%, transparent 0deg, rgba(255, 200, 0, 0.34) 22deg, transparent 48deg);
   mix-blend-mode: screen;
-  animation: stageBeamRight 11s ease-in-out infinite;
+  animation: stageBeamRight 12s ease-in-out infinite;
   pointer-events: none;
+  will-change: transform, opacity;
 }
 
 .pino-vignette-modern {
@@ -327,31 +286,30 @@ video::-webkit-media-controls {
     rgba(0, 0, 0, 0.15) 62%,
     rgba(0, 0, 0, 0.94) 100%
   );
-  box-shadow: inset 0 0 70px 18px rgba(0, 0, 0, 0.90), inset 0 0 25px rgba(255, 215, 0, 0.25);
+  box-shadow: inset 0 0 60px 14px rgba(0, 0, 0, 0.88);
 }
 
 .pino-spark {
   position: absolute;
-  background: radial-gradient(circle, #FFD700 0%, rgba(255, 215, 0, 0) 70%);
+  background: #FFD700;
   border-radius: 50%;
   pointer-events: none;
+  will-change: transform, opacity;
   animation: dustFloat linear infinite;
 }
 
 .quote-animate {
-  animation: quoteReveal 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: quoteReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .font-quote {
   font-family: 'Cinzel', serif;
 }
 
-/* ========================================================================= */
-/* COUNTDOWN LANCIO OSPITI (15s + SCENOGRAFIA PALCO MODERNA 5 -> 0)          */
-/* ========================================================================= */
+/* COUNTDOWN LANCIO OSPITI */
 .countdown-backdrop {
   background: radial-gradient(circle at 50% 48%, #470e0d 0%, #170505 58%, #050101 100%);
-  transition: background 0.55s ease;
+  transition: background 0.5s ease;
 }
 
 .countdown-backdrop.final-five-mode {
@@ -362,87 +320,65 @@ video::-webkit-media-controls {
   background: linear-gradient(180deg, #FFFFFF 0%, #FFE875 45%, #D49B00 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 5px 0 #260908) drop-shadow(0 0 24px rgba(255, 215, 0, 0.65));
+  filter: drop-shadow(0 4px 0 #260908);
 }
 
 @keyframes pulseBeat {
-  0% { transform: scale(1.14); opacity: 1; }
-  100% { transform: scale(1.0); opacity: 0.96; }
+  0% { transform: scale3d(1.12, 1.12, 1); }
+  100% { transform: scale3d(1.0, 1.0, 1); }
 }
 
 @keyframes finalFiveImpact {
-  0% { transform: scale(1.48); filter: brightness(1.65); }
-  50% { transform: scale(0.95); filter: brightness(1.12); }
-  100% { transform: scale(1.0); filter: brightness(1); }
-}
-
-@keyframes stageImpulse {
-  0% { transform: scale(1.015); }
-  100% { transform: scale(1.0); }
+  0% { transform: scale3d(1.42, 1.42, 1); }
+  55% { transform: scale3d(0.96, 0.96, 1); }
+  100% { transform: scale3d(1.0, 1.0, 1); }
 }
 
 .countdown-beat {
-  animation: pulseBeat 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: pulseBeat 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .countdown-final-impact {
-  animation: finalFiveImpact 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.countdown-stage-impulse {
-  animation: stageImpulse 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: finalFiveImpact 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 </style>
 </head>
 <body>
 
-<!-- SCHERMO INTERO 3,00m x 2,00m -->
 <div id="ledwall-stage">
 
-  <!-- ========================================================= -->
-  <!-- BARRA LATERALE SINISTRA SPONSOR (4 RIQUADRI IDENTICI)     -->
-  <!-- ========================================================= -->
+  <!-- BARRA LATERALE SINISTRA SPONSOR -->
   <aside class="sponsor-sidebar border-r-2 border-festive-yellow/60">
-    <!-- 1. MAIN SPONSOR SINISTRA (Cosmetall) -->
     <div class="sponsor-slot sponsor-slot-fixed">
-      <img src="sponsor-fisso-sx.png" alt="Main Sponsor Sinistra" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+      <img src="sponsor-fisso-sx.png" alt="Main Sponsor Sinistra" decoding="async" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
       <span class="hidden font-title text-zinc-900 text-xl tracking-wider text-center leading-tight">MAIN SPONSOR SX</span>
     </div>
-    <!-- 2. ROTANTE SINISTRA A -->
     <div class="sponsor-slot">
-      <img id="rot-sx-1" src="sponsor-sx-1.png" alt="Sponsor Sinistra">
+      <img id="rot-sx-1" src="sponsor-sx-1.png" alt="Sponsor Sinistra" decoding="async">
       <span id="fallback-sx-1" class="hidden font-title text-zinc-800 text-xl tracking-wider text-center">SPONSOR SX 1</span>
     </div>
-    <!-- 3. ROTANTE SINISTRA B -->
     <div class="sponsor-slot">
-      <img id="rot-sx-2" src="sponsor-sx-2.png" alt="Sponsor Sinistra">
+      <img id="rot-sx-2" src="sponsor-sx-2.png" alt="Sponsor Sinistra" decoding="async">
       <span id="fallback-sx-2" class="hidden font-title text-zinc-800 text-xl tracking-wider text-center">SPONSOR SX 2</span>
     </div>
-    <!-- 4. ROTANTE SINISTRA C -->
     <div class="sponsor-slot">
-      <img id="rot-sx-3" src="sponsor-sx-3.png" alt="Sponsor Sinistra">
+      <img id="rot-sx-3" src="sponsor-sx-3.png" alt="Sponsor Sinistra" decoding="async">
       <span id="fallback-sx-3" class="hidden font-title text-zinc-800 text-xl tracking-wider text-center">SPONSOR SX 3</span>
     </div>
   </aside>
 
-  <!-- ========================================================= -->
-  <!-- AREA VIDEO CENTRALE (2,00m x 2,00m - QUADRATO 1:1)        -->
-  <!-- ========================================================= -->
+  <!-- AREA VIDEO CENTRALE -->
   <main id="center-video-area">
 
-    <!-- Flash luce morbida allo 0 per dissolvenza senza alcun salto -->
     <div id="countdown-flash" class="pointer-events-none gpu-layer absolute inset-0 z-[58] opacity-0" style="background: radial-gradient(circle, #ffffff 0%, #FFF2A6 55%, #FFD700 100%); transition: opacity 0.14s ease-out;"></div>
 
-    <!-- ========================================================= -->
-    <!-- MODALITÀ 1: SCHERMATA PRINCIPALE DI GALA (DEFAULT)        -->
-    <!-- ========================================================= -->
+    <!-- MODALITÀ 1: SCHERMATA PRINCIPALE -->
     <div id="show-principale" class="absolute inset-0 z-30 gala-backdrop flex flex-col items-center justify-between px-6 pt-6 pb-10 text-center overflow-hidden">
-      
-      <div class="pino-beam-gold opacity-70"></div>
-      <div class="absolute inset-0 shadow-[inset_0_0_90px_rgba(0,0,0,0.88)] pointer-events-none"></div>
+      <div class="pino-beam-gold opacity-65"></div>
+      <div class="absolute inset-0 shadow-[inset_0_0_80px_rgba(0,0,0,0.85)] pointer-events-none"></div>
       <div class="absolute inset-4 rounded-[2rem] border-2 border-festive-yellow/45 pointer-events-none"></div>
 
-      <div class="relative z-10 inline-flex items-center gap-3 bg-black/70 border-2 border-festive-yellow/80 px-6 py-1.5 rounded-full shadow-[0_0_25px_rgba(255,215,0,0.35)]">
+      <div class="relative z-10 inline-flex items-center gap-3 bg-black/75 border-2 border-festive-yellow/80 px-6 py-1.5 rounded-full">
         <span class="text-festive-yellow text-xs">★</span>
         <span class="font-title text-festive-yellow tracking-[0.26em] text-xl md:text-2xl uppercase">Capua • 5 – 8 Dicembre 2026</span>
         <span class="text-festive-yellow text-xs">★</span>
@@ -451,12 +387,12 @@ video::-webkit-media-controls {
       <div class="relative z-10 w-full flex flex-col items-center justify-center my-auto gala-float">
         <div class="relative w-48 h-48 md:w-52 md:h-52 mb-2 flex items-center justify-center">
           <div class="absolute inset-0 rounded-full border-2 border-dashed border-festive-yellow/75 gala-aura-ring"></div>
-          <div class="w-44 h-44 md:w-48 md:h-48 rounded-full border-4 border-festive-yellow p-2.5 bg-black/80 shadow-[0_0_55px_rgba(255,215,0,0.85)] flex items-center justify-center">
-            <img src="Logo immacolata tondo 2.png" alt="Stemma Immacolata Capuana" class="w-full h-full object-contain">
+          <div class="w-44 h-44 md:w-48 md:h-48 rounded-full border-4 border-festive-yellow p-2.5 bg-black/85 flex items-center justify-center">
+            <img src="Logo immacolata tondo 2.png" alt="Stemma Immacolata Capuana" decoding="async" class="w-full h-full object-contain">
           </div>
         </div>
 
-        <div class="w-full max-w-[760px] mx-auto px-2 drop-shadow-[0_14px_28px_rgba(0,0,0,0.98)]">
+        <div class="w-full max-w-[760px] mx-auto px-2">
           <svg viewBox="0 0 900 235" class="w-full h-auto block" role="img" aria-label="Immacolata Capuana">
             <text x="450" y="102" text-anchor="middle" font-family="'Fredoka', sans-serif" font-weight="700" font-size="112" fill="#141414" stroke="#ffffff" stroke-width="18" stroke-linejoin="round" paint-order="stroke fill" letter-spacing="-1">IMMACOLATA</text>
             <text x="450" y="212" text-anchor="middle" font-family="'Fredoka', sans-serif" font-weight="700" font-size="114" fill="#e61919" stroke="#ffffff" stroke-width="18" stroke-linejoin="round" paint-order="stroke fill" letter-spacing="0">CAPUANA</text>
@@ -473,30 +409,25 @@ video::-webkit-media-controls {
           Tradizione • Musica • Spettacolo
         </span>
       </div>
-
     </div>
 
-    <!-- ========================================================= -->
-    <!-- MODALITÀ 2: PHOTO LIVE (QR EXTRA-LARGE + SOLO APPROVATE)  -->
-    <!-- ========================================================= -->
+    <!-- MODALITÀ 2: PHOTO LIVE -->
     <div id="top-bar-live" class="hidden absolute top-3 left-0 right-0 z-40 flex justify-center pointer-events-none px-4">
-      <div class="bg-black/95 border-[3px] border-festive-yellow rounded-2xl px-5 py-3 shadow-[0_0_35px_rgba(255,215,0,0.6)] flex items-center gap-5">
-        <div class="bg-white p-2 rounded-xl flex-shrink-0 shadow-lg">
+      <div class="bg-black/95 border-[3px] border-festive-yellow rounded-2xl px-5 py-3 flex items-center gap-5">
+        <div class="bg-white p-2 rounded-xl flex-shrink-0">
           <img src="https://api.qrserver.com/v1/create-qr-code/?size=500x500&margin=1&data=https%3A%2F%2Fimmacolatacapuana.it%2F%3Fpag%3Dphotolive%23photo-live" alt="QR Code Photo Live" class="w-40 h-40 md:w-44 md:h-44 object-contain block">
         </div>
         <div class="text-left pr-1">
           <span class="block font-title tracking-wide text-festive-yellow text-4xl text-glow-gold uppercase leading-none">Inquadra & Scatta!</span>
           <span class="block text-white text-base font-bold leading-tight mt-1.5">Selfie in diretta</span>
-          <span class="inline-block text-white bg-festive-red text-sm font-bold uppercase tracking-wider mt-2 px-3 py-1 rounded-md shadow">Sul Ledwall</span>
+          <span class="inline-block text-white bg-festive-red text-sm font-bold uppercase tracking-wider mt-2 px-3 py-1 rounded-md">Sul Ledwall</span>
         </div>
       </div>
     </div>
 
     <div id="ledwall-container" class="hidden w-full h-full flex items-center justify-center px-5 pt-56 pb-4 z-20">
-      
-      <div id="welcome-screen" class="glass-welcome rounded-[2rem] px-6 py-4 text-center w-full max-w-[95%] mx-auto flex flex-col items-center justify-center shadow-2xl relative neon-animation">
-        
-        <div class="w-full max-w-[400px] mx-auto mb-1.5 drop-shadow-[0_6px_14px_rgba(0,0,0,0.95)]">
+      <div id="welcome-screen" class="glass-welcome rounded-[2rem] px-6 py-4 text-center w-full max-w-[95%] mx-auto flex flex-col items-center justify-center relative">
+        <div class="w-full max-w-[400px] mx-auto mb-1.5">
           <svg viewBox="0 0 900 315" class="w-full h-auto block" role="img" aria-label="Immacolata Capuana - 'Ngopp 'O Pont - Via Conte Landone">
             <text x="450" y="102" text-anchor="middle" font-family="'Fredoka', sans-serif" font-weight="700" font-size="112" fill="#141414" stroke="#ffffff" stroke-width="18" stroke-linejoin="round" paint-order="stroke fill" letter-spacing="-1">IMMACOLATA</text>
             <text x="450" y="212" text-anchor="middle" font-family="'Fredoka', sans-serif" font-weight="700" font-size="114" fill="#e61919" stroke="#ffffff" stroke-width="18" stroke-linejoin="round" paint-order="stroke fill" letter-spacing="0">CAPUANA</text>
@@ -504,7 +435,7 @@ video::-webkit-media-controls {
           </svg>
         </div>
         
-        <div class="w-16 h-16 rounded-full border-4 border-festive-yellow p-1 bg-black/70 shadow-[0_0_35px_rgba(255,215,0,0.6)] mb-1.5 flex items-center justify-center">
+        <div class="w-16 h-16 rounded-full border-4 border-festive-yellow p-1 bg-black/80 mb-1.5 flex items-center justify-center">
           <img src="Logo immacolata tondo 2.png" alt="Logo Immacolata Capuana" class="w-full h-full object-contain">
         </div>
 
@@ -517,106 +448,83 @@ video::-webkit-media-controls {
         </p>
 
         <div class="inline-flex items-center gap-2 bg-festive-red/40 border-2 border-festive-red text-festive-yellow px-4 py-1 rounded-xl text-xs font-bold tracking-wider uppercase">
-          <i class="fa-solid fa-camera-retro text-festive-yellow animate-bounce"></i> In attesa del primo selfie...
+          <i class="fa-solid fa-camera-retro text-festive-yellow"></i> In attesa del primo selfie...
         </div>
       </div>
 
       <div id="photo-slideshow" class="hidden w-full h-full flex items-center justify-center">
-        <img id="active-photo" src="" alt="Selfie Live" class="max-w-full max-h-full object-contain rounded-2xl border-4 border-festive-yellow/80 shadow-[0_0_40px_rgba(255,215,0,0.45)] fade-transition">
+        <img id="active-photo" src="" alt="Selfie Live" class="max-w-full max-h-full object-contain rounded-2xl border-4 border-festive-yellow/80 fade-transition">
       </div>
-
     </div>
 
-    <!-- ========================================================= -->
-    <!-- MODALITÀ 3: VISUAL MODERNO B&N + FRASI PINO DANIELE       -->
-    <!-- ========================================================= -->
+    <!-- MODALITÀ 3: TRIBUTE PINO DANIELE -->
     <div id="show-pino" class="opacity-0 pointer-events-none gpu-layer absolute inset-0 z-0 bg-black flex items-center justify-center overflow-hidden">
-      
       <img id="pino-photo-a" src="pino00001.jpg" alt="Pino Daniele" class="pino-layer opacity-100" style="object-position: center 25%;">
       <img id="pino-photo-b" src="" alt="Pino Daniele" class="pino-layer opacity-0" style="object-position: center 25%;">
       
       <div class="pino-beam-blue"></div>
       <div class="pino-beam-gold"></div>
-      
       <div id="pino-sparks-container" class="absolute inset-0 pointer-events-none"></div>
-
       <div class="absolute inset-0 pino-vignette-modern pointer-events-none"></div>
 
-      <div class="absolute top-4 left-1/2 -translate-x-1/2 bg-black/75 border border-festive-yellow/60 px-5 py-1 rounded-full backdrop-blur-md pointer-events-none z-10 shadow-[0_0_20px_rgba(255,215,0,0.3)]">
+      <div class="absolute top-4 left-1/2 -translate-x-1/2 bg-black/85 border border-festive-yellow/60 px-5 py-1 rounded-full pointer-events-none z-10">
         <span class="font-title text-festive-yellow tracking-[0.28em] text-base uppercase">Tribute Live • Pino Daniele</span>
       </div>
 
       <div id="pino-quote-box" class="absolute bottom-7 left-6 right-6 text-center pointer-events-none z-10 quote-animate">
         <div class="w-20 h-0.5 bg-gradient-to-r from-transparent via-festive-yellow to-transparent mx-auto mb-3"></div>
-        <p id="pino-quote-text" class="font-quote text-white text-2xl md:text-3xl font-bold leading-snug tracking-wide drop-shadow-[0_4px_14px_rgba(0,0,0,1)]">
+        <p id="pino-quote-text" class="font-quote text-white text-2xl md:text-3xl font-bold leading-snug tracking-wide">
           “Napule è mille culure, Napule è mille paure...”
         </p>
         <span id="pino-quote-song" class="inline-block mt-2 font-title text-festive-yellow text-glow-gold tracking-[0.24em] text-lg uppercase">
           — Napule è (1977)
         </span>
       </div>
-
     </div>
 
-    <!-- ========================================================= -->
-    <!-- MODALITÀ 4: LOCANDINA FISSA BIAGIO IZZO (SINGOLO LIVELLO) -->
-    <!-- ========================================================= -->
+    <!-- MODALITÀ 4: LOCANDINA BIAGIO IZZO -->
     <div id="show-izzo" class="opacity-0 pointer-events-none gpu-layer absolute inset-0 z-0 flex items-center justify-center overflow-hidden" style="background: radial-gradient(circle at center, #1e0a09 0%, #000000 100%);">
-      <img id="img-locandina-izzo" src="locandina-izzo.jpg" alt="Spettacolo Biagio Izzo" class="w-full h-full object-contain block gpu-layer">
+      <img id="img-locandina-izzo" src="locandina-izzo.jpg" alt="Spettacolo Biagio Izzo" decoding="async" class="w-full h-full object-contain block gpu-layer">
     </div>
 
-    <!-- ========================================================= -->
-    <!-- MODALITÀ 5: LOCANDINA FISSA DDM (SINGOLO LIVELLO)         -->
-    <!-- ========================================================= -->
+    <!-- MODALITÀ 5: LOCANDINA DDM -->
     <div id="show-ddm" class="opacity-0 pointer-events-none gpu-layer absolute inset-0 z-0 flex items-center justify-center overflow-hidden" style="background: radial-gradient(circle at center, #1a0b24 0%, #000000 100%);">
-      <img id="img-locandina-ddm" src="locandina-ddm.jpg" alt="Live Show DJ Set DDM" class="w-full h-full object-contain block gpu-layer">
+      <img id="img-locandina-ddm" src="locandina-ddm.jpg" alt="Live Show DJ Set DDM" decoding="async" class="w-full h-full object-contain block gpu-layer">
     </div>
 
-    <!-- ========================================================= -->
-    <!-- MODALITÀ 6: VIDEO SPOILER VILLAGGIO DI BABBO NATALE       -->
-    <!-- ========================================================= -->
+    <!-- MODALITÀ 6: VIDEO SPOILER VILLAGGIO DI BABBO NATALE -->
     <div id="show-babbo-video" class="opacity-0 pointer-events-none absolute inset-0 z-0 bg-black flex items-center justify-center">
-      <video id="babbo-spoiler-player" src="spoiler-babbo-natale.mp4" class="gpu-layer w-full h-full object-contain" playsinline webkit-playsinline loop preload="auto"></video>
+      <video id="babbo-spoiler-player" src="spoiler-babbo-natale.mp4" class="gpu-layer w-full h-full object-contain" playsinline webkit-playsinline loop preload="metadata"></video>
     </div>
 
-    <!-- ========================================================= -->
-    <!-- MODALITÀ 7: QR CODE GIGANTE 2x2M INSTAGRAM VILLAGGIO      -->
-    <!-- ========================================================= -->
+    <!-- MODALITÀ 7: QR CODE GIGANTE VILLAGGIO -->
     <div id="show-babbo-qr" class="opacity-0 pointer-events-none gpu-layer absolute inset-0 z-0 bg-white flex items-center justify-center p-4">
-      <img id="img-babbo-qr" src="qr-babbo-natale.png" alt="QR Code Instagram Villaggio di Babbo Natale" class="w-full h-full object-contain block gpu-layer">
+      <img id="img-babbo-qr" src="qr-babbo-natale.png" alt="QR Code Instagram Villaggio di Babbo Natale" decoding="async" class="w-full h-full object-contain block gpu-layer">
     </div>
 
-    <!-- ========================================================= -->
-    <!-- MODALITÀ 8: LOCANDINA VILLAGGIO DI BABBO NATALE (BORDI)   -->
-    <!-- ========================================================= -->
+    <!-- MODALITÀ 8: LOCANDINA VILLAGGIO DI BABBO NATALE -->
     <div id="show-babbo-locandina" class="opacity-0 pointer-events-none gpu-layer absolute inset-0 z-0 flex items-center justify-center overflow-hidden" style="background: radial-gradient(circle at center, #5c1311 0%, #240706 100%);">
-      <canvas id="babbo-locandina-ambient" width="32" height="32" class="gpu-layer absolute inset-0 w-full h-full object-cover scale-125 blur-xl brightness-95 saturate-150 pointer-events-none"></canvas>
-      <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at center, rgba(0,0,0,0.05) 35%, rgba(26,5,5,0.52) 100%);"></div>
-      <img id="img-babbo-locandina" src="locandina-babbo-natale.jpg" alt="Locandina Villaggio di Babbo Natale" onload="disegnaSfondoAmbientaleBabbo()" class="relative z-10 h-full w-auto max-w-full object-contain shadow-[0_0_55px_rgba(0,0,0,0.95)] border-x-4 border-festive-yellow block gpu-layer">
+      <canvas id="babbo-locandina-ambient" width="16" height="16" class="gpu-layer absolute inset-0 w-full h-full object-cover scale-125 brightness-75 saturate-150 pointer-events-none"></canvas>
+      <img id="img-babbo-locandina" src="locandina-babbo-natale.jpg" alt="Locandina Villaggio di Babbo Natale" decoding="async" onload="disegnaSfondoAmbientaleBabbo()" class="relative z-10 h-full w-auto max-w-full object-contain border-x-4 border-festive-yellow block gpu-layer">
     </div>
 
-    <!-- ========================================================= -->
-    <!-- MODALITÀ 9: 3 VIDEO SPOT MAIN SPONSOR BCC (ZERO CLICK)    -->
-    <!-- ========================================================= -->
+    <!-- MODALITÀ 9: 3 VIDEO SPOT BCC -->
     <div id="show-bcc-video" class="opacity-0 pointer-events-none absolute inset-0 z-0 bg-white flex items-center justify-center overflow-hidden">
-      <canvas id="bcc-ambient-canvas" width="24" height="24" class="gpu-layer absolute inset-0 w-full h-full object-cover scale-125 blur-xl opacity-95 pointer-events-none"></canvas>
-      <video id="bcc-player-1" src="spot-bcc-1.mp4" class="opacity-0 pointer-events-none gpu-layer absolute inset-0 z-10 w-full h-full object-contain" muted playsinline webkit-playsinline loop preload="auto"></video>
-      <video id="bcc-player-2" src="spot-bcc-2.mp4" class="opacity-0 pointer-events-none gpu-layer absolute inset-0 z-10 w-full h-full object-contain" muted playsinline webkit-playsinline loop preload="auto"></video>
-      <video id="bcc-player-3" src="spot-bcc-3.mp4" class="opacity-0 pointer-events-none gpu-layer absolute inset-0 z-10 w-full h-full object-contain" muted playsinline webkit-playsinline loop preload="auto"></video>
+      <canvas id="bcc-ambient-canvas" width="16" height="16" class="gpu-layer absolute inset-0 w-full h-full object-cover scale-125 opacity-95 pointer-events-none"></canvas>
+      <video id="bcc-player-1" src="spot-bcc-1.mp4" class="opacity-0 pointer-events-none gpu-layer absolute inset-0 z-10 w-full h-full object-contain" muted playsinline webkit-playsinline loop preload="metadata"></video>
+      <video id="bcc-player-2" src="spot-bcc-2.mp4" class="opacity-0 pointer-events-none gpu-layer absolute inset-0 z-10 w-full h-full object-contain" muted playsinline webkit-playsinline loop preload="metadata"></video>
+      <video id="bcc-player-3" src="spot-bcc-3.mp4" class="opacity-0 pointer-events-none gpu-layer absolute inset-0 z-10 w-full h-full object-contain" muted playsinline webkit-playsinline loop preload="metadata"></video>
     </div>
 
-    <!-- ========================================================= -->
-    <!-- MODALITÀ 10: COUNTDOWN 15s + SCENOGRAFIA PALCO 5 -> 0     -->
-    <!-- ========================================================= -->
+    <!-- MODALITÀ 10: COUNTDOWN 15s -->
     <div id="show-countdown" class="opacity-0 pointer-events-none gpu-layer absolute inset-0 z-0 countdown-backdrop flex flex-col items-center justify-between px-6 py-7 text-center overflow-hidden">
-      <canvas id="countdown-fx-canvas" width="640" height="640" class="gpu-layer absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+      <canvas id="countdown-fx-canvas" width="480" height="480" class="gpu-layer absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
-      <div class="absolute inset-0 shadow-[inset_0_0_95px_rgba(0,0,0,0.9)] pointer-events-none z-[1]"></div>
+      <div class="absolute inset-0 shadow-[inset_0_0_85px_rgba(0,0,0,0.88)] pointer-events-none z-[1]"></div>
       <div id="countdown-inner-frame" class="absolute inset-4 rounded-[2rem] border-2 border-festive-yellow/45 pointer-events-none z-[1] transition-colors duration-300"></div>
 
-      <!-- Intestazione superiore -->
       <div class="relative z-10 flex flex-col items-center mt-1">
-        <div class="inline-flex items-center gap-3 bg-black/80 border-2 border-festive-yellow/85 px-6 py-1.5 rounded-full shadow-[0_0_25px_rgba(255,215,0,0.4)] mb-3">
+        <div class="inline-flex items-center gap-3 bg-black/85 border-2 border-festive-yellow/85 px-6 py-1.5 rounded-full mb-3">
           <span class="w-2.5 h-2.5 rounded-full bg-festive-red animate-ping"></span>
           <span class="font-title text-festive-yellow tracking-[0.28em] text-xl md:text-2xl uppercase">Tra Poco Sul Palco</span>
         </div>
@@ -629,11 +537,10 @@ video::-webkit-media-controls {
         </span>
       </div>
 
-      <!-- Nucleo centrale Countdown 15 -> 0 -->
       <div class="relative z-10 flex flex-col items-center justify-center my-auto">
         <div class="relative w-56 h-56 md:w-64 md:h-64 flex items-center justify-center">
-          <svg viewBox="0 0 220 220" class="w-full h-full -rotate-90 drop-shadow-[0_0_35px_rgba(255,215,0,0.65)]">
-            <circle cx="110" cy="110" r="92" fill="rgba(0,0,0,0.72)" stroke="rgba(255,215,0,0.22)" stroke-width="10"></circle>
+          <svg viewBox="0 0 220 220" class="w-full h-full -rotate-90">
+            <circle cx="110" cy="110" r="92" fill="rgba(0,0,0,0.75)" stroke="rgba(255,215,0,0.22)" stroke-width="10"></circle>
             <circle id="countdown-ring-progress" cx="110" cy="110" r="92" fill="none" stroke="#FFD700" stroke-width="12" stroke-linecap="round" stroke-dasharray="578.05" stroke-dashoffset="0" style="transition: stroke-dashoffset 0.92s linear, stroke 0.25s ease;"></circle>
           </svg>
           <span id="countdown-number" class="absolute font-title text-8xl md:text-9xl text-festive-yellow text-glow-gold leading-none select-none">
@@ -642,7 +549,6 @@ video::-webkit-media-controls {
         </div>
       </div>
 
-      <!-- Footer Ledwall -->
       <div class="relative z-10 flex flex-col items-center mb-1">
         <div class="w-48 h-0.5 bg-gradient-to-r from-transparent via-festive-yellow to-transparent mb-2"></div>
         <span class="font-title text-white/90 tracking-[0.26em] text-xl uppercase">Immacolata Capuana • Live</span>
@@ -651,35 +557,28 @@ video::-webkit-media-controls {
 
   </main>
 
-  <!-- ========================================================= -->
-  <!-- BARRA LATERALE DESTRA SPONSOR (4 RIQUADRI IDENTICI)       -->
-  <!-- ========================================================= -->
+  <!-- BARRA LATERALE DESTRA SPONSOR -->
   <aside class="sponsor-sidebar border-l-2 border-festive-yellow/60">
-    <!-- 1. MAIN SPONSOR DESTRA -->
     <div class="sponsor-slot sponsor-slot-fixed" style="padding: 2px;">
-      <img src="sponsor-fisso-dx.png?v=3" alt="Main Sponsor Destra" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+      <img src="sponsor-fisso-dx.png?v=3" alt="Main Sponsor Destra" decoding="async" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
       <span class="hidden font-title text-zinc-900 text-xl tracking-wider text-center leading-tight">MAIN SPONSOR DX</span>
     </div>
-    <!-- 2. ROTANTE DESTRA A -->
     <div class="sponsor-slot">
-      <img id="rot-dx-1" src="sponsor-dx-1.png" alt="Sponsor Destra">
+      <img id="rot-dx-1" src="sponsor-dx-1.png" alt="Sponsor Destra" decoding="async">
       <span id="fallback-dx-1" class="hidden font-title text-zinc-800 text-xl tracking-wider text-center">SPONSOR DX 1</span>
     </div>
-    <!-- 3. ROTANTE DESTRA B -->
     <div class="sponsor-slot">
-      <img id="rot-dx-2" src="sponsor-dx-2.png" alt="Sponsor Destra">
+      <img id="rot-dx-2" src="sponsor-dx-2.png" alt="Sponsor Destra" decoding="async">
       <span id="fallback-dx-2" class="hidden font-title text-zinc-800 text-xl tracking-wider text-center">SPONSOR DX 2</span>
     </div>
-    <!-- 4. ROTANTE DESTRA C -->
     <div class="sponsor-slot">
-      <img id="rot-dx-3" src="sponsor-dx-3.png" alt="Sponsor Destra">
+      <img id="rot-dx-3" src="sponsor-dx-3.png" alt="Sponsor Destra" decoding="async">
       <span id="fallback-dx-3" class="hidden font-title text-zinc-800 text-xl tracking-wider text-center">SPONSOR DX 3</span>
     </div>
   </aside>
 
 </div>
 
-<!-- SCRIPT SUPABASE, ROTAZIONE SPONSOR & REGIA REMOTA -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL = 'https://crmobnweejiepmsbteme.supabase.co';
@@ -689,7 +588,7 @@ const { createClient } = supabase;
 const _supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 // =========================================================================
-// SFONDO AMBIENTALE LOCANDINA BABBO NATALE + PRE-DECODIFICA GPU
+// PRE-DECODIFICA HARDWARE DI TUTTE LE IMMAGINI (ZERO SCATTI AL CAMBIO)
 // =========================================================================
 function disegnaSfondoAmbientaleBabbo() {
   const img = document.getElementById('img-babbo-locandina');
@@ -697,9 +596,7 @@ function disegnaSfondoAmbientaleBabbo() {
   if (!img || !canvas) return;
   const ctx = canvas.getContext('2d', { alpha: false });
   if (img.complete && img.naturalWidth > 0) {
-    try {
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-    } catch (e) {}
+    try { ctx.drawImage(img, 0, 0, canvas.width, canvas.height); } catch (e) {}
   }
 }
 
@@ -725,41 +622,49 @@ window.addEventListener('DOMContentLoaded', predecodificaLocandine);
 window.addEventListener('load', disegnaSfondoAmbientaleBabbo);
 
 // =========================================================================
-// CONFIGURAZIONE ELENCO SPONSOR A ROTAZIONE (3 PAGINE DA 3 = 9 POSTI PER LATO)
+// ELENCO SPONSOR A ROTAZIONE (3 PAGINE DA 3 = 9 POSTI PER LATO)
 // =========================================================================
 const sponsorSinistra = [
   // Pagina 1
-  { src: 'sponsor-sx-1.png', label: 'SPONSOR SX 1', pronto: null },
-  { src: 'sponsor-sx-2.png', label: 'SPONSOR SX 2', pronto: null },
-  { src: 'sponsor-sx-3.png', label: 'SPONSOR SX 3', pronto: null },
+  { src: 'sponsor-sx-1.png', label: 'SPONSOR SX 1', pronto: null, pad: '12px' },
+  { src: 'sponsor-sx-2.png', label: 'SPONSOR SX 2', pronto: null, pad: '6px' },
+  { src: 'sponsor-sx-3.png', label: 'SPONSOR SX 3', pronto: null, pad: '4px' },
   // Pagina 2
-  { src: 'sponsor-sx-4.png', label: 'SPONSOR SX 4', pronto: null },
-  { src: 'sponsor-sx-5.png', label: 'SPONSOR SX 5', pronto: null },
-  { src: 'sponsor-sx-6.png', label: 'SPONSOR SX 6', pronto: null },
+  { src: 'sponsor-sx-4.png', label: 'SPONSOR SX 4', pronto: null, pad: '8px' },
+  { src: 'sponsor-sx-5.png', label: 'SPONSOR SX 5', pronto: null, pad: '8px' },
+  { src: 'sponsor-sx-6.png', label: 'SPONSOR SX 6', pronto: null, pad: '4px' },
   // Pagina 3
-  { src: 'sponsor-sx-7.png', label: 'SPONSOR SX 7', pronto: null },
-  { src: 'sponsor-sx-8.png', label: 'SPONSOR SX 8', pronto: null },
-  { src: 'sponsor-sx-9.png', label: 'SPONSOR SX 9', pronto: null }
+  { src: 'sponsor-sx-7.png', label: 'SPONSOR SX 7', pronto: null, pad: '12px' },
+  { src: 'sponsor-sx-8.png', label: 'SPONSOR SX 8', pronto: null, pad: '12px' },
+  { src: 'sponsor-sx-9.png', label: 'SPONSOR SX 9', pronto: null, pad: '12px' }
 ];
 
 const sponsorDestra = [
   // Pagina 1
-  { src: 'sponsor-dx-1.png', label: 'SPONSOR DX 1', pronto: null },
-  { src: 'sponsor-dx-2.png', label: 'SPONSOR DX 2', pronto: null },
-  { src: 'sponsor-dx-3.png', label: 'SPONSOR DX 3', pronto: null },
+  { src: 'sponsor-dx-1.png', label: 'SPONSOR DX 1', pronto: null, pad: '12px' },
+  { src: 'sponsor-dx-2.png', label: 'SPONSOR DX 2', pronto: null, pad: '14px' },
+  { src: 'sponsor-dx-3.png', label: 'SPONSOR DX 3', pronto: null, pad: '12px' },
   // Pagina 2
-  { src: 'sponsor-dx-4.png', label: 'SPONSOR DX 4', pronto: null },
-  { src: 'sponsor-dx-5.png', label: 'SPONSOR DX 5', pronto: null },
-  { src: 'sponsor-dx-6.png', label: 'SPONSOR DX 6', pronto: null },
+  { src: 'sponsor-dx-4.png', label: 'SPONSOR DX 4', pronto: null, pad: '6px' },
+  { src: 'sponsor-dx-5.png', label: 'SPONSOR DX 5', pronto: null, pad: '4px' },
+  { src: 'sponsor-dx-6.png', label: 'SPONSOR DX 6', pronto: null, pad: '8px' },
   // Pagina 3
-  { src: 'sponsor-dx-7.png', label: 'SPONSOR DX 7', pronto: null },
-  { src: 'sponsor-dx-8.png', label: 'SPONSOR DX 8', pronto: null },
-  { src: 'sponsor-dx-9.png', label: 'SPONSOR DX 9', pronto: null }
+  { src: 'sponsor-dx-7.png', label: 'SPONSOR DX 7', pronto: null, pad: '12px' },
+  { src: 'sponsor-dx-8.png', label: 'SPONSOR DX 8', pronto: null, pad: '12px' },
+  { src: 'sponsor-dx-9.png', label: 'SPONSOR DX 9', pronto: null, pad: '12px' }
 ];
 
+// Precarica E decodifica in GPU ogni sponsor all'avvio
 [...sponsorSinistra, ...sponsorDestra].forEach(item => {
   const preImg = new Image();
-  preImg.onload = () => { item.pronto = true; };
+  preImg.decoding = 'async';
+  preImg.onload = () => {
+    if (typeof preImg.decode === 'function') {
+      preImg.decode().then(() => { item.pronto = true; }).catch(() => { item.pronto = true; });
+    } else {
+      item.pronto = true;
+    }
+  };
   preImg.onerror = () => { item.pronto = false; };
   preImg.src = item.src;
 });
@@ -773,54 +678,24 @@ function impostaImmagineSponsor(imgId, fallbackId, item) {
   if (!img || !fallback) return;
 
   const slot = img.parentElement;
-  if (slot) {
-    if (item.src === 'sponsor-sx-2.png' || item.src === 'sponsor-dx-4.png') {
-      slot.style.padding = '6px';
-    } else if (
-      item.src === 'sponsor-sx-3.png' ||
-      item.src === 'sponsor-sx-6.png' ||
-      item.src === 'sponsor-dx-5.png'
-    ) {
-      slot.style.padding = '4px';
-    } else if (
-      item.src === 'sponsor-sx-4.png' ||
-      item.src === 'sponsor-sx-5.png' ||
-      item.src === 'sponsor-dx-6.png'
-    ) {
-      slot.style.padding = '8px';
-    } else if (item.src === 'sponsor-dx-2.png') {
-      slot.style.padding = '14px';
-    } else {
-      slot.style.padding = '12px';
-    }
+  if (slot && slot.style.padding !== item.pad) {
+    slot.style.padding = item.pad;
   }
 
   if (item.pronto === false) {
-    img.style.display = 'none';
-    fallback.textContent = item.label;
+    if (img.style.display !== 'none') img.style.display = 'none';
+    if (fallback.textContent !== item.label) fallback.textContent = item.label;
     fallback.classList.remove('hidden');
     return;
   }
 
-  if (item.pronto === true) {
-    fallback.classList.add('hidden');
+  fallback.classList.add('hidden');
+  if (img.getAttribute('src') !== item.src) {
     img.src = item.src;
-    img.style.display = 'block';
-    return;
   }
-
-  img.onerror = function() {
-    item.pronto = false;
-    img.style.display = 'none';
-    fallback.textContent = item.label;
-    fallback.classList.remove('hidden');
-  };
-  img.onload = function() {
-    item.pronto = true;
-    fallback.classList.add('hidden');
+  if (img.style.display !== 'block') {
     img.style.display = 'block';
-  };
-  img.src = item.src;
+  }
 }
 
 function ruotaSponsorLaterali() {
@@ -841,7 +716,7 @@ ruotaSponsorLaterali();
 setInterval(ruotaSponsorLaterali, 5000);
 
 // =========================================================================
-// 15 SLIDE PINO DANIELE CON INQUADRATURA PERSONALIZZATA (posY) PER OGNI FOTO
+// 15 SLIDE PINO DANIELE PRE-DECODIFICATE IN GPU
 // =========================================================================
 const slidesPinoDaniele = [
   { img: 'pino00001.jpg', posY: '20%', frase: '“Napule è mille culure, Napule è mille paure...”', brano: 'Napule è (1977)' },
@@ -865,7 +740,13 @@ let slideValidePino = [];
 const controlloImmaginiPino = Promise.all(
   slidesPinoDaniele.map(slide => new Promise(resolve => {
     const testImg = new Image();
-    testImg.onload = () => resolve(slide);
+    testImg.onload = () => {
+      if (typeof testImg.decode === 'function') {
+        testImg.decode().then(() => resolve(slide)).catch(() => resolve(slide));
+      } else {
+        resolve(slide);
+      }
+    };
     testImg.onerror = () => resolve(null);
     testImg.src = slide.img;
   }))
@@ -890,7 +771,7 @@ let currentIndex = 0;
 let slideshowInterval = null;
 
 // =========================================================================
-// GESTIONE VIDEO ZERO-CLICK SU SAFARI (PULITA, SENZA PAUSE IN BACKGROUND)
+// GESTIONE VIDEO ZERO-CLICK SU SAFARI
 // =========================================================================
 let activeBccVideo = null;
 let ambientTimer = null;
@@ -931,10 +812,8 @@ function avviaSfondoAmbientale(videoEl) {
     if (ambientTimer) clearInterval(ambientTimer);
     ambientTimer = setInterval(() => {
         if (!activeBccVideo || activeBccVideo.paused || activeBccVideo.readyState < 2) return;
-        try {
-            ctx.drawImage(activeBccVideo, 0, 0, canvas.width, canvas.height);
-        } catch (e) {}
-    }, 150);
+        try { ctx.drawImage(activeBccVideo, 0, 0, canvas.width, canvas.height); } catch (e) {}
+    }, 250);
 }
 
 function fermaSfondoAmbientale() {
@@ -991,10 +870,6 @@ function avviaVideo(player, conAudio = true) {
 
     eseguiPlayImmediato(player, conAudio);
 
-    requestAnimationFrame(() => {
-        eseguiPlayImmediato(player, conAudio);
-    });
-
     const onPronto = () => {
         if (player.dataset.attivo === '1' && player.paused) {
             eseguiPlayImmediato(player, conAudio);
@@ -1008,10 +883,10 @@ setInterval(() => {
     if (videoAttivoCorrente && videoAttivoCorrente.dataset.attivo === '1' && videoAttivoCorrente.paused) {
         eseguiPlayImmediato(videoAttivoCorrente, audioAttivoCorrente);
     }
-}, 250);
+}, 500);
 
 // =========================================================================
-// SCENOGRAFIA PALCO MODERNA 60FPS (FASCI LUCE + BARRE LED + SCINTILLE ORO)
+// SCENOGRAFIA COUNTDOWN (OTTIMIZZATA A 480x480 PER FLUIDITÀ ASSOLUTA)
 // =========================================================================
 let fxAnimId = null;
 let fxSecCorrente = 15;
@@ -1021,20 +896,20 @@ let fxSweepTime = 0;
 
 function attivaImpulsoScenografico(isFinale) {
   fxBeatPulse = isFinale ? 1.0 : 0.35;
-  const count = isFinale ? 38 : 10;
+  const count = isFinale ? 26 : 8;
   const palette = isFinale
     ? ['#FFFFFF', '#FFF3B0', '#FFD700', '#FF9F1C']
     : ['#FFD700', '#FFE875'];
 
   for (let i = 0; i < count; i++) {
     fxEmbers.push({
-      x: 40 + Math.random() * 560,
-      y: 635 + Math.random() * 20,
-      vx: (Math.random() - 0.5) * (isFinale ? 2.4 : 1.1),
-      vy: -(isFinale ? (3.5 + Math.random() * 6.5) : (1.8 + Math.random() * 2.5)),
+      x: 30 + Math.random() * 420,
+      y: 475 + Math.random() * 15,
+      vx: (Math.random() - 0.5) * (isFinale ? 2.0 : 0.9),
+      vy: -(isFinale ? (2.8 + Math.random() * 4.8) : (1.4 + Math.random() * 2.0)),
       life: 1.0,
-      decay: isFinale ? (0.011 + Math.random() * 0.012) : (0.012 + Math.random() * 0.01),
-      size: isFinale ? (2.2 + Math.random() * 3.8) : (1.5 + Math.random() * 2.2),
+      decay: isFinale ? (0.013 + Math.random() * 0.012) : (0.014 + Math.random() * 0.01),
+      size: isFinale ? (2.0 + Math.random() * 3.0) : (1.5 + Math.random() * 1.8),
       color: palette[Math.floor(Math.random() * palette.length)]
     });
   }
@@ -1051,17 +926,17 @@ function avviaCanvasCountdownFX() {
   if (fxAnimId) cancelAnimationFrame(fxAnimId);
 
   function renderLoop() {
-    ctx.clearRect(0, 0, 640, 640);
+    ctx.clearRect(0, 0, 480, 480);
     const isFinalFive = fxSecCorrente <= 5 && fxSecCorrente > 0;
     const intensity = isFinalFive ? (1 + (6 - fxSecCorrente) * 0.25) : 1;
 
     fxSweepTime += isFinalFive ? 0.045 : 0.016;
     fxBeatPulse *= 0.91;
 
-    const cx = 320;
-    const cy = 330;
-    const glowRadius = (isFinalFive ? 210 : 155) + fxBeatPulse * 45;
-    const centerGlow = ctx.createRadialGradient(cx, cy, 10, cx, cy, glowRadius);
+    const cx = 240;
+    const cy = 248;
+    const glowRadius = (isFinalFive ? 160 : 115) + fxBeatPulse * 35;
+    const centerGlow = ctx.createRadialGradient(cx, cy, 8, cx, cy, glowRadius);
     if (isFinalFive) {
       centerGlow.addColorStop(0, `rgba(255, 230, 110, ${0.32 + fxBeatPulse * 0.28})`);
       centerGlow.addColorStop(0.55, `rgba(230, 57, 70, ${0.22 + fxBeatPulse * 0.18})`);
@@ -1071,18 +946,18 @@ function avviaCanvasCountdownFX() {
       centerGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
     }
     ctx.fillStyle = centerGlow;
-    ctx.fillRect(0, 0, 640, 640);
+    ctx.fillRect(0, 0, 480, 480);
 
     const beamCount = isFinalFive ? 4 : 2;
     for (let b = 0; b < beamCount; b++) {
-      const originX = (b % 2 === 0) ? (90 + b * 60) : (550 - (b - 1) * 60);
+      const originX = (b % 2 === 0) ? (68 + b * 45) : (412 - (b - 1) * 45);
       const sway = Math.sin(fxSweepTime + b * 1.4) * (isFinalFive ? 0.34 : 0.22);
 
       ctx.save();
-      ctx.translate(originX, -15);
+      ctx.translate(originX, -12);
       ctx.rotate(sway);
 
-      const beamGrad = ctx.createLinearGradient(0, 0, 0, 670);
+      const beamGrad = ctx.createLinearGradient(0, 0, 0, 500);
       if (isFinalFive) {
         const alpha = (0.16 + fxBeatPulse * 0.14) * Math.min(1.4, intensity * 0.75);
         beamGrad.addColorStop(0, b % 2 === 0 ? `rgba(255, 235, 140, ${alpha})` : `rgba(255, 95, 105, ${alpha})`);
@@ -1095,61 +970,45 @@ function avviaCanvasCountdownFX() {
 
       ctx.fillStyle = beamGrad;
       ctx.beginPath();
-      ctx.moveTo(-14, 0);
-      ctx.lineTo(14, 0);
-      ctx.lineTo(135, 670);
-      ctx.lineTo(-135, 670);
+      ctx.moveTo(-10, 0);
+      ctx.lineTo(10, 0);
+      ctx.lineTo(100, 500);
+      ctx.lineTo(-100, 500);
       ctx.closePath();
       ctx.fill();
       ctx.restore();
     }
 
     if (isFinalFive) {
-      const barHeight = 140 + (6 - fxSecCorrente) * 58 + fxBeatPulse * 65;
+      const barHeight = 105 + (6 - fxSecCorrente) * 42 + fxBeatPulse * 48;
       const barAlpha = 0.55 + fxBeatPulse * 0.4;
 
-      const leftGrad = ctx.createLinearGradient(0, 620, 0, 620 - barHeight);
+      const leftGrad = ctx.createLinearGradient(0, 465, 0, 465 - barHeight);
       leftGrad.addColorStop(0, `rgba(255, 215, 0, ${barAlpha})`);
       leftGrad.addColorStop(0.6, `rgba(230, 57, 70, ${barAlpha * 0.85})`);
       leftGrad.addColorStop(1, 'rgba(230, 57, 70, 0)');
 
       ctx.fillStyle = leftGrad;
-      ctx.fillRect(22, 620 - barHeight, 6, barHeight);
-      ctx.fillRect(612, 620 - barHeight, 6, barHeight);
-    }
-
-    if (Math.random() < (isFinalFive ? 0.85 : 0.3)) {
-      fxEmbers.push({
-        x: 35 + Math.random() * 570,
-        y: 642,
-        vx: (Math.random() - 0.5) * 1.4,
-        vy: -(isFinalFive ? (2.6 + Math.random() * 4.2) : (1.3 + Math.random() * 1.8)),
-        life: 1.0,
-        decay: 0.011 + Math.random() * 0.009,
-        size: isFinalFive ? (2.0 + Math.random() * 3.0) : (1.5 + Math.random() * 1.8),
-        color: Math.random() > 0.35 ? '#FFD700' : '#FFF3B0'
-      });
+      ctx.fillRect(16, 465 - barHeight, 5, barHeight);
+      ctx.fillRect(459, 465 - barHeight, 5, barHeight);
     }
 
     for (let i = fxEmbers.length - 1; i >= 0; i--) {
       const p = fxEmbers[i];
-      p.x += p.vx + Math.sin(fxSweepTime * 2 + i) * 0.25;
+      p.x += p.vx;
       p.y += p.vy;
       p.life -= p.decay;
       if (p.life <= 0 || p.y < -10) {
         fxEmbers.splice(i, 1);
         continue;
       }
-      ctx.save();
       ctx.globalAlpha = Math.max(0, p.life);
       ctx.fillStyle = p.color;
-      ctx.shadowColor = p.color;
-      ctx.shadowBlur = 10;
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.size * (0.5 + p.life * 0.5), 0, Math.PI * 2);
       ctx.fill();
-      ctx.restore();
     }
+    ctx.globalAlpha = 1.0;
 
     fxAnimId = requestAnimationFrame(renderLoop);
   }
@@ -1166,24 +1025,12 @@ function fermaCanvasCountdownFX() {
 }
 
 // =========================================================================
-// COUNTDOWN LANCIO OSPITI (15s -> TRANSIZIONE ZERO-SCATTI ALLA LOCANDINA)
+// COUNTDOWN LANCIO OSPITI
 // =========================================================================
 const CONFIG_COUNTDOWN_OSPITI = {
-  countdown_izzo: {
-    titolo: 'BIAGIO IZZO',
-    sottotitolo: 'CABARET & LIVE SHOW',
-    targetMod: 'izzo'
-  },
-  countdown_ddm: {
-    titolo: 'DJ SET DDM',
-    sottotitolo: 'LIVE SHOW',
-    targetMod: 'ddm'
-  },
-  countdown_pino: {
-    titolo: 'PINO DANIELE',
-    sottotitolo: 'TRIBUTE LIVE',
-    targetMod: 'pino'
-  }
+  countdown_izzo: { titolo: 'BIAGIO IZZO', sottotitolo: 'CABARET & LIVE SHOW', targetMod: 'izzo' },
+  countdown_ddm: { titolo: 'DJ SET DDM', sottotitolo: 'LIVE SHOW', targetMod: 'ddm' },
+  countdown_pino: { titolo: 'PINO DANIELE', sottotitolo: 'TRIBUTE LIVE', targetMod: 'pino' }
 };
 
 function resetStileCountdown() {
@@ -1192,7 +1039,7 @@ function resetStileCountdown() {
   const numEl = document.getElementById('countdown-number');
   const ringEl = document.getElementById('countdown-ring-progress');
 
-  if (box) box.classList.remove('final-five-mode', 'countdown-stage-impulse');
+  if (box) box.classList.remove('final-five-mode');
   if (frame) frame.style.borderColor = 'rgba(255, 215, 0, 0.45)';
   if (numEl) {
     numEl.classList.remove('text-white', 'text-glow-finale', 'countdown-final-impact', 'countdown-beat');
@@ -1228,18 +1075,8 @@ function avviaCountdownOspite(mod) {
     fxSecCorrente = sec;
     const isFinalFive = sec <= 5 && sec > 0;
 
-    if (boxEl) {
-      boxEl.classList.toggle('final-five-mode', sec <= 5);
-      if (isFinalFive) {
-        boxEl.classList.remove('countdown-stage-impulse');
-        void boxEl.offsetWidth;
-        boxEl.classList.add('countdown-stage-impulse');
-      }
-    }
-
-    if (frameEl) {
-      frameEl.style.borderColor = sec <= 5 ? 'rgba(255, 215, 0, 0.95)' : 'rgba(255, 215, 0, 0.45)';
-    }
+    if (boxEl) boxEl.classList.toggle('final-five-mode', sec <= 5);
+    if (frameEl) frameEl.style.borderColor = sec <= 5 ? 'rgba(255, 215, 0, 0.95)' : 'rgba(255, 215, 0, 0.45)';
 
     if (numEl) {
       numEl.textContent = sec;
@@ -1255,9 +1092,7 @@ function avviaCountdownOspite(mod) {
       }
     }
 
-    if (sec > 0) {
-      attivaImpulsoScenografico(isFinalFive);
-    }
+    if (sec > 0) attivaImpulsoScenografico(isFinalFive);
 
     if (ringEl) {
       const frazione = Math.max(0, sec) / durataTotale;
@@ -1297,7 +1132,7 @@ function avviaCountdownOspite(mod) {
 
         if (flashEl) {
           requestAnimationFrame(() => {
-            flashEl.style.transition = 'opacity 0.42s ease-in-out';
+            flashEl.style.transition = 'opacity 0.4s ease-in-out';
             flashEl.style.opacity = '0';
           });
         }
@@ -1319,13 +1154,8 @@ function gestisciComandoRegia(rawMod) {
     const mod = parti[0];
     const ts = parti[1] ? parseInt(parti[1], 10) : 0;
 
-    if (ts && ultimoTimestampComando && ts < ultimoTimestampComando) {
-        return;
-    }
-
-    if (mod.startsWith('countdown_') && Date.now() < bloccoCountdownFinoA) {
-        return;
-    }
+    if (ts && ultimoTimestampComando && ts < ultimoTimestampComando) return;
+    if (mod.startsWith('countdown_') && Date.now() < bloccoCountdownFinoA) return;
 
     ultimoComandoRicevuto = rawMod;
     if (ts) ultimoTimestampComando = ts;
@@ -1354,9 +1184,7 @@ async function controllaRegia() {
         if (data && data.modalita) {
             gestisciComandoRegia(data.modalita);
         }
-    } catch (err) {
-        console.error('Errore lettura regia:', err);
-    }
+    } catch (err) {}
 }
 
 function impostaLivelloGpu(el, attivo) {
@@ -1391,15 +1219,8 @@ function applicaModalita(mod) {
         document.getElementById('bcc-player-3')
     ];
 
-    if (pinoInterval) {
-        clearInterval(pinoInterval);
-        pinoInterval = null;
-    }
-
-    if (countdownInterval) {
-        clearInterval(countdownInterval);
-        countdownInterval = null;
-    }
+    if (pinoInterval) { clearInterval(pinoInterval); pinoInterval = null; }
+    if (countdownInterval) { clearInterval(countdownInterval); countdownInterval = null; }
 
     fermaCanvasCountdownFX();
     fermaSfondoAmbientale();
@@ -1541,9 +1362,6 @@ async function avviaSlideshowPino() {
     }
 }
 
-// =========================================================================
-// LEGGE ESCLUSIVAMENTE LE FOTO PRESENTI IN "foto_approvate" (MAI LO STORAGE)
-// =========================================================================
 async function fetchPhotosForLedwall() {
     if (modalitaCorrente !== 'live') return;
 
@@ -1569,16 +1387,11 @@ async function fetchPhotosForLedwall() {
             currentIndex = 0;
             showWelcomeScreen();
         }
-    } catch (err) {
-        console.error('Errore nel recupero foto approvate:', err);
-    }
+    } catch (err) {}
 }
 
 function showWelcomeScreen() {
-    if (slideshowInterval) {
-        clearInterval(slideshowInterval);
-        slideshowInterval = null;
-    }
+    if (slideshowInterval) { clearInterval(slideshowInterval); slideshowInterval = null; }
     const activePhoto = document.getElementById('active-photo');
     if (activePhoto) activePhoto.src = '';
     document.getElementById('welcome-screen').classList.remove('hidden');
@@ -1622,7 +1435,6 @@ function showPhotoScreen() {
     }
 }
 
-// Canale Realtime istantaneo per i comandi dalla regia
 _supabase
   .channel('regia-ledwall-realtime')
   .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'regia_ledwall', filter: 'id=eq.1' }, (payload) => {
@@ -1633,13 +1445,13 @@ _supabase
   .subscribe();
 
 controllaRegia();
-setInterval(controllaRegia, 800);
+setInterval(controllaRegia, 1500);
 setInterval(fetchPhotosForLedwall, 4000);
 
-// NEVE ANIMATA + PARTICELLE DORATE CONCERTO
+// NEVE ANIMATA (14 PARTICELLE LEGGERE GPU) + SCINTILLE CONCERTO
 window.addEventListener('load', () => {
     const centerArea = document.getElementById('center-video-area');
-    const snowCount = 25; 
+    const snowCount = 14; 
     const fragment = document.createDocumentFragment();
 
     for (let i = 0; i < snowCount; i++) {
@@ -1650,22 +1462,20 @@ window.addEventListener('load', () => {
         snowflake.style.width = size;
         snowflake.style.height = size;
         snowflake.style.left = Math.random() * 100 + '%';
-        snowflake.style.animationDuration = Math.random() * 6 + 4 + 's';
+        snowflake.style.animationDuration = Math.random() * 6 + 5 + 's';
         snowflake.style.animationDelay = Math.random() * 5 + 's';
 
-        if (Math.random() > 0.6) {
-            snowflake.style.background = '#FFD700'; 
-        }
+        if (Math.random() > 0.6) snowflake.style.background = '#FFD700'; 
         fragment.appendChild(snowflake);
     }
     centerArea.appendChild(fragment);
 
     const sparksContainer = document.getElementById('pino-sparks-container');
     const sparksFragment = document.createDocumentFragment();
-    for (let i = 0; i < 18; i++) {
+    for (let i = 0; i < 12; i++) {
         const spark = document.createElement('div');
         spark.classList.add('pino-spark');
-        const size = (Math.random() * 6 + 3) + 'px';
+        const size = (Math.random() * 5 + 3) + 'px';
         spark.style.width = size;
         spark.style.height = size;
         spark.style.left = (Math.random() * 94 + 3) + '%';
