@@ -99,7 +99,7 @@ video::-webkit-media-controls {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 12px;
+  padding: 10px;
   overflow: hidden;
   position: relative;
   box-sizing: border-box;
@@ -725,33 +725,17 @@ window.addEventListener('DOMContentLoaded', predecodificaLocandine);
 window.addEventListener('load', disegnaSfondoAmbientaleBabbo);
 
 // =========================================================================
-// CONFIGURAZIONE ELENCO SPONSOR A ROTAZIONE (SCAMBIO ZERO-RITARDO)
-// Per aggiungere altri loghi: aggiungi sponsor-sx-7.png, 8, 9... (sempre multipli di 3 per colonna)
+// RILEVAMENTO AUTOMATICO SPONSOR ILLIMITATI (sponsor-sx-1..20 / sponsor-dx-1..20)
+// Basta caricare sponsor-sx-7.png, 8, 9... o sponsor-dx-7.png, 8, 9... su GitHub!
 // =========================================================================
-const sponsorSinistra = [
-  { src: 'sponsor-sx-1.png', label: 'SPONSOR SX 1', pronto: null },
-  { src: 'sponsor-sx-2.png', label: 'SPONSOR SX 2', pronto: null },
-  { src: 'sponsor-sx-3.png', label: 'SPONSOR SX 3', pronto: null },
-  { src: 'sponsor-sx-4.png', label: 'SPONSOR SX 4', pronto: null },
-  { src: 'sponsor-sx-5.png', label: 'SPONSOR SX 5', pronto: null },
-  { src: 'sponsor-sx-6.png', label: 'SPONSOR SX 6', pronto: null }
-];
+const MAX_SPONSOR_PER_LATO = 20;
+const sponsorSinistra = [];
+const sponsorDestra = [];
 
-const sponsorDestra = [
-  { src: 'sponsor-dx-1.png', label: 'SPONSOR DX 1', pronto: null },
-  { src: 'sponsor-dx-2.png', label: 'SPONSOR DX 2', pronto: null },
-  { src: 'sponsor-dx-3.png', label: 'SPONSOR DX 3', pronto: null },
-  { src: 'sponsor-dx-4.png', label: 'SPONSOR DX 4', pronto: null },
-  { src: 'sponsor-dx-5.png', label: 'SPONSOR DX 5', pronto: null },
-  { src: 'sponsor-dx-6.png', label: 'SPONSOR DX 6', pronto: null }
-];
-
-[...sponsorSinistra, ...sponsorDestra].forEach(item => {
-  const preImg = new Image();
-  preImg.onload = () => { item.pronto = true; };
-  preImg.onerror = () => { item.pronto = false; };
-  preImg.src = item.src;
-});
+for (let i = 1; i <= MAX_SPONSOR_PER_LATO; i++) {
+  sponsorSinistra.push({ src: `sponsor-sx-${i}.png`, label: `SPONSOR SX ${i}`, pronto: null });
+  sponsorDestra.push({ src: `sponsor-dx-${i}.png`, label: `SPONSOR DX ${i}`, pronto: null });
+}
 
 let indiceSx = 0;
 let indiceDx = 0;
@@ -780,7 +764,7 @@ function impostaImmagineSponsor(imgId, fallbackId, item) {
     } else if (item.src === 'sponsor-dx-2.png') {
       slot.style.padding = '14px';
     } else {
-      slot.style.padding = '12px';
+      slot.style.padding = '10px';
     }
   }
 
@@ -791,40 +775,51 @@ function impostaImmagineSponsor(imgId, fallbackId, item) {
     return;
   }
 
-  if (item.pronto === true) {
-    fallback.classList.add('hidden');
-    img.src = item.src;
-    img.style.display = 'block';
-    return;
-  }
-
-  img.onerror = function() {
-    item.pronto = false;
-    img.style.display = 'none';
-    fallback.textContent = item.label;
-    fallback.classList.remove('hidden');
-  };
-  img.onload = function() {
-    item.pronto = true;
-    fallback.classList.add('hidden');
-    img.style.display = 'block';
-  };
+  fallback.classList.add('hidden');
   img.src = item.src;
+  img.style.display = 'block';
+}
+
+function ottieniListaAttiva(listaCompleta) {
+  const validi = listaCompleta.filter(item => item.pronto === true);
+  if (validi.length > 0) return validi;
+  // Al primo istante prima del caricamento mostra i primi 3 di base
+  return listaCompleta.slice(0, 3);
 }
 
 function ruotaSponsorLaterali() {
+  const attiviSx = ottieniListaAttiva(sponsorSinistra);
+  if (indiceSx >= attiviSx.length) indiceSx = 0;
   for (let i = 0; i < 3; i++) {
-    const idx = (indiceSx + i) % sponsorSinistra.length;
-    impostaImmagineSponsor(`rot-sx-${i + 1}`, `fallback-sx-${i + 1}`, sponsorSinistra[idx]);
+    const idx = (indiceSx + i) % attiviSx.length;
+    impostaImmagineSponsor(`rot-sx-${i + 1}`, `fallback-sx-${i + 1}`, attiviSx[idx]);
   }
-  indiceSx = (indiceSx + 3) % sponsorSinistra.length;
+  indiceSx = (indiceSx + 3) % attiviSx.length;
 
+  const attiviDx = ottieniListaAttiva(sponsorDestra);
+  if (indiceDx >= attiviDx.length) indiceDx = 0;
   for (let i = 0; i < 3; i++) {
-    const idx = (indiceDx + i) % sponsorDestra.length;
-    impostaImmagineSponsor(`rot-dx-${i + 1}`, `fallback-dx-${i + 1}`, sponsorDestra[idx]);
+    const idx = (indiceDx + i) % attiviDx.length;
+    impostaImmagineSponsor(`rot-dx-${i + 1}`, `fallback-dx-${i + 1}`, attiviDx[idx]);
   }
-  indiceDx = (indiceDx + 3) % sponsorDestra.length;
+  indiceDx = (indiceDx + 3) % attiviDx.length;
 }
+
+// Precarica in parallelo tutti gli sponsor presenti su GitHub e aggiorna subito la griglia
+[...sponsorSinistra, ...sponsorDestra].forEach(item => {
+  const preImg = new Image();
+  preImg.onload = () => {
+    item.pronto = true;
+    // Se sono appena stati caricati i primi 3, aggiorna immediatamente i riquadri
+    if (item.src.endsWith('-1.png') || item.src.endsWith('-2.png') || item.src.endsWith('-3.png')) {
+      indiceSx = 0;
+      indiceDx = 0;
+      ruotaSponsorLaterali();
+    }
+  };
+  preImg.onerror = () => { item.pronto = false; };
+  preImg.src = item.src;
+});
 
 ruotaSponsorLaterali();
 setInterval(ruotaSponsorLaterali, 5000);
