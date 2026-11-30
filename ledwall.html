@@ -125,6 +125,7 @@ video::-webkit-media-controls {
 .sponsor-slot img[src*="sponsor-sx-4.png"] { transform: translateZ(0) scale(1.14); }
 .sponsor-slot img[src*="sponsor-sx-5.png"] { transform: translateZ(0) scale(1.04); }
 .sponsor-slot img[src*="sponsor-sx-6.png"] { transform: translateZ(0) scale(1.24); }
+.sponsor-slot img[src*="sponsor-sx-7.png"] { transform: translateZ(0) scale(1.48); }
 .sponsor-slot img[src*="sponsor-dx-2.png"] { transform: translateZ(0) scale(0.92); }
 .sponsor-slot img[src*="sponsor-dx-4.png"] { transform: translateZ(0) scale(1.02); }
 .sponsor-slot img[src*="sponsor-dx-5.png"] { transform: translateZ(0) scale(1.16); }
@@ -139,7 +140,6 @@ video::-webkit-media-controls {
   background: radial-gradient(ellipse at center, #3b1311 0%, #1a0d0c 60%, #090303 100%);
 }
 
-/* Layer GPU senza contain:paint che nasconde i frame video su Safari */
 .gpu-layer {
   transform: translate3d(0, 0, 0);
   backface-visibility: hidden;
@@ -454,7 +454,7 @@ video::-webkit-media-controls {
       <img id="img-locandina-ddm" src="locandina-ddm.jpg" alt="Live Show DJ Set DDM" decoding="async" class="w-full h-full object-contain block gpu-layer">
     </div>
 
-    <!-- MODALITÀ 6: VIDEO SPOILER VILLAGGIO DI BABBO NATALE (AUTOPLAY ZERO-CLICK) -->
+    <!-- MODALITÀ 6: VIDEO SPOILER VILLAGGIO DI BABBO NATALE -->
     <div id="show-babbo-video" class="opacity-0 pointer-events-none absolute inset-0 z-0 bg-black flex items-center justify-center">
       <video id="babbo-spoiler-player" src="spoiler-babbo-natale.mp4" class="w-full h-full object-contain" muted playsinline webkit-playsinline loop preload="auto"></video>
     </div>
@@ -470,7 +470,7 @@ video::-webkit-media-controls {
       <img id="img-babbo-locandina" src="locandina-babbo-natale.jpg" alt="Locandina Villaggio di Babbo Natale" decoding="async" onload="disegnaSfondoAmbientaleBabbo()" class="relative z-10 h-full w-auto max-w-full object-contain border-x-4 border-festive-yellow block gpu-layer">
     </div>
 
-    <!-- MODALITÀ 9: 3 VIDEO SPOT BCC (AUTOPLAY ZERO-CLICK + RENDERING DIRETTO) -->
+    <!-- MODALITÀ 9: 3 VIDEO SPOT BCC -->
     <div id="show-bcc-video" class="opacity-0 pointer-events-none absolute inset-0 z-0 bg-black flex items-center justify-center overflow-hidden">
       <canvas id="bcc-ambient-canvas" width="24" height="24" class="absolute inset-0 w-full h-full object-cover scale-125 blur-xl opacity-90 pointer-events-none"></canvas>
       <video id="bcc-player-1" src="spot-bcc-1.mp4" class="opacity-0 pointer-events-none absolute inset-0 z-10 w-full h-full object-contain" muted playsinline webkit-playsinline loop preload="auto"></video>
@@ -593,7 +593,7 @@ const sponsorSinistra = [
   { src: 'sponsor-sx-4.png', label: 'SPONSOR SX 4', pronto: null, pad: '8px' },
   { src: 'sponsor-sx-5.png', label: 'SPONSOR SX 5', pronto: null, pad: '8px' },
   { src: 'sponsor-sx-6.png', label: 'SPONSOR SX 6', pronto: null, pad: '4px' },
-  { src: 'sponsor-sx-7.png', label: 'SPONSOR SX 7', pronto: null, pad: '12px' },
+  { src: 'sponsor-sx-7.png', label: 'SPONSOR SX 7', pronto: null, pad: '4px' },
   { src: 'sponsor-sx-8.png', label: 'SPONSOR SX 8', pronto: null, pad: '12px' },
   { src: 'sponsor-sx-9.png', label: 'SPONSOR SX 9', pronto: null, pad: '12px' }
 ];
@@ -794,7 +794,6 @@ function fermaSfondoAmbientale() {
 function eseguiPlayImmediato(player, conAudio) {
     if (!player || player.dataset.attivo !== '1') return;
 
-    // Su Safari l'autoplay senza clic funziona sempre se parte muted=true
     player.defaultMuted = true;
     player.muted = true;
     player.setAttribute('muted', '');
@@ -809,7 +808,6 @@ function eseguiPlayImmediato(player, conAudio) {
                         if (player.dataset.attivo === '1') {
                             player.muted = false;
                             player.volume = 1.0;
-                            // Se Safari mette in pausa allo sblocco audio, riavvia subito in silenzioso
                             if (player.paused) {
                                 player.muted = true;
                                 player.play().catch(() => {});
