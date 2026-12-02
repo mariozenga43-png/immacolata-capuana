@@ -12,7 +12,7 @@
 <link rel="preload" href="locandina-izzo.jpg" as="image">
 <link rel="preload" href="locandina-ddm.jpg" as="image">
 <link rel="preload" href="locandina-babbo-natale.jpg" as="image">
-<link rel="preload" href="qr-babbo-natale.png" as="image">
+<link rel="preload" href="https://api.qrserver.com/v1/create-qr-code/?size=1000x1000&margin=4&data=https%3A%2F%2Fwww.instagram.com%2Fvillaggiodibabbonatale.capua%3Fknvt%3DMWlodzBya3dzdDh1dw%3D%3D" as="image">
 
 <!-- Tailwind CSS -->
 <script src="https://cdn.tailwindcss.com"></script>
@@ -135,6 +135,7 @@ video::-webkit-media-controls {
 .sponsor-slot img[src*="sponsor-dx-4.png"] { transform: translateZ(0) scale(1.02); }
 .sponsor-slot img[src*="sponsor-dx-5.png"] { transform: translateZ(0) scale(1.16); }
 .sponsor-slot img[src*="sponsor-dx-6.png"] { transform: translateZ(0) scale(1.04); }
+.sponsor-slot img[src*="sponsor-dx-9.png"] { transform: translateZ(0) scale(1.26); }
 
 /* AREA VIDEO CENTRALE: 2,00m x 2,00m (Quadrato 1:1) */
 #center-video-area {
@@ -383,7 +384,7 @@ video::-webkit-media-controls {
     <div id="top-bar-live" class="hidden absolute top-3 left-0 right-0 z-40 flex justify-center pointer-events-none px-4">
       <div class="bg-black/95 border-[3px] border-festive-yellow rounded-2xl px-5 py-3 flex items-center gap-5">
         <div class="bg-white p-2 rounded-xl flex-shrink-0">
-          <img src="https://api.qrserver.com/v1/create-qr-code/?size=500x500&margin=1&data=https%3A%2F%2Fimmacolatacapuana.it%2F%3Fpag%3Dphotolive%23photo-live" alt="QR Code Photo Live" class="w-40 h-40 md:w-44 md:h-44 object-contain block">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=2&data=https%3A%2F%2Fimmacolatacapuana.it%2F%3Fpag%3Dphotolive%23photo-live" alt="QR Code Photo Live" class="w-48 h-48 md:w-52 md:h-52 object-contain block">
         </div>
         <div class="text-left pr-1">
           <span class="block font-title tracking-wide text-festive-yellow text-4xl text-glow-gold uppercase leading-none">Inquadra & Scatta!</span>
@@ -393,9 +394,9 @@ video::-webkit-media-controls {
       </div>
     </div>
 
-    <div id="ledwall-container" class="hidden w-full h-full flex items-center justify-center px-5 pt-56 pb-4 z-20">
+    <div id="ledwall-container" class="hidden w-full h-full flex items-center justify-center px-5 pt-64 pb-4 z-20">
       <div id="welcome-screen" class="glass-welcome rounded-[2rem] px-6 py-4 text-center w-full max-w-[95%] mx-auto flex flex-col items-center justify-center relative">
-        <div class="w-full max-w-[400px] mx-auto mb-1.5">
+        <div class="w-full max-w-[380px] mx-auto mb-1.5">
           <svg viewBox="0 0 900 315" class="w-full h-auto block" role="img" aria-label="Immacolata Capuana - 'Ngopp 'O Pont - Via Conte Landone">
             <text x="450" y="102" text-anchor="middle" font-family="'Fredoka', sans-serif" font-weight="700" font-size="112" fill="#141414" stroke="#ffffff" stroke-width="18" stroke-linejoin="round" paint-order="stroke fill" letter-spacing="-1">IMMACOLATA</text>
             <text x="450" y="212" text-anchor="middle" font-family="'Fredoka', sans-serif" font-weight="700" font-size="114" fill="#e61919" stroke="#ffffff" stroke-width="18" stroke-linejoin="round" paint-order="stroke fill" letter-spacing="0">CAPUANA</text>
@@ -464,9 +465,20 @@ video::-webkit-media-controls {
       <video id="babbo-spoiler-player" src="spoiler-babbo-natale.mp4" class="w-full h-full object-contain" muted playsinline webkit-playsinline loop preload="auto"></video>
     </div>
 
-    <!-- MODALITÀ 7: QR CODE GIGANTE VILLAGGIO -->
-    <div id="show-babbo-qr" class="opacity-0 pointer-events-none gpu-layer absolute inset-0 z-0 bg-white flex items-center justify-center p-4">
-      <img id="img-babbo-qr" src="qr-babbo-natale.png" alt="QR Code Instagram Villaggio di Babbo Natale" decoding="async" class="w-full h-full object-contain block gpu-layer">
+    <!-- MODALITÀ 7: QR CODE GIGANTE INSTAGRAM VILLAGGIO DI BABBO NATALE -->
+    <div id="show-babbo-qr" class="opacity-0 pointer-events-none gpu-layer absolute inset-0 z-0 bg-white flex flex-col items-center justify-between py-5 px-6">
+      <div class="bg-[#1a0d0c] border-2 border-[#FFD700] px-6 py-1.5 rounded-full">
+        <span class="font-title text-[#FFD700] tracking-[0.24em] text-xl md:text-2xl uppercase">Il Villaggio di Babbo Natale • Capua</span>
+      </div>
+
+      <div class="flex-1 w-full flex items-center justify-center min-h-0 py-2">
+        <img id="img-babbo-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=1000x1000&margin=4&data=https%3A%2F%2Fwww.instagram.com%2Fvillaggiodibabbonatale.capua%3Fknvt%3DMWlodzBya3dzdDh1dw%3D%3D" alt="QR Code Instagram Villaggio di Babbo Natale Capua" decoding="async" class="h-full w-auto max-w-full aspect-square object-contain block gpu-layer">
+      </div>
+
+      <div class="bg-[#E63946] text-white px-7 py-2 rounded-2xl shadow-lg flex items-center gap-3">
+        <i class="fa-brands fa-instagram text-2xl md:text-3xl"></i>
+        <span class="font-title tracking-[0.16em] text-2xl md:text-3xl uppercase leading-none">Inquadra per seguirci su Instagram</span>
+      </div>
     </div>
 
     <!-- MODALITÀ 8: LOCANDINA VILLAGGIO DI BABBO NATALE -->
@@ -612,7 +624,7 @@ const sponsorDestra = [
   { src: 'sponsor-dx-6.png', label: 'SPONSOR DX 6', pronto: null, pad: '8px' },
   { src: 'sponsor-dx-7.png', label: 'SPONSOR DX 7', pronto: null, pad: '12px' },
   { src: 'sponsor-dx-8.png', label: 'SPONSOR DX 8', pronto: null, pad: '12px' },
-  { src: 'sponsor-dx-9.png', label: 'SPONSOR DX 9', pronto: null, pad: '12px' }
+  { src: 'sponsor-dx-9.png', label: 'SPONSOR DX 9', pronto: null, pad: '4px' }
 ];
 
 [...sponsorSinistra, ...sponsorDestra].forEach(item => {
