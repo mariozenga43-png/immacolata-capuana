@@ -461,9 +461,12 @@ video::-webkit-media-controls {
       <img id="img-locandina-ddm" src="locandina-ddm.jpg" alt="Live Show DJ Set DDM" decoding="async" class="w-full h-full object-contain block gpu-layer">
     </div>
 
-    <!-- MODALITÀ 6: VIDEO SPOILER VILLAGGIO DI BABBO NATALE -->
-    <div id="show-babbo-video" class="opacity-0 pointer-events-none absolute inset-0 z-0 bg-black flex items-center justify-center">
-      <video id="babbo-spoiler-player" src="spoiler-babbo-natale.mp4" class="w-full h-full object-contain" muted playsinline webkit-playsinline loop preload="auto"></video>
+    <!-- MODALITÀ 6: VIDEO SPOILER VILLAGGIO DI BABBO NATALE (16:9 CON AMBIENT LIGHT + AUDIO AUTOPLAY) -->
+    <div id="show-babbo-video" class="opacity-0 pointer-events-none absolute inset-0 z-0 bg-black flex items-center justify-center overflow-hidden">
+      <canvas id="babbo-video-ambient" width="24" height="24" class="absolute inset-0 w-full h-full object-cover scale-125 blur-2xl brightness-75 saturate-150 opacity-95 pointer-events-none"></canvas>
+      <div class="relative z-10 w-full aspect-video border-y-[3px] border-festive-yellow/90 shadow-[0_0_45px_rgba(0,0,0,0.9)] bg-black overflow-hidden">
+        <video id="babbo-spoiler-player" src="spoiler-babbo-natale.mp4" class="w-full h-full object-contain block" playsinline webkit-playsinline loop preload="auto"></video>
+      </div>
     </div>
 
     <!-- MODALITÀ 7: QR CODE GIGANTE INSTAGRAM VILLAGGIO DI BABBO NATALE -->
@@ -488,7 +491,7 @@ video::-webkit-media-controls {
       <img id="img-babbo-locandina" src="locandina-babbo-natale.jpg" alt="Locandina Villaggio di Babbo Natale" decoding="async" onload="disegnaSfondoAmbientaleBabbo()" class="relative z-10 h-full w-auto max-w-full object-contain border-x-4 border-festive-yellow block gpu-layer">
     </div>
 
-    <!-- MODALITÀ 9: 3 VIDEO SPOT BCC -->
+    <!-- MODALITÀ 9: 3 VIDEO SPOT BCC (AUTOPLAY MUTO) -->
     <div id="show-bcc-video" class="opacity-0 pointer-events-none absolute inset-0 z-0 bg-black flex items-center justify-center overflow-hidden">
       <canvas id="bcc-ambient-canvas" width="24" height="24" class="absolute inset-0 w-full h-full object-cover scale-125 blur-xl opacity-90 pointer-events-none"></canvas>
       <video id="bcc-player-1" src="spot-bcc-1.mp4" class="opacity-0 pointer-events-none absolute inset-0 z-10 w-full h-full object-contain" muted playsinline webkit-playsinline loop preload="auto"></video>
@@ -750,12 +753,13 @@ let currentIndex = 0;
 let slideshowInterval = null;
 
 // =========================================================================
-// GESTIONE VIDEO ZERO-CLICK SU SAFARI (100% AUTOMATICO SENZA CLIC)
+// GESTIONE VIDEO 100% AUTOMATICA DA REGIA (ZERO CLIC SUL MAC)
+// - Video Babbo Natale: parte automaticamente con audio
+// - 3 Video Spot BCC: partono automaticamente senza audio
 // =========================================================================
-let activeBccVideo = null;
+let activeAmbientVideo = null;
 let ambientTimer = null;
 let videoAttivoCorrente = null;
-let audioAttivoCorrente = false;
 const bccVideoIds = ['bcc-player-1', 'bcc-player-2', 'bcc-player-3'];
 
 bccVideoIds.forEach(id => {
@@ -784,17 +788,17 @@ bccVideoIds.forEach(id => {
 
 const babboInit = document.getElementById('babbo-spoiler-player');
 if (babboInit) {
-    babboInit.defaultMuted = true;
-    babboInit.muted = true;
-    babboInit.setAttribute('muted', '');
+    babboInit.defaultMuted = false;
+    babboInit.muted = false;
+    babboInit.volume = 1.0;
     babboInit.setAttribute('playsinline', '');
     babboInit.setAttribute('webkit-playsinline', '');
     babboInit.load();
 }
 
-function avviaSfondoAmbientale(videoEl) {
-    activeBccVideo = videoEl;
-    const canvas = document.getElementById('bcc-ambient-canvas');
+function avviaSfondoAmbientale(videoEl, canvasId = 'bcc-ambient-canvas') {
+    activeAmbientVideo = videoEl;
+    const canvas = document.getElementById(canvasId);
     if (!canvas) return;
     const ctx = canvas.getContext('2d', { alpha: false });
     ctx.fillStyle = '#000000';
@@ -802,59 +806,53 @@ function avviaSfondoAmbientale(videoEl) {
 
     if (ambientTimer) clearInterval(ambientTimer);
     ambientTimer = setInterval(() => {
-        if (!activeBccVideo || activeBccVideo.paused || activeBccVideo.readyState < 2) return;
-        try { ctx.drawImage(activeBccVideo, 0, 0, canvas.width, canvas.height); } catch (e) {}
+        if (!activeAmbientVideo || activeAmbientVideo.paused || activeAmbientVideo.readyState < 2) return;
+        try { ctx.drawImage(activeAmbientVideo, 0, 0, canvas.width, canvas.height); } catch (e) {}
     }, 180);
 }
 
 function fermaSfondoAmbientale() {
-    activeBccVideo = null;
+    activeAmbientVideo = null;
     if (ambientTimer) {
         clearInterval(ambientTimer);
         ambientTimer = null;
     }
 }
 
-function eseguiPlayImmediato(player, conAudio) {
+function eseguiPlayImmediato(player) {
     if (!player || player.dataset.attivo !== '1') return;
 
-    player.defaultMuted = true;
-    player.muted = true;
-    player.setAttribute('muted', '');
-    if (!conAudio) player.volume = 0;
+    const vuoleAudio = (player.id === 'babbo-spoiler-player');
+
+    if (vuoleAudio) {
+        player.defaultMuted = false;
+        player.muted = false;
+        player.volume = 1.0;
+        player.removeAttribute('muted');
+    } else {
+        player.defaultMuted = true;
+        player.muted = true;
+        player.volume = 0;
+        player.setAttribute('muted', '');
+    }
 
     if (player.paused) {
         const promise = player.play();
-        if (promise && typeof promise.then === 'function') {
-            promise.then(() => {
-                if (conAudio && player.dataset.attivo === '1') {
-                    setTimeout(() => {
-                        if (player.dataset.attivo === '1') {
-                            player.muted = false;
-                            player.volume = 1.0;
-                            if (player.paused) {
-                                player.muted = true;
-                                player.play().catch(() => {});
-                            }
-                        }
-                    }, 120);
+        if (promise && typeof promise.catch === 'function') {
+            promise.catch(() => {
+                // Fallback di sicurezza se aperto su un browser senza permesso autoplay audio
+                if (vuoleAudio && player.dataset.attivo === '1') {
+                    player.muted = true;
+                    player.play().catch(() => {});
                 }
-            }).catch(() => {});
-        }
-    } else if (conAudio && player.muted) {
-        player.muted = false;
-        player.volume = 1.0;
-        if (player.paused) {
-            player.muted = true;
-            player.play().catch(() => {});
+            });
         }
     }
 }
 
-function avviaVideo(player, conAudio = false) {
+function avviaVideo(player) {
     if (!player) return;
     videoAttivoCorrente = player;
-    audioAttivoCorrente = conAudio;
     player.dataset.attivo = '1';
 
     if (player.readyState >= 1) {
@@ -863,11 +861,11 @@ function avviaVideo(player, conAudio = false) {
         player.load();
     }
 
-    eseguiPlayImmediato(player, conAudio);
+    eseguiPlayImmediato(player);
 
     const onPronto = () => {
         if (player.dataset.attivo === '1' && player.paused) {
-            eseguiPlayImmediato(player, conAudio);
+            eseguiPlayImmediato(player);
         }
     };
     player.addEventListener('loadeddata', onPronto, { once: true });
@@ -876,7 +874,7 @@ function avviaVideo(player, conAudio = false) {
 
 setInterval(() => {
     if (videoAttivoCorrente && videoAttivoCorrente.dataset.attivo === '1' && videoAttivoCorrente.paused) {
-        eseguiPlayImmediato(videoAttivoCorrente, audioAttivoCorrente);
+        eseguiPlayImmediato(videoAttivoCorrente);
     }
 }, 350);
 
@@ -1276,7 +1274,8 @@ function applicaModalita(mod) {
         avviaCountdownOspite(mod);
     } else if (mod === 'babbo_video') {
         impostaLivelloGpu(showBabboVideo, true);
-        avviaVideo(videoPlayer, true);
+        avviaSfondoAmbientale(videoPlayer, 'babbo-video-ambient');
+        avviaVideo(videoPlayer);
     } else if (mod === 'babbo_qr') {
         impostaLivelloGpu(showBabboQr, true);
     } else if (mod === 'babbo_locandina') {
@@ -1288,8 +1287,8 @@ function applicaModalita(mod) {
         if (targetPlayer) {
             targetPlayer.classList.remove('opacity-0', 'pointer-events-none');
             targetPlayer.classList.add('opacity-100');
-            avviaSfondoAmbientale(targetPlayer);
-            avviaVideo(targetPlayer, false);
+            avviaSfondoAmbientale(targetPlayer, 'bcc-ambient-canvas');
+            avviaVideo(targetPlayer);
         }
     } else {
         showPrincipale.classList.remove('hidden');
