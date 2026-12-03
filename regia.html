@@ -580,26 +580,32 @@ async function approvaSelfie(encodedUrl, btn) {
   }
 
   try {
-    const { data: esistente } = await _supabase
+    const { data: esistente, error: errSelect } = await _supabase
       .from('foto_approvate')
       .select('id')
       .eq('public_url', publicUrl)
       .limit(1);
 
+    if (errSelect) throw errSelect;
+
     if (esistente && esistente.length > 0) {
-      await _supabase
+      const { error: errUpdate } = await _supabase
         .from('foto_approvate')
         .update({ stato: 'approvata' })
         .eq('public_url', publicUrl);
+      if (errUpdate) throw errUpdate;
     } else {
-      await _supabase
+      const { error: errInsert } = await _supabase
         .from('foto_approvate')
         .insert([{ public_url: publicUrl, stato: 'approvata' }]);
+      if (errInsert) throw errInsert;
     }
 
+    ultimaFirmaLista = '';
     await caricaSelfieModerazione(true);
   } catch (err) {
     console.error('Errore approvazione selfie:', err);
+    alert('Errore Supabase durante approvazione: ' + (err.message || JSON.stringify(err)));
     if (btn) {
       btn.disabled = false;
       btn.innerHTML = '<i class="fa-solid fa-check"></i> Approva';
@@ -616,20 +622,25 @@ async function eliminaSelfie(encodedFile, encodedUrl, btn) {
   }
 
   try {
-    await _supabase
+    const { error: errDelete } = await _supabase
       .from('foto_approvate')
       .delete()
       .eq('public_url', publicUrl);
 
+    if (errDelete) throw errDelete;
+
     if (fileName) {
-      await _supabase.storage
+      const { error: errStorage } = await _supabase.storage
         .from('foto-evento')
         .remove([fileName]);
+      if (errStorage) throw errStorage;
     }
 
+    ultimaFirmaLista = '';
     await caricaSelfieModerazione(true);
   } catch (err) {
     console.error('Errore eliminazione selfie:', err);
+    alert('Errore Supabase durante eliminazione: ' + (err.message || JSON.stringify(err)));
     if (btn) {
       btn.disabled = false;
       btn.innerHTML = '<i class="fa-solid fa-trash"></i> Scarta';
