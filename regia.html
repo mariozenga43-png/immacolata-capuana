@@ -81,7 +81,7 @@ tailwind.config = {
   <main class="max-w-xl mx-auto px-4 pt-4 space-y-6">
 
     <!-- ========================================================= -->
-    <!-- 1. SOPRA A TUTTO: GALA, PHOTO LIVE, PINO, IZZO, DDM       -->
+    <!-- 1. SOPRA A TUTTO: GALA, PHOTO LIVE, PINO, IZZO, FERRONE, DDM -->
     <!-- ========================================================= -->
     <section aria-label="Controlli Principali e Spettacoli">
       <div class="flex items-center justify-between mb-2.5">
@@ -148,6 +148,22 @@ tailwind.config = {
             <div class="min-w-0">
               <span class="block font-bold text-base text-white leading-tight">Locandina Biagio Izzo</span>
               <span class="block text-xs text-gray-300 mt-0.5">Locandina ufficiale Cabaret & Live Show</span>
+            </div>
+          </div>
+          <span class="badge-on-air hidden items-center gap-1 bg-festive-yellow text-black text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full flex-shrink-0">
+            <span class="w-1.5 h-1.5 rounded-full bg-red-600 animate-ping"></span> In onda
+          </span>
+        </button>
+
+        <!-- Gabriella Ferrone Show -->
+        <button type="button" data-mod="ferrone" onclick="inviaComando('ferrone')" class="regia-btn w-full text-left bg-festive-panel border-2 border-white/15 rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3 shadow-md">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="w-11 h-11 rounded-xl bg-pink-500/20 border border-pink-400/40 flex items-center justify-center text-pink-300 flex-shrink-0">
+              <i class="fa-solid fa-microphone-lines text-lg"></i>
+            </div>
+            <div class="min-w-0">
+              <span class="block font-bold text-base text-white leading-tight">Gabriella Ferrone Show</span>
+              <span class="block text-xs text-gray-300 mt-0.5">Locandina ufficiale Live Show</span>
             </div>
           </div>
           <span class="badge-on-air hidden items-center gap-1 bg-festive-yellow text-black text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full flex-shrink-0">
@@ -370,6 +386,7 @@ const NOMI_MODALITA = {
   live: 'Photo Live + QR Code',
   pino: 'Tribute Live • Pino Daniele',
   izzo: 'Locandina Biagio Izzo',
+  ferrone: 'Gabriella Ferrone Show',
   ddm: 'Locandina DJ Set DDM',
   countdown_izzo: 'Countdown 15s → Biagio Izzo',
   countdown_ddm: 'Countdown 15s → DJ Set DDM',
