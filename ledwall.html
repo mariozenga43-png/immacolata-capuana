@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://crmobnweejiepmsbteme.supabase.co" crossorigin>
 <link rel="preload" href="Logo immacolata tondo 2.png" as="image">
 <link rel="preload" href="locandina-izzo.jpg" as="image">
+<link rel="preload" href="locandina-ferrone.jpg" as="image">
 <link rel="preload" href="locandina-ddm.jpg" as="image">
 <link rel="preload" href="locandina-babbo-natale.jpg" as="image">
 <link rel="preload" href="https://api.qrserver.com/v1/create-qr-code/?size=1000x1000&margin=4&data=https%3A%2F%2Fwww.instagram.com%2Fvillaggiodibabbonatale.capua%3Fknvt%3DMWlodzBya3dzdDh1dw%3D%3D" as="image">
@@ -456,6 +457,11 @@ video::-webkit-media-controls {
       <img id="img-locandina-izzo" src="locandina-izzo.jpg" alt="Spettacolo Biagio Izzo" decoding="async" class="w-full h-full object-contain block gpu-layer">
     </div>
 
+    <!-- MODALITÀ 4B: LOCANDINA GABRIELLA FERRONE SHOW -->
+    <div id="show-ferrone" class="opacity-0 pointer-events-none gpu-layer absolute inset-0 z-0 flex items-center justify-center overflow-hidden" style="background: radial-gradient(circle at center, #260a18 0%, #000000 100%);">
+      <img id="img-locandina-ferrone" src="locandina-ferrone.jpg" alt="Gabriella Ferrone Show" decoding="async" class="w-full h-full object-contain block gpu-layer">
+    </div>
+
     <!-- MODALITÀ 5: LOCANDINA DDM -->
     <div id="show-ddm" class="opacity-0 pointer-events-none gpu-layer absolute inset-0 z-0 flex items-center justify-center overflow-hidden" style="background: radial-gradient(circle at center, #1a0b24 0%, #000000 100%);">
       <img id="img-locandina-ddm" src="locandina-ddm.jpg" alt="Live Show DJ Set DDM" decoding="async" class="w-full h-full object-contain block gpu-layer">
@@ -586,6 +592,7 @@ function disegnaSfondoAmbientaleBabbo() {
 function predecodificaLocandine() {
   const ids = [
     'img-locandina-izzo',
+    'img-locandina-ferrone',
     'img-locandina-ddm',
     'img-babbo-locandina',
     'img-babbo-qr',
@@ -754,8 +761,6 @@ let slideshowInterval = null;
 
 // =========================================================================
 // GESTIONE VIDEO 100% AUTOMATICA DA REGIA (ZERO CLIC SUL MAC)
-// - Video Babbo Natale: parte automaticamente con audio
-// - 3 Video Spot BCC: partono automaticamente senza audio
 // =========================================================================
 let activeAmbientVideo = null;
 let ambientTimer = null;
@@ -840,7 +845,6 @@ function eseguiPlayImmediato(player) {
         const promise = player.play();
         if (promise && typeof promise.catch === 'function') {
             promise.catch(() => {
-                // Fallback di sicurezza se aperto su un browser senza permesso autoplay audio
                 if (vuoleAudio && player.dataset.attivo === '1') {
                     player.muted = true;
                     player.play().catch(() => {});
@@ -1199,6 +1203,7 @@ function applicaModalita(mod) {
     const ledwallContainer = document.getElementById('ledwall-container');
     const showPino = document.getElementById('show-pino');
     const showIzzo = document.getElementById('show-izzo');
+    const showFerrone = document.getElementById('show-ferrone');
     const showDdm = document.getElementById('show-ddm');
     const showBabboVideo = document.getElementById('show-babbo-video');
     const showBabboQr = document.getElementById('show-babbo-qr');
@@ -1251,6 +1256,7 @@ function applicaModalita(mod) {
 
     impostaLivelloGpu(showPino, false);
     impostaLivelloGpu(showIzzo, false);
+    impostaLivelloGpu(showFerrone, false);
     impostaLivelloGpu(showDdm, false);
     impostaLivelloGpu(showBabboVideo, false);
     impostaLivelloGpu(showBabboQr, false);
@@ -1267,6 +1273,8 @@ function applicaModalita(mod) {
         avviaSlideshowPino();
     } else if (mod === 'izzo') {
         impostaLivelloGpu(showIzzo, true);
+    } else if (mod === 'ferrone') {
+        impostaLivelloGpu(showFerrone, true);
     } else if (mod === 'ddm') {
         impostaLivelloGpu(showDdm, true);
     } else if (mod === 'countdown_izzo' || mod === 'countdown_ddm' || mod === 'countdown_pino') {
