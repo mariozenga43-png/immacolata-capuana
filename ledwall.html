@@ -767,10 +767,10 @@ let currentIndex = 0;
 let slideshowInterval = null;
 
 // =========================================================================
-// GESTIONE VIDEO 100% AUTOMATICA DA REGIA (ZERO CLIC SUL MAC)
+// GESTIONE VIDEO SINCRONIZZATA DA REGIA
 // =========================================================================
 let activeAmbientVideo = null;
-let ambientTimer = null;
+let ambientRafId = null;
 let videoAttivoCorrente = null;
 const bccVideoIds = ['bcc-player-1', 'bcc-player-2', 'bcc-player-3'];
 
@@ -816,18 +816,24 @@ function avviaSfondoAmbientale(videoEl, canvasId = 'bcc-ambient-canvas') {
     ctx.fillStyle = '#000000';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    if (ambientTimer) clearInterval(ambientTimer);
-    ambientTimer = setInterval(() => {
-        if (!activeAmbientVideo || activeAmbientVideo.paused || activeAmbientVideo.readyState < 2) return;
-        try { ctx.drawImage(activeAmbientVideo, 0, 0, canvas.width, canvas.height); } catch (e) {}
-    }, 180);
+    let lastDraw = 0;
+    function loopAmbient(now) {
+        if (!activeAmbientVideo) return;
+        if (now - lastDraw > 250 && !activeAmbientVideo.paused && activeAmbientVideo.readyState >= 2) {
+            lastDraw = now;
+            try { ctx.drawImage(activeAmbientVideo, 0, 0, canvas.width, canvas.height); } catch (e) {}
+        }
+        ambientRafId = requestAnimationFrame(loopAmbient);
+    }
+    if (ambientRafId) cancelAnimationFrame(ambientRafId);
+    ambientRafId = requestAnimationFrame(loopAmbient);
 }
 
 function fermaSfondoAmbientale() {
     activeAmbientVideo = null;
-    if (ambientTimer) {
-        clearInterval(ambientTimer);
-        ambientTimer = null;
+    if (ambientRafId) {
+        cancelAnimationFrame(ambientRafId);
+        ambientRafId = null;
     }
 }
 
@@ -848,7 +854,7 @@ function eseguiPlayImmediato(player) {
         player.setAttribute('muted', '');
     }
 
-    if (player.paused) {
+    if (player.paused && player.readyState >= 2) {
         const promise = player.play();
         if (promise && typeof promise.catch === 'function') {
             promise.catch(() => {
@@ -866,28 +872,27 @@ function avviaVideo(player) {
     videoAttivoCorrente = player;
     player.dataset.attivo = '1';
 
-    if (player.readyState >= 1) {
-        try { player.currentTime = 0; } catch (e) {}
+    const startSync = () => {
+        if (player.dataset.attivo !== '1') return;
+        try {
+            if (player.currentTime > 0.1) player.currentTime = 0;
+        } catch (e) {}
+        eseguiPlayImmediato(player);
+    };
+
+    if (player.readyState >= 2) {
+        startSync();
     } else {
         player.load();
+        player.addEventListener('canplay', startSync, { once: true });
     }
-
-    eseguiPlayImmediato(player);
-
-    const onPronto = () => {
-        if (player.dataset.attivo === '1' && player.paused) {
-            eseguiPlayImmediato(player);
-        }
-    };
-    player.addEventListener('loadeddata', onPronto, { once: true });
-    player.addEventListener('canplay', onPronto, { once: true });
 }
 
 setInterval(() => {
-    if (videoAttivoCorrente && videoAttivoCorrente.dataset.attivo === '1' && videoAttivoCorrente.paused) {
+    if (videoAttivoCorrente && videoAttivoCorrente.dataset.attivo === '1' && videoAttivoCorrente.paused && videoAttivoCorrente.readyState >= 2) {
         eseguiPlayImmediato(videoAttivoCorrente);
     }
-}, 350);
+}, 1500);
 
 // =========================================================================
 // SCENOGRAFIA COUNTDOWN (ATTIVA SOLO DURANTE IL COUNTDOWN)
