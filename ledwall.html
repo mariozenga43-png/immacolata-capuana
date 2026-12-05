@@ -55,6 +55,11 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 
+html.nascondi-cursore,
+html.nascondi-cursore * {
+  cursor: none !important;
+}
+
 video::-webkit-media-controls-start-playback-button,
 video::-webkit-media-controls {
   display: none !important;
@@ -1439,6 +1444,20 @@ function showPhotoScreen() {
         slideshowInterval = null;
     }
 }
+
+// =========================================================================
+// NASCONDI CURSORE MOUSE DOPO 2 SECONDI DI INATTIVITÀ
+// =========================================================================
+let timerCursore;
+function gestisciCursore() {
+  document.documentElement.classList.remove('nascondi-cursore');
+  clearTimeout(timerCursore);
+  timerCursore = setTimeout(() => {
+    document.documentElement.classList.add('nascondi-cursore');
+  }, 2000);
+}
+window.addEventListener('mousemove', gestisciCursore);
+gestisciCursore();
 
 _supabase
   .channel('regia-ledwall-realtime')
