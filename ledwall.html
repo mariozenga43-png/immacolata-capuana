@@ -66,21 +66,21 @@ video::-webkit-media-controls {
   -webkit-appearance: none !important;
 }
 
-/* CONTENITORE TOTALE 3:2 (3,00m x 2,00m) */
+/* CONTENITORE A PIENO SCHERMO (ELIMINA LE STRISCE NERE LATERALI) */
 #ledwall-stage {
   position: relative;
-  width: min(100vw, 150vh);
-  height: min(100vh, 66.6667vw);
-  aspect-ratio: 3 / 2;
+  width: 100vw;
+  height: 100vh;
   overflow: hidden;
   display: flex;
   flex-direction: row;
   background-color: #090303;
 }
 
-/* BARRE LATERALI SPONSOR: 0,50m x 2,00m ciascuna (16.6667%) */
+/* BARRE LATERALI SPONSOR: OCCUPANO TUTTO LO SPAZIO AI LATI DEL CENTRO */
 .sponsor-sidebar {
-  width: 16.6667%;
+  flex: 1;
+  min-width: 16.6667%;
   height: 100%;
   background: linear-gradient(180deg, #1a0d0c 0%, #0d0505 100%);
   padding: 8px;
@@ -89,7 +89,6 @@ video::-webkit-media-controls {
   justify-content: space-between;
   gap: 8px;
   z-index: 45;
-  flex-shrink: 0;
   box-sizing: border-box;
 }
 
@@ -147,11 +146,12 @@ video::-webkit-media-controls {
 .sponsor-slot img[src*="sponsor-dx-10.png"] { transform: translateZ(0) scale(1.18); }
 .sponsor-slot img[src*="sponsor-dx-11.png"] { transform: translateZ(0) scale(0.96); }
 
-/* AREA VIDEO CENTRALE: 2,00m x 2,00m (Quadrato 1:1) */
+/* AREA VIDEO CENTRALE: QUADRATO PERFETTO 1:1 (NON SI ALLARGA) */
 #center-video-area {
   position: relative;
-  width: 66.6667%;
   height: 100%;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
   overflow: hidden;
   background: radial-gradient(ellipse at center, #3b1311 0%, #1a0d0c 60%, #090303 100%);
 }
