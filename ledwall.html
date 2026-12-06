@@ -145,6 +145,11 @@ video::-webkit-media-controls {
 .sponsor-slot img[src*="sponsor-dx-9.png"] { transform: translateZ(0) scale(1.12); }
 .sponsor-slot img[src*="sponsor-dx-10.png"] { transform: translateZ(0) scale(1.18); }
 .sponsor-slot img[src*="sponsor-dx-11.png"] { transform: translateZ(0) scale(0.96); }
+.sponsor-slot img[src*="sponsor-dx-12.png"] {
+  object-fit: cover;
+  border-radius: 0.6rem;
+  transform: translateZ(0) scale(1.03);
+}
 
 /* AREA VIDEO CENTRALE: QUADRATO PERFETTO 1:1 (NON SI ALLARGA) */
 #center-video-area {
@@ -649,7 +654,7 @@ const sponsorDestra = [
   { src: 'sponsor-dx-9.png', label: 'SPONSOR DX 9', pronto: null, pad: '6px' },
   { src: 'sponsor-dx-10.png', label: 'SPONSOR DX 10', pronto: null, pad: '4px' },
   { src: 'sponsor-dx-11.png', label: 'SPONSOR DX 11', pronto: null, pad: '10px' },
-  { src: 'sponsor-dx-12.png', label: 'SPONSOR DX 12', pronto: null, pad: '12px' }
+  { src: 'sponsor-dx-12.png', label: 'SPONSOR DX 12', pronto: null, pad: '0px' }
 ];
 
 [...sponsorSinistra, ...sponsorDestra].forEach(item => {
