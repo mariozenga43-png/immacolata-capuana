@@ -1294,6 +1294,9 @@ function applicaModalita(mod) {
     if (mod === 'live') {
         topBarLive.classList.remove('hidden');
         ledwallContainer.classList.remove('hidden');
+        if (photoList.length === 0) {
+            showWelcomeScreen();
+        }
         fetchPhotosForLedwall();
     } else if (mod === 'pino') {
         impostaLivelloGpu(showPino, true);
@@ -1429,7 +1432,11 @@ async function fetchPhotosForLedwall() {
             currentIndex = 0;
             showWelcomeScreen();
         }
-    } catch (err) {}
+    } catch (err) {
+        if (photoList.length === 0) {
+            showWelcomeScreen();
+        }
+    }
 }
 
 function gestisciErroreFotoLive() {
