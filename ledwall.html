@@ -66,7 +66,7 @@ video::-webkit-media-controls {
   -webkit-appearance: none !important;
 }
 
-/* CONTENITORE A PIENO SCHERMO (ELIMINA LE STRISCE NERE LATERALI) */
+/* CONTENITORE A PIENO SCHERMO */
 #ledwall-stage {
   position: relative;
   width: 100vw;
@@ -74,10 +74,10 @@ video::-webkit-media-controls {
   overflow: hidden;
   display: flex;
   flex-direction: row;
-  background-color: #090303;
+  background-color: #000000;
 }
 
-/* BARRE LATERALI SPONSOR: OCCUPANO TUTTO LO SPAZIO AI LATI DEL CENTRO */
+/* BARRE LATERALI SPONSOR */
 .sponsor-sidebar {
   flex: 1;
   min-width: 16.6667%;
@@ -151,7 +151,7 @@ video::-webkit-media-controls {
   transform: translateZ(0) scale(1.03);
 }
 
-/* AREA VIDEO CENTRALE: QUADRATO PERFETTO 1:1 (NON SI ALLARGA) */
+/* AREA VIDEO CENTRALE: QUADRATO PERFETTO 1:1 */
 #center-video-area {
   position: relative;
   height: 100%;
@@ -159,6 +159,18 @@ video::-webkit-media-controls {
   flex-shrink: 0;
   overflow: hidden;
   background: radial-gradient(ellipse at center, #3b1311 0%, #1a0d0c 60%, #090303 100%);
+}
+
+/* LOCANDINA REGIONE: FUSIONE TOTALE CON IL NERO ASSOLUTO #000000 SENZA BORDI LATERALI */
+#show-regione {
+  background-color: #000000 !important;
+}
+
+#img-locandina-regione {
+  mix-blend-mode: lighten;
+  filter: contrast(1.15) brightness(0.96);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
 }
 
 .gpu-layer {
@@ -480,7 +492,7 @@ video::-webkit-media-controls {
       <img id="img-locandina-ddm" src="locandina-ddm.jpg?v=2" alt="Live Show DJ Set DDM" decoding="async" class="w-full h-full object-contain block gpu-layer">
     </div>
 
-    <!-- MODALITÀ 6: VIDEO SPOILER VILLAGGIO DI BABBO NATALE (16:9 CON AMBIENT LIGHT + AUDIO AUTOPLAY) -->
+    <!-- MODALITÀ 6: VIDEO SPOILER VILLAGGIO DI BABBO NATALE -->
     <div id="show-babbo-video" class="opacity-0 pointer-events-none absolute inset-0 z-0 bg-black flex items-center justify-center overflow-hidden">
       <canvas id="babbo-video-ambient" width="24" height="24" class="absolute inset-0 w-full h-full object-cover scale-125 blur-2xl brightness-75 saturate-150 opacity-95 pointer-events-none"></canvas>
       <div class="relative z-10 w-full aspect-video border-y-[3px] border-festive-yellow/90 shadow-[0_0_45px_rgba(0,0,0,0.9)] bg-black overflow-hidden">
@@ -510,7 +522,7 @@ video::-webkit-media-controls {
       <img id="img-babbo-locandina" src="locandina-babbo-natale.jpg" alt="Locandina Villaggio di Babbo Natale" decoding="async" onload="disegnaSfondoAmbientaleBabbo()" class="relative z-10 h-full w-auto max-w-full object-contain border-x-4 border-festive-yellow block gpu-layer">
     </div>
 
-    <!-- MODALITÀ 9: 3 VIDEO SPOT BCC (AUTOPLAY MUTO) -->
+    <!-- MODALITÀ 9: 3 VIDEO SPOT BCC -->
     <div id="show-bcc-video" class="opacity-0 pointer-events-none absolute inset-0 z-0 bg-black flex items-center justify-center overflow-hidden">
       <canvas id="bcc-ambient-canvas" width="24" height="24" class="absolute inset-0 w-full h-full object-cover scale-125 blur-xl opacity-90 pointer-events-none"></canvas>
       <video id="bcc-player-1" src="spot-bcc-1.mp4" class="opacity-0 pointer-events-none absolute inset-0 z-10 w-full h-full object-contain" muted playsinline webkit-playsinline loop preload="auto"></video>
@@ -518,7 +530,7 @@ video::-webkit-media-controls {
       <video id="bcc-player-3" src="spot-bcc-3.mp4" class="opacity-0 pointer-events-none absolute inset-0 z-10 w-full h-full object-contain" muted playsinline webkit-playsinline loop preload="auto"></video>
     </div>
 
-    <!-- MODALITÀ 10: COUNTDOWN 15s (UNICA SCHERMATA CON EFFETTI PARTICELLE) -->
+    <!-- MODALITÀ 10: COUNTDOWN 15s -->
     <div id="show-countdown" class="opacity-0 pointer-events-none gpu-layer absolute inset-0 z-0 countdown-backdrop flex flex-col items-center justify-between px-6 py-7 text-center overflow-hidden">
       <canvas id="countdown-fx-canvas" width="480" height="480" class="gpu-layer absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
@@ -579,8 +591,8 @@ video::-webkit-media-controls {
     </div>
   </aside>
 
-  <!-- MODALITÀ 5B: LOCANDINA REGIONE A SCHERMO INTERO (COPRE TUTTO LO SCHERMO SENZA SPONSOR) -->
-  <div id="show-regione" class="opacity-0 pointer-events-none gpu-layer fixed inset-0 w-screen h-screen z-0 flex items-center justify-center overflow-hidden bg-[#090505]">
+  <!-- MODALITÀ 5B: LOCANDINA REGIONE A SCHERMO INTERO (NERO PURO UNIFORME #000000 SENZA STRISCE LATERALI) -->
+  <div id="show-regione" class="opacity-0 pointer-events-none gpu-layer fixed inset-0 w-screen h-screen z-0 flex items-center justify-center overflow-hidden bg-black">
     <img id="img-locandina-regione" src="locandina-regione.jpg?v=2" alt="Locandina Regione Campania - La Città Sotto La Città" decoding="async" style="transform: scale(1.65);" class="w-full h-full object-contain block gpu-layer">
   </div>
 
