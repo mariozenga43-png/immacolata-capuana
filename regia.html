@@ -29,7 +29,7 @@
   }
 </style>
 </head>
-<body class="min-h-screen pb-12 px-4 pt-5 max-w-md mx-auto">
+<body class="min-h-screen pb-14 px-4 pt-5 max-w-md mx-auto">
 
   <!-- HEADER STATO -->
   <header class="bg-zinc-900/90 border-2 border-yellow-500/70 rounded-2xl p-4 mb-5 shadow-xl text-center">
@@ -53,6 +53,31 @@
         <i class="fa-solid fa-camera-retro text-xl"></i>
         <span>Photo Live</span>
       </button>
+    </div>
+  </section>
+
+  <!-- SEZIONE MODERAZIONE SELFIE LIVE -->
+  <section class="mb-5 bg-zinc-900/95 border-2 border-emerald-500/50 rounded-2xl p-3.5 shadow-xl">
+    <div class="flex items-center justify-between mb-2.5">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-images text-emerald-400"></i>
+        <h2 class="font-title text-emerald-400 tracking-[0.16em] text-lg uppercase leading-none">Selfie Ricevuti</h2>
+        <span id="badge-totale-foto" class="bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="caricaFotoRegia()" class="bg-zinc-800 hover:bg-zinc-700 border border-zinc-600 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg">
+          <i class="fa-solid fa-rotate-right"></i>
+        </button>
+        <button onclick="eliminaTutteLeFoto()" class="bg-red-900/80 hover:bg-red-800 border border-red-500/60 text-red-200 text-xs font-bold px-2.5 py-1.5 rounded-lg uppercase">
+          Svuota
+        </button>
+      </div>
+    </div>
+
+    <div id="lista-foto-regia" class="grid grid-cols-2 gap-2.5 max-h-96 overflow-y-auto pr-0.5">
+      <div class="col-span-2 text-center py-6 text-zinc-400 text-xs font-bold uppercase tracking-wider">
+        Nessun selfie presente
+      </div>
     </div>
   </section>
 
@@ -205,6 +230,110 @@ async function sincronizzaStato() {
   } catch (e) {}
 }
 
+// =========================================================================
+// MODERAZIONE SELFIE LIVE (APPROVA / SCARTA)
+// =========================================================================
+async function caricaFotoRegia() {
+  const container = document.getElementById('lista-foto-regia');
+  const badge = document.getElementById('badge-totale-foto');
+  try {
+    const { data, error } = await _supabase
+      .from('foto_approvate')
+      .select('id, file_name, public_url, stato, created_at')
+      .order('created_at', { ascending: false })
+      .limit(50);
+
+    if (error) throw error;
+
+    badge.textContent = data ? data.length : 0;
+
+    if (!data || data.length === 0) {
+      container.innerHTML = `
+        <div class="col-span-2 text-center py-6 text-zinc-400 text-xs font-bold uppercase tracking-wider">
+          Nessun selfie ricevuto
+        </div>`;
+      return;
+    }
+
+    container.innerHTML = data.map(foto => {
+      const isApprovata = foto.stato === 'approvata';
+      const badgeStato = isApprovata
+        ? `<span class="absolute top-1.5 left-1.5 bg-emerald-600/95 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase">In Onda</span>`
+        : `<span class="absolute top-1.5 left-1.5 bg-amber-500 text-black text-[10px] font-bold px-2 py-0.5 rounded uppercase">Da Approvare</span>`;
+
+      const btnApprova = !isApprovata
+        ? `<button onclick="approvaFoto(${foto.id})" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs py-1.5 rounded-lg uppercase">
+             <i class="fa-solid fa-check"></i> Approva
+           </button>`
+        : '';
+
+      return `
+        <div class="bg-black/90 border ${isApprovata ? 'border-emerald-500/60' : 'border-amber-400/80'} rounded-xl overflow-hidden flex flex-col">
+          <div class="relative aspect-square bg-zinc-950">
+            <img src="${foto.public_url}" alt="Selfie #${foto.id}" class="w-full h-full object-cover" onerror="this.src='Logo immacolata tondo 2.png'">
+            ${badgeStato}
+            <span class="absolute bottom-1 right-1.5 bg-black/80 text-zinc-300 text-[10px] font-bold px-1.5 py-0.5 rounded">#${foto.id}</span>
+          </div>
+          <div class="p-1.5 flex gap-1.5">
+            ${btnApprova}
+            <button onclick="scartaFoto(${foto.id}, '${foto.file_name || ''}')" class="flex-1 bg-red-700 hover:bg-red-600 text-white font-bold text-xs py-1.5 rounded-lg uppercase">
+              <i class="fa-solid fa-trash"></i> Scarta
+            </button>
+          </div>
+        </div>`;
+    }).join('');
+  } catch (err) {
+    container.innerHTML = `
+      <div class="col-span-2 text-center py-4 text-red-400 text-xs font-bold">
+        Errore caricamento foto: ${err.message}
+      </div>`;
+  }
+}
+
+async function approvaFoto(id) {
+  try {
+    const { error } = await _supabase
+      .from('foto_approvate')
+      .update({ stato: 'approvata' })
+      .eq('id', id);
+    if (error) throw error;
+    caricaFotoRegia();
+  } catch (err) {
+    alert('Errore approvazione: ' + err.message);
+  }
+}
+
+async function scartaFoto(id, fileName) {
+  try {
+    const { error } = await _supabase
+      .from('foto_approvate')
+      .delete()
+      .eq('id', id);
+    if (error) throw error;
+
+    if (fileName) {
+      await _supabase.storage.from('foto-evento').remove([fileName]);
+    }
+    caricaFotoRegia();
+  } catch (err) {
+    alert('Errore eliminazione: ' + err.message);
+  }
+}
+
+async function eliminaTutteLeFoto() {
+  if (!confirm('Vuoi eliminare tutti i selfie dal Ledwall e dal database?')) return;
+  try {
+    const { error } = await _supabase
+      .from('foto_approvate')
+      .delete()
+      .neq('id', 0);
+    if (error) throw error;
+    caricaFotoRegia();
+  } catch (err) {
+    alert('Errore svuotamento: ' + err.message);
+  }
+}
+
 _supabase
   .channel('regia-controller-realtime')
   .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'regia_ledwall', filter: 'id=eq.1' }, (payload) => {
@@ -212,9 +341,14 @@ _supabase
       aggiornaUI(payload.new.modalita);
     }
   })
+  .on('postgres_changes', { event: '*', schema: 'public', table: 'foto_approvate' }, () => {
+    caricaFotoRegia();
+  })
   .subscribe();
 
 sincronizzaStato();
+caricaFotoRegia();
+setInterval(caricaFotoRegia, 4000);
 </script>
 </body>
 </html>
