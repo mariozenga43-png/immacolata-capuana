@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://crmobnweejiepmsbteme.supabase.co" crossorigin>
 <link rel="preload" href="Logo immacolata tondo 2.png" as="image">
 <link rel="preload" href="locandina-izzo.jpg" as="image">
-<link rel="preload" href="locandina-ddm.jpg" as="image">
+<link rel="preload" href="locandina-ddm.jpg?v=2" as="image">
 <link rel="preload" href="locandina-regione.jpg" as="image">
 <link rel="preload" href="locandina-babbo-natale.jpg" as="image">
 <link rel="preload" href="https://api.qrserver.com/v1/create-qr-code/?size=1000x1000&margin=4&data=https%3A%2F%2Fwww.instagram.com%2Fvillaggiodibabbonatale.capua%3Fknvt%3DMWlodzBya3dzdDh1dw%3D%3D" as="image">
@@ -470,16 +470,14 @@ video::-webkit-media-controls {
       <img id="img-locandina-izzo" src="locandina-izzo.jpg" alt="Spettacolo Biagio Izzo" decoding="async" class="w-full h-full object-contain block gpu-layer">
     </div>
 
-    <!-- MODALITÀ 4B: LOCANDINA GABRIELLA FERRONE SHOW -->
-    <div id="show-ferrone" class="opacity-0 pointer-events-none gpu-layer absolute inset-0 z-0 flex items-center justify-center overflow-hidden bg-[#d8d8d8] pt-5 pb-2">
-      <img src="locandina-ddm.jpg" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover scale-110 blur-xl brightness-95 pointer-events-none">
-      <img id="img-locandina-ferrone" src="locandina-ddm.jpg" alt="Gabriella Ferrone Show" decoding="async" class="relative z-10 max-h-full max-w-full w-auto h-full object-contain block gpu-layer">
+    <!-- MODALITÀ 4B: LOCANDINA GABRIELLA FERRONE SHOW (1080x1080 QUADRATA 1:1 A PIENO SCHERMO) -->
+    <div id="show-ferrone" class="opacity-0 pointer-events-none gpu-layer absolute inset-0 z-0 flex items-center justify-center overflow-hidden bg-black">
+      <img id="img-locandina-ferrone" src="locandina-ddm.jpg?v=2" alt="Gabriella Ferrone Show" decoding="async" class="w-full h-full object-contain block gpu-layer">
     </div>
 
-    <!-- MODALITÀ 5: LOCANDINA DDM -->
-    <div id="show-ddm" class="opacity-0 pointer-events-none gpu-layer absolute inset-0 z-0 flex items-center justify-center overflow-hidden bg-[#d8d8d8] pt-5 pb-2">
-      <img src="locandina-ddm.jpg" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover scale-110 blur-xl brightness-95 pointer-events-none">
-      <img id="img-locandina-ddm" src="locandina-ddm.jpg" alt="Live Show DJ Set DDM" decoding="async" class="relative z-10 max-h-full max-w-full w-auto h-full object-contain block gpu-layer">
+    <!-- MODALITÀ 5: LOCANDINA DDM (1080x1080 QUADRATA 1:1 A PIENO SCHERMO) -->
+    <div id="show-ddm" class="opacity-0 pointer-events-none gpu-layer absolute inset-0 z-0 flex items-center justify-center overflow-hidden bg-black">
+      <img id="img-locandina-ddm" src="locandina-ddm.jpg?v=2" alt="Live Show DJ Set DDM" decoding="async" class="w-full h-full object-contain block gpu-layer">
     </div>
 
     <!-- MODALITÀ 5B: LOCANDINA REGIONE -->
