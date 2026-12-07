@@ -12,6 +12,7 @@
 <link rel="preload" href="locandina-izzo.jpg" as="image">
 <link rel="preload" href="locandina-ferrone.jpg" as="image">
 <link rel="preload" href="locandina-ddm.jpg" as="image">
+<link rel="preload" href="locandina-regione.jpg" as="image">
 <link rel="preload" href="locandina-babbo-natale.jpg" as="image">
 <link rel="preload" href="https://api.qrserver.com/v1/create-qr-code/?size=1000x1000&margin=4&data=https%3A%2F%2Fwww.instagram.com%2Fvillaggiodibabbonatale.capua%3Fknvt%3DMWlodzBya3dzdDh1dw%3D%3D" as="image">
 
@@ -480,6 +481,11 @@ video::-webkit-media-controls {
       <img id="img-locandina-ddm" src="locandina-ddm.jpg" alt="Live Show DJ Set DDM" decoding="async" class="w-full h-full object-contain block gpu-layer">
     </div>
 
+    <!-- MODALITÀ 5B: LOCANDINA REGIONE -->
+    <div id="show-regione" class="opacity-0 pointer-events-none gpu-layer absolute inset-0 z-0 flex items-center justify-center overflow-hidden" style="background: radial-gradient(circle at center, #081e38 0%, #000000 100%);">
+      <img id="img-locandina-regione" src="locandina-regione.jpg" alt="Locandina Regione" decoding="async" class="w-full h-full object-contain block gpu-layer">
+    </div>
+
     <!-- MODALITÀ 6: VIDEO SPOILER VILLAGGIO DI BABBO NATALE (16:9 CON AMBIENT LIGHT + AUDIO AUTOPLAY) -->
     <div id="show-babbo-video" class="opacity-0 pointer-events-none absolute inset-0 z-0 bg-black flex items-center justify-center overflow-hidden">
       <canvas id="babbo-video-ambient" width="24" height="24" class="absolute inset-0 w-full h-full object-cover scale-125 blur-2xl brightness-75 saturate-150 opacity-95 pointer-events-none"></canvas>
@@ -607,6 +613,7 @@ function predecodificaLocandine() {
     'img-locandina-izzo',
     'img-locandina-ferrone',
     'img-locandina-ddm',
+    'img-locandina-regione',
     'img-babbo-locandina',
     'img-babbo-qr',
     'pino-photo-a'
@@ -1223,6 +1230,7 @@ function applicaModalita(mod) {
     const showIzzo = document.getElementById('show-izzo');
     const showFerrone = document.getElementById('show-ferrone');
     const showDdm = document.getElementById('show-ddm');
+    const showRegione = document.getElementById('show-regione');
     const showBabboVideo = document.getElementById('show-babbo-video');
     const showBabboQr = document.getElementById('show-babbo-qr');
     const showBabboLocandina = document.getElementById('show-babbo-locandina');
@@ -1276,6 +1284,7 @@ function applicaModalita(mod) {
     impostaLivelloGpu(showIzzo, false);
     impostaLivelloGpu(showFerrone, false);
     impostaLivelloGpu(showDdm, false);
+    impostaLivelloGpu(showRegione, false);
     impostaLivelloGpu(showBabboVideo, false);
     impostaLivelloGpu(showBabboQr, false);
     impostaLivelloGpu(showBabboLocandina, false);
@@ -1295,6 +1304,8 @@ function applicaModalita(mod) {
         impostaLivelloGpu(showFerrone, true);
     } else if (mod === 'ddm') {
         impostaLivelloGpu(showDdm, true);
+    } else if (mod === 'regione') {
+        impostaLivelloGpu(showRegione, true);
     } else if (mod === 'countdown_izzo' || mod === 'countdown_ddm' || mod === 'countdown_pino') {
         impostaLivelloGpu(showCountdown, true);
         avviaCountdownOspite(mod);
