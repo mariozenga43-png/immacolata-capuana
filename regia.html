@@ -4,166 +4,266 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Regia Ledwall | Immacolata Capuana 2026</title>
+
 <script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        'festive-dark': '#1a0d0c',
+        'festive-yellow': '#FFD700',
+        'festive-red': '#E63946',
+      },
+      fontFamily: {
+        'title': ['"Bebas Neue"', 'sans-serif'],
+        'body': ['"Quicksand"', 'sans-serif'],
+      }
+    }
+  }
+}
+</script>
+
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
 <style>
-  body {
-    background-color: #0d0505;
-    color: #ffffff;
-    font-family: 'Quicksand', sans-serif;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .font-title {
-    font-family: 'Bebas Neue', sans-serif;
-  }
-  .btn-regia {
-    transition: transform 0.12s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-  }
-  .btn-regia:active {
-    transform: scale(0.96);
-  }
-  .btn-attivo {
-    border-color: #FFD700 !important;
-    box-shadow: 0 0 22px rgba(255, 215, 0, 0.55) !important;
-  }
+body {
+  background: radial-gradient(circle at top, #2c0b0a 0%, #0d0404 65%, #050101 100%);
+  color: #ffffff;
+  font-family: 'Quicksand', sans-serif;
+  min-height: 100vh;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-regia {
+  transition: all 0.18s ease;
+}
+
+.btn-regia:active {
+  transform: scale(0.97);
+}
+
+.btn-regia.attivo {
+  background: linear-gradient(135deg, #421210 0%, #240807 100%) !important;
+  border-color: #FFD700 !important;
+  box-shadow: 0 0 22px rgba(255, 215, 0, 0.45);
+}
+
+.btn-regia.attivo .badge-stato {
+  background-color: #FFD700 !important;
+  color: #140505 !important;
+  font-weight: 800;
+}
 </style>
 </head>
-<body class="min-h-screen pb-14 px-4 pt-5 max-w-md mx-auto">
+<body class="pb-12">
 
-  <!-- HEADER STATO -->
-  <header class="bg-zinc-900/90 border-2 border-yellow-500/70 rounded-2xl p-4 mb-5 shadow-xl text-center">
-    <span class="font-title text-yellow-400 tracking-[0.22em] text-xl uppercase block">Regia Ledwall • Capua 2026</span>
-    <div class="mt-2 inline-flex items-center gap-2 bg-black/80 border border-zinc-700 px-4 py-1.5 rounded-full">
-      <span id="dot-stato" class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-      <span class="text-xs uppercase tracking-wider text-zinc-300">In onda:</span>
-      <strong id="label-in-onda" class="text-sm uppercase tracking-wider text-yellow-400">Caricamento...</strong>
+<div class="max-w-3xl mx-auto px-4 pt-5">
+
+  <!-- HEADER REGIA -->
+  <header class="bg-black/80 border-2 border-festive-yellow/70 rounded-3xl p-4 mb-6 flex items-center justify-between shadow-xl">
+    <div class="flex items-center gap-3.5">
+      <img src="Logo immacolata tondo 2.png" alt="Logo" class="w-12 h-12 rounded-full border-2 border-festive-yellow object-contain bg-black p-1">
+      <div>
+        <h1 class="font-title text-3xl text-festive-yellow tracking-wider leading-none uppercase">Regia Ledwall 3×2m</h1>
+        <p class="text-xs text-white/75 font-bold tracking-widest uppercase mt-0.5">Immacolata Capuana • Live Control</p>
+      </div>
+    </div>
+
+    <div class="text-right">
+      <span class="block text-[10px] uppercase tracking-widest text-white/60 font-bold">In Onda Ora</span>
+      <span id="stato-attivo-label" class="inline-flex items-center gap-1.5 bg-festive-yellow text-black font-title text-xl px-3 py-0.5 rounded-lg tracking-wider uppercase mt-0.5">
+        <span class="w-2 h-2 rounded-full bg-festive-red animate-ping"></span>
+        PRINCIPALE
+      </span>
     </div>
   </header>
 
-  <!-- SEZIONE 1: PRINCIPALE & LIVE -->
-  <section class="mb-5">
-    <h2 class="font-title text-yellow-400/90 tracking-[0.18em] text-lg uppercase mb-2 px-1">Schermate Principali</h2>
-    <div class="grid grid-cols-2 gap-3">
-      <button id="btn-principale" onclick="inviaComando('principale')" class="btn-regia py-4 px-3 rounded-2xl bg-red-900/90 border-2 border-red-500/50 text-white font-bold text-sm uppercase tracking-wide flex flex-col items-center gap-1.5">
-        <i class="fa-solid fa-star text-yellow-400 text-xl"></i>
-        <span>Principale</span>
+  <!-- SEZIONE 1: SCHERMATE PRINCIPALI & LIVE -->
+  <section class="mb-6">
+    <h2 class="font-title text-xl text-festive-yellow tracking-[0.2em] uppercase mb-2.5 px-1">
+      <i class="fa-solid fa-display mr-1.5"></i> Schermate Principali & Interattive
+    </h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <button onclick="impostaModalitaLedwall('principale')" data-mod="principale" class="btn-regia p-4 rounded-2xl bg-zinc-900/90 border-2 border-white/15 text-left flex items-center justify-between">
+        <div>
+          <span class="block font-title text-2xl tracking-wider text-white uppercase">Benvenuti (Gala)</span>
+          <span class="text-xs text-white/65 font-bold">Stemma & Sponsor</span>
+        </div>
+        <span class="badge-stato text-xs bg-white/10 text-white px-2.5 py-1 rounded-lg uppercase">2×2</span>
       </button>
-      <button id="btn-live" onclick="inviaComando('live')" class="btn-regia py-4 px-3 rounded-2xl bg-emerald-800/90 border-2 border-emerald-400/50 text-white font-bold text-sm uppercase tracking-wide flex flex-col items-center gap-1.5">
-        <i class="fa-solid fa-camera-retro text-xl"></i>
-        <span>Photo Live</span>
+
+      <button onclick="impostaModalitaLedwall('live')" data-mod="live" class="btn-regia p-4 rounded-2xl bg-zinc-900/90 border-2 border-white/15 text-left flex items-center justify-between">
+        <div>
+          <span class="block font-title text-2xl tracking-wider text-white uppercase">Photo Live Selfie</span>
+          <span class="text-xs text-white/65 font-bold">QR Code & Foto Diretta</span>
+        </div>
+        <span class="badge-stato text-xs bg-festive-red/40 text-festive-yellow px-2.5 py-1 rounded-lg uppercase">Live</span>
       </button>
     </div>
   </section>
 
-  <!-- SEZIONE MODERAZIONE SELFIE LIVE -->
-  <section class="mb-5 bg-zinc-900/95 border-2 border-emerald-500/50 rounded-2xl p-3.5 shadow-xl">
-    <div class="flex items-center justify-between mb-2.5">
-      <div class="flex items-center gap-2">
-        <i class="fa-solid fa-images text-emerald-400"></i>
-        <h2 class="font-title text-emerald-400 tracking-[0.16em] text-lg uppercase leading-none">Selfie Ricevuti</h2>
-        <span id="badge-totale-foto" class="bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
-      </div>
-      <div class="flex items-center gap-2">
-        <button onclick="caricaFotoRegia()" class="bg-zinc-800 hover:bg-zinc-700 border border-zinc-600 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg">
-          <i class="fa-solid fa-rotate-right"></i>
-        </button>
-        <button onclick="eliminaTutteLeFoto()" class="bg-red-900/80 hover:bg-red-800 border border-red-500/60 text-red-200 text-xs font-bold px-2.5 py-1.5 rounded-lg uppercase">
-          Svuota
-        </button>
-      </div>
-    </div>
+  <!-- SEZIONE 2: NUOVI CONTENUTI (SMASH & DIRTYGUN) -->
+  <section class="mb-6">
+    <h2 class="font-title text-xl text-festive-yellow tracking-[0.2em] uppercase mb-2.5 px-1">
+      <i class="fa-solid fa-fire mr-1.5"></i> Show & Video Speciali
+    </h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <button onclick="impostaModalitaLedwall('smash')" data-mod="smash" class="btn-regia p-4 rounded-2xl bg-zinc-900/90 border-2 border-festive-yellow/50 text-left flex items-center justify-between">
+        <div>
+          <span class="block font-title text-2xl tracking-wider text-white uppercase"><i class="fa-solid fa-volume-high text-festive-yellow mr-1.5 text-lg"></i> Video Smash</span>
+          <span class="text-xs text-white/65 font-bold">Audio Attivo + Sponsor</span>
+        </div>
+        <span class="badge-stato text-xs bg-festive-red/40 text-festive-yellow px-2.5 py-1 rounded-lg uppercase">Video + Audio</span>
+      </button>
 
-    <div id="lista-foto-regia" class="grid grid-cols-2 gap-2.5 max-h-96 overflow-y-auto pr-0.5">
-      <div class="col-span-2 text-center py-6 text-zinc-400 text-xs font-bold uppercase tracking-wider">
-        Nessun selfie presente
-      </div>
-    </div>
-  </section>
-
-  <!-- SEZIONE 2: LOCANDINE SPETTACOLI & PATROCINI -->
-  <section class="mb-5">
-    <h2 class="font-title text-yellow-400/90 tracking-[0.18em] text-lg uppercase mb-2 px-1">Locandine & Patrocini</h2>
-    <div class="grid grid-cols-2 gap-3">
-      <button id="btn-izzo" onclick="inviaComando('izzo')" class="btn-regia py-3.5 px-3 rounded-2xl bg-zinc-800 border-2 border-zinc-700 text-white font-bold text-sm uppercase tracking-wide flex flex-col items-center gap-1.5">
-        <i class="fa-solid fa-masks-theater text-amber-400 text-lg"></i>
-        <span>Biagio Izzo</span>
-      </button>
-      <button id="btn-ferrone" onclick="inviaComando('ferrone')" class="btn-regia py-3.5 px-3 rounded-2xl bg-zinc-800 border-2 border-zinc-700 text-white font-bold text-sm uppercase tracking-wide flex flex-col items-center gap-1.5">
-        <i class="fa-solid fa-microphone-lines text-pink-400 text-lg"></i>
-        <span>Gabriella Ferrone</span>
-      </button>
-      <button id="btn-ddm" onclick="inviaComando('ddm')" class="btn-regia py-3.5 px-3 rounded-2xl bg-zinc-800 border-2 border-zinc-700 text-white font-bold text-sm uppercase tracking-wide flex flex-col items-center gap-1.5">
-        <i class="fa-solid fa-compact-disc text-purple-400 text-lg"></i>
-        <span>DJ Set DDM</span>
-      </button>
-      <button id="btn-pino" onclick="inviaComando('pino')" class="btn-regia py-3.5 px-3 rounded-2xl bg-zinc-800 border-2 border-zinc-700 text-white font-bold text-sm uppercase tracking-wide flex flex-col items-center gap-1.5">
-        <i class="fa-solid fa-guitar text-sky-400 text-lg"></i>
-        <span>Tribute Pino</span>
-      </button>
-      <button id="btn-regione" onclick="inviaComando('regione')" class="btn-regia col-span-2 py-4 px-4 rounded-2xl bg-blue-900/90 border-2 border-blue-400/60 text-white font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-2.5">
-        <i class="fa-solid fa-landmark text-blue-300 text-lg"></i>
-        <span>Locandina Regione</span>
+      <button onclick="impostaModalitaLedwall('dirtygun')" data-mod="dirtygun" class="btn-regia p-4 rounded-2xl bg-zinc-900/90 border-2 border-festive-yellow/50 text-left flex items-center justify-between">
+        <div>
+          <span class="block font-title text-2xl tracking-wider text-white uppercase"><i class="fa-solid fa-image text-festive-yellow mr-1.5 text-lg"></i> Locandina Dirtygun</span>
+          <span class="text-xs text-white/65 font-bold">Piena 2×2 + Sponsor</span>
+        </div>
+        <span class="badge-stato text-xs bg-white/10 text-white px-2.5 py-1 rounded-lg uppercase">2×2</span>
       </button>
     </div>
   </section>
 
-  <!-- SEZIONE 3: COUNTDOWN 15 SECONDI -->
-  <section class="mb-5">
-    <h2 class="font-title text-yellow-400/90 tracking-[0.18em] text-lg uppercase mb-2 px-1">Countdown Lancio Palco (15s)</h2>
-    <div class="grid grid-cols-3 gap-2.5">
-      <button id="btn-countdown_izzo" onclick="inviaComando('countdown_izzo')" class="btn-regia py-3 px-2 rounded-2xl bg-amber-700/80 border-2 border-amber-400/50 text-white font-bold text-xs uppercase tracking-wide flex flex-col items-center gap-1">
-        <i class="fa-solid fa-stopwatch text-base"></i>
-        <span>15s Izzo</span>
+  <!-- SEZIONE 3: OSPITI & LOCANDINE -->
+  <section class="mb-6">
+    <h2 class="font-title text-xl text-festive-yellow tracking-[0.2em] uppercase mb-2.5 px-1">
+      <i class="fa-solid fa-star mr-1.5"></i> Ospiti, Tribute & Locandine
+    </h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <button onclick="impostaModalitaLedwall('izzo')" data-mod="izzo" class="btn-regia p-4 rounded-2xl bg-zinc-900/90 border-2 border-white/15 text-left flex items-center justify-between">
+        <div>
+          <span class="block font-title text-2xl tracking-wider text-white uppercase">Biagio Izzo</span>
+          <span class="text-xs text-white/65 font-bold">Locandina Spettacolo</span>
+        </div>
+        <span class="badge-stato text-xs bg-white/10 text-white px-2.5 py-1 rounded-lg uppercase">2×2</span>
       </button>
-      <button id="btn-countdown_ddm" onclick="inviaComando('countdown_ddm')" class="btn-regia py-3 px-2 rounded-2xl bg-purple-800/80 border-2 border-purple-400/50 text-white font-bold text-xs uppercase tracking-wide flex flex-col items-center gap-1">
-        <i class="fa-solid fa-stopwatch text-base"></i>
-        <span>15s DDM</span>
+
+      <button onclick="impostaModalitaLedwall('ddm')" data-mod="ddm" class="btn-regia p-4 rounded-2xl bg-zinc-900/90 border-2 border-white/15 text-left flex items-center justify-between">
+        <div>
+          <span class="block font-title text-2xl tracking-wider text-white uppercase">DJ Set DDM</span>
+          <span class="text-xs text-white/65 font-bold">Live Show</span>
+        </div>
+        <span class="badge-stato text-xs bg-white/10 text-white px-2.5 py-1 rounded-lg uppercase">2×2</span>
       </button>
-      <button id="btn-countdown_pino" onclick="inviaComando('countdown_pino')" class="btn-regia py-3 px-2 rounded-2xl bg-sky-800/80 border-2 border-sky-400/50 text-white font-bold text-xs uppercase tracking-wide flex flex-col items-center gap-1">
-        <i class="fa-solid fa-stopwatch text-base"></i>
-        <span>15s Pino</span>
+
+      <button onclick="impostaModalitaLedwall('ferrone')" data-mod="ferrone" class="btn-regia p-4 rounded-2xl bg-zinc-900/90 border-2 border-white/15 text-left flex items-center justify-between">
+        <div>
+          <span class="block font-title text-2xl tracking-wider text-white uppercase">Gabriella Ferrone</span>
+          <span class="text-xs text-white/65 font-bold">Live Show</span>
+        </div>
+        <span class="badge-stato text-xs bg-white/10 text-white px-2.5 py-1 rounded-lg uppercase">2×2</span>
+      </button>
+
+      <button onclick="impostaModalitaLedwall('pino')" data-mod="pino" class="btn-regia p-4 rounded-2xl bg-zinc-900/90 border-2 border-white/15 text-left flex items-center justify-between">
+        <div>
+          <span class="block font-title text-2xl tracking-wider text-white uppercase">Tribute Pino Daniele</span>
+          <span class="text-xs text-white/65 font-bold">Slideshow + Frasi</span>
+        </div>
+        <span class="badge-stato text-xs bg-white/10 text-white px-2.5 py-1 rounded-lg uppercase">2×2</span>
+      </button>
+
+      <button onclick="impostaModalitaLedwall('regione')" data-mod="regione" class="btn-regia sm:col-span-2 p-4 rounded-2xl bg-zinc-900/90 border-2 border-white/15 text-left flex items-center justify-between">
+        <div>
+          <span class="block font-title text-2xl tracking-wider text-white uppercase">Locandina Regione Campania</span>
+          <span class="text-xs text-white/65 font-bold">A Schermo Intero 3×2m (Nasconde Sponsor)</span>
+        </div>
+        <span class="badge-stato text-xs bg-festive-yellow/20 text-festive-yellow px-2.5 py-1 rounded-lg uppercase">Full 3×2</span>
       </button>
     </div>
   </section>
 
-  <!-- SEZIONE 4: VILLAGGIO DI BABBO NATALE -->
-  <section class="mb-5">
-    <h2 class="font-title text-yellow-400/90 tracking-[0.18em] text-lg uppercase mb-2 px-1">Villaggio di Babbo Natale</h2>
-    <div class="grid grid-cols-3 gap-2.5">
-      <button id="btn-babbo_locandina" onclick="inviaComando('babbo_locandina')" class="btn-regia py-3.5 px-2 rounded-2xl bg-red-800/80 border-2 border-red-400/50 text-white font-bold text-xs uppercase tracking-wide flex flex-col items-center gap-1">
-        <i class="fa-solid fa-image text-base"></i>
-        <span>Locandina</span>
+  <!-- SEZIONE 4: COUNTDOWN LANCIO OSPITI (15 SECONDI) -->
+  <section class="mb-6">
+    <h2 class="font-title text-xl text-festive-yellow tracking-[0.2em] uppercase mb-2.5 px-1">
+      <i class="fa-solid fa-stopwatch mr-1.5"></i> Countdown 15s Lancio Sul Palco
+    </h2>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <button onclick="impostaModalitaLedwall('countdown_izzo')" data-mod="countdown_izzo" class="btn-regia p-3.5 rounded-2xl bg-zinc-900/90 border-2 border-festive-red/50 text-left flex items-center justify-between">
+        <div>
+          <span class="block font-title text-xl tracking-wider text-white uppercase">15s → Biagio Izzo</span>
+          <span class="text-[11px] text-white/60 font-bold">Poi apre locandina</span>
+        </div>
+        <span class="badge-stato text-xs bg-festive-red/40 text-white px-2 py-1 rounded-lg">15s</span>
       </button>
-      <button id="btn-babbo_qr" onclick="inviaComando('babbo_qr')" class="btn-regia py-3.5 px-2 rounded-2xl bg-zinc-800 border-2 border-zinc-600 text-white font-bold text-xs uppercase tracking-wide flex flex-col items-center gap-1">
-        <i class="fa-solid fa-qrcode text-base"></i>
-        <span>QR Insta</span>
+
+      <button onclick="impostaModalitaLedwall('countdown_ddm')" data-mod="countdown_ddm" class="btn-regia p-3.5 rounded-2xl bg-zinc-900/90 border-2 border-festive-red/50 text-left flex items-center justify-between">
+        <div>
+          <span class="block font-title text-xl tracking-wider text-white uppercase">15s → DJ Set DDM</span>
+          <span class="text-[11px] text-white/60 font-bold">Poi apre locandina</span>
+        </div>
+        <span class="badge-stato text-xs bg-festive-red/40 text-white px-2 py-1 rounded-lg">15s</span>
       </button>
-      <button id="btn-babbo_video" onclick="inviaComando('babbo_video')" class="btn-regia py-3.5 px-2 rounded-2xl bg-rose-700/90 border-2 border-rose-400/60 text-white font-bold text-xs uppercase tracking-wide flex flex-col items-center gap-1">
-        <i class="fa-solid fa-volume-high text-base"></i>
-        <span>Video Audio</span>
+
+      <button onclick="impostaModalitaLedwall('countdown_pino')" data-mod="countdown_pino" class="btn-regia p-3.5 rounded-2xl bg-zinc-900/90 border-2 border-festive-red/50 text-left flex items-center justify-between">
+        <div>
+          <span class="block font-title text-xl tracking-wider text-white uppercase">15s → Pino Daniele</span>
+          <span class="text-[11px] text-white/60 font-bold">Poi apre tribute</span>
+        </div>
+        <span class="badge-stato text-xs bg-festive-red/40 text-white px-2 py-1 rounded-lg">15s</span>
       </button>
     </div>
   </section>
 
-  <!-- SEZIONE 5: SPOT BCC -->
+  <!-- SEZIONE 5: VILLAGGIO DI BABBO NATALE -->
+  <section class="mb-6">
+    <h2 class="font-title text-xl text-festive-yellow tracking-[0.2em] uppercase mb-2.5 px-1">
+      <i class="fa-solid fa-sleigh mr-1.5"></i> Villaggio di Babbo Natale
+    </h2>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <button onclick="impostaModalitaLedwall('babbo_video')" data-mod="babbo_video" class="btn-regia p-3.5 rounded-2xl bg-zinc-900/90 border-2 border-white/15 text-left flex items-center justify-between">
+        <div>
+          <span class="block font-title text-xl tracking-wider text-white uppercase">Video Spoiler</span>
+          <span class="text-[11px] text-white/60 font-bold">Con Audio</span>
+        </div>
+        <span class="badge-stato text-xs bg-white/10 text-white px-2 py-1 rounded-lg">Video</span>
+      </button>
+
+      <button onclick="impostaModalitaLedwall('babbo_locandina')" data-mod="babbo_locandina" class="btn-regia p-3.5 rounded-2xl bg-zinc-900/90 border-2 border-white/15 text-left flex items-center justify-between">
+        <div>
+          <span class="block font-title text-xl tracking-wider text-white uppercase">Locandina</span>
+          <span class="text-[11px] text-white/60 font-bold">Villaggio Capua</span>
+        </div>
+        <span class="badge-stato text-xs bg-white/10 text-white px-2 py-1 rounded-lg">2×2</span>
+      </button>
+
+      <button onclick="impostaModalitaLedwall('babbo_qr')" data-mod="babbo_qr" class="btn-regia p-3.5 rounded-2xl bg-zinc-900/90 border-2 border-white/15 text-left flex items-center justify-between">
+        <div>
+          <span class="block font-title text-xl tracking-wider text-white uppercase">QR Instagram</span>
+          <span class="text-[11px] text-white/60 font-bold">Segui la pagina</span>
+        </div>
+        <span class="badge-stato text-xs bg-white/10 text-white px-2 py-1 rounded-lg">QR</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- SEZIONE 6: SPOT BCC (3 VIDEO) -->
   <section>
-    <h2 class="font-title text-yellow-400/90 tracking-[0.18em] text-lg uppercase mb-2 px-1">Spot Sponsor BCC (Muto)</h2>
-    <div class="grid grid-cols-3 gap-2.5">
-      <button id="btn-bcc_video_1" onclick="inviaComando('bcc_video_1')" class="btn-regia py-3.5 px-2 rounded-2xl bg-teal-900/85 border-2 border-teal-400/50 text-white font-bold text-xs uppercase tracking-wide flex flex-col items-center gap-1">
-        <i class="fa-solid fa-film text-base"></i>
-        <span>Spot BCC 1</span>
+    <h2 class="font-title text-xl text-festive-yellow tracking-[0.2em] uppercase mb-2.5 px-1">
+      <i class="fa-solid fa-film mr-1.5"></i> Spot BCC (Video Muti)
+    </h2>
+    <div class="grid grid-cols-3 gap-3">
+      <button onclick="impostaModalitaLedwall('bcc_video_1')" data-mod="bcc_video_1" class="btn-regia p-3.5 rounded-2xl bg-zinc-900/90 border-2 border-white/15 text-center">
+        <span class="block font-title text-2xl tracking-wider text-white uppercase">Spot BCC 1</span>
+        <span class="badge-stato inline-block mt-1 text-[11px] bg-white/10 text-white px-2 py-0.5 rounded">Muto</span>
       </button>
-      <button id="btn-bcc_video_2" onclick="inviaComando('bcc_video_2')" class="btn-regia py-3.5 px-2 rounded-2xl bg-teal-900/85 border-2 border-teal-400/50 text-white font-bold text-xs uppercase tracking-wide flex flex-col items-center gap-1">
-        <i class="fa-solid fa-film text-base"></i>
-        <span>Spot BCC 2</span>
+
+      <button onclick="impostaModalitaLedwall('bcc_video_2')" data-mod="bcc_video_2" class="btn-regia p-3.5 rounded-2xl bg-zinc-900/90 border-2 border-white/15 text-center">
+        <span class="block font-title text-2xl tracking-wider text-white uppercase">Spot BCC 2</span>
+        <span class="badge-stato inline-block mt-1 text-[11px] bg-white/10 text-white px-2 py-0.5 rounded">Muto</span>
       </button>
-      <button id="btn-bcc_video_3" onclick="inviaComando('bcc_video_3')" class="btn-regia py-3.5 px-2 rounded-2xl bg-teal-900/85 border-2 border-teal-400/50 text-white font-bold text-xs uppercase tracking-wide flex flex-col items-center gap-1">
-        <i class="fa-solid fa-film text-base"></i>
-        <span>Spot BCC 3</span>
+
+      <button onclick="impostaModalitaLedwall('bcc_video_3')" data-mod="bcc_video_3" class="btn-regia p-3.5 rounded-2xl bg-zinc-900/90 border-2 border-white/15 text-center">
+        <span class="block font-title text-2xl tracking-wider text-white uppercase">Spot BCC 3</span>
+        <span class="badge-stato inline-block mt-1 text-[11px] bg-white/10 text-white px-2 py-0.5 rounded">Muto</span>
       </button>
     </div>
   </section>
+
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -173,182 +273,81 @@ const SUPABASE_ANON_KEY = 'sb_publishable_0h_Hv7yY6XMyI6-nQusLfw_EGv4I1TO';
 const { createClient } = supabase;
 const _supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-const nomiModalita = {
-  principale: 'Principale',
-  live: 'Photo Live',
-  izzo: 'Locandina Biagio Izzo',
-  ferrone: 'Locandina Gabriella Ferrone',
-  ddm: 'Locandina DJ Set DDM',
-  regione: 'Locandina Regione',
-  pino: 'Tribute Pino Daniele',
-  countdown_izzo: 'Countdown Biagio Izzo',
-  countdown_ddm: 'Countdown DDM',
-  countdown_pino: 'Countdown Pino Daniele',
-  babbo_locandina: 'Locandina Babbo Natale',
-  babbo_qr: 'QR Instagram Babbo Natale',
-  babbo_video: 'Video Babbo Natale (Audio)',
-  bcc_video_1: 'Spot BCC 1',
-  bcc_video_2: 'Spot BCC 2',
-  bcc_video_3: 'Spot BCC 3'
+const NOMI_MODALITA = {
+  principale: 'BENVENUTI (GALA)',
+  live: 'PHOTO LIVE SELFIE',
+  smash: 'VIDEO SMASH (AUDIO)',
+  dirtygun: 'LOCANDINA DIRTYGUN',
+  izzo: 'BIAGIO IZZO',
+  ddm: 'DJ SET DDM',
+  ferrone: 'GABRIELLA FERRONE',
+  pino: 'TRIBUTE PINO DANIELE',
+  regione: 'REGIONE CAMPANIA (FULL)',
+  countdown_izzo: 'COUNTDOWN 15s → IZZO',
+  countdown_ddm: 'COUNTDOWN 15s → DDM',
+  countdown_pino: 'COUNTDOWN 15s → PINO',
+  babbo_video: 'VIDEO BABBO NATALE',
+  babbo_locandina: 'LOCANDINA BABBO NATALE',
+  babbo_qr: 'QR CODE BABBO NATALE',
+  bcc_video_1: 'SPOT BCC 1',
+  bcc_video_2: 'SPOT BCC 2',
+  bcc_video_3: 'SPOT BCC 3',
+  bcc_video: 'SPOT BCC 1'
 };
 
-function aggiornaUI(rawMod) {
+function aggiornaUiStato(rawMod) {
   if (!rawMod) return;
   const mod = rawMod.split('|')[0];
-  const label = document.getElementById('label-in-onda');
-  if (label) label.textContent = nomiModalita[mod] || mod;
 
-  document.querySelectorAll('.btn-regia').forEach(btn => btn.classList.remove('btn-attivo'));
-  const attivo = document.getElementById('btn-' + mod);
-  if (attivo) attivo.classList.add('btn-attivo');
+  const label = document.getElementById('stato-attivo-label');
+  if (label) {
+    label.innerHTML = `<span class="w-2 h-2 rounded-full bg-festive-red animate-ping"></span> ${NOMI_MODALITA[mod] || mod.toUpperCase()}`;
+  }
+
+  document.querySelectorAll('.btn-regia').forEach(btn => {
+    btn.classList.toggle('attivo', btn.dataset.mod === mod);
+  });
 }
 
-async function inviaComando(mod) {
-  const comando = `${mod}|${Date.now()}`;
-  aggiornaUI(comando);
+async function impostaModalitaLedwall(mod) {
+  const comandoConTimestamp = `${mod}|${Date.now()}`;
+  aggiornaUiStato(mod);
+
   try {
-    const { error } = await _supabase
+    await _supabase
       .from('regia_ledwall')
-      .update({ modalita: comando })
+      .update({ modalita: comandoConTimestamp })
       .eq('id', 1);
-    if (error) throw error;
   } catch (err) {
-    alert('Errore di connessione con la regia: ' + err.message);
+    console.error('Errore invio comando regia:', err);
   }
 }
 
-async function sincronizzaStato() {
+async function sincronizzaStatoIniziale() {
   try {
     const { data, error } = await _supabase
       .from('regia_ledwall')
       .select('modalita')
       .eq('id', 1)
       .single();
+
     if (!error && data && data.modalita) {
-      aggiornaUI(data.modalita);
+      aggiornaUiStato(data.modalita);
     }
-  } catch (e) {}
-}
-
-// =========================================================================
-// MODERAZIONE SELFIE LIVE (APPROVA / SCARTA)
-// =========================================================================
-async function caricaFotoRegia() {
-  const container = document.getElementById('lista-foto-regia');
-  const badge = document.getElementById('badge-totale-foto');
-  try {
-    const { data, error } = await _supabase
-      .from('foto_approvate')
-      .select('id, file_name, public_url, stato, created_at')
-      .order('created_at', { ascending: false })
-      .limit(50);
-
-    if (error) throw error;
-
-    badge.textContent = data ? data.length : 0;
-
-    if (!data || data.length === 0) {
-      container.innerHTML = `
-        <div class="col-span-2 text-center py-6 text-zinc-400 text-xs font-bold uppercase tracking-wider">
-          Nessun selfie ricevuto
-        </div>`;
-      return;
-    }
-
-    container.innerHTML = data.map(foto => {
-      const isApprovata = foto.stato === 'approvata';
-      const badgeStato = isApprovata
-        ? `<span class="absolute top-1.5 left-1.5 bg-emerald-600/95 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase">In Onda</span>`
-        : `<span class="absolute top-1.5 left-1.5 bg-amber-500 text-black text-[10px] font-bold px-2 py-0.5 rounded uppercase">Da Approvare</span>`;
-
-      const btnApprova = !isApprovata
-        ? `<button onclick="approvaFoto(${foto.id})" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs py-1.5 rounded-lg uppercase">
-             <i class="fa-solid fa-check"></i> Approva
-           </button>`
-        : '';
-
-      return `
-        <div class="bg-black/90 border ${isApprovata ? 'border-emerald-500/60' : 'border-amber-400/80'} rounded-xl overflow-hidden flex flex-col">
-          <div class="relative aspect-square bg-zinc-950">
-            <img src="${foto.public_url}" alt="Selfie #${foto.id}" class="w-full h-full object-cover" onerror="this.src='Logo immacolata tondo 2.png'">
-            ${badgeStato}
-            <span class="absolute bottom-1 right-1.5 bg-black/80 text-zinc-300 text-[10px] font-bold px-1.5 py-0.5 rounded">#${foto.id}</span>
-          </div>
-          <div class="p-1.5 flex gap-1.5">
-            ${btnApprova}
-            <button onclick="scartaFoto(${foto.id}, '${foto.file_name || ''}')" class="flex-1 bg-red-700 hover:bg-red-600 text-white font-bold text-xs py-1.5 rounded-lg uppercase">
-              <i class="fa-solid fa-trash"></i> Scarta
-            </button>
-          </div>
-        </div>`;
-    }).join('');
-  } catch (err) {
-    container.innerHTML = `
-      <div class="col-span-2 text-center py-4 text-red-400 text-xs font-bold">
-        Errore caricamento foto: ${err.message}
-      </div>`;
-  }
-}
-
-async function approvaFoto(id) {
-  try {
-    const { error } = await _supabase
-      .from('foto_approvate')
-      .update({ stato: 'approvata' })
-      .eq('id', id);
-    if (error) throw error;
-    caricaFotoRegia();
-  } catch (err) {
-    alert('Errore approvazione: ' + err.message);
-  }
-}
-
-async function scartaFoto(id, fileName) {
-  try {
-    const { error } = await _supabase
-      .from('foto_approvate')
-      .delete()
-      .eq('id', id);
-    if (error) throw error;
-
-    if (fileName) {
-      await _supabase.storage.from('foto-evento').remove([fileName]);
-    }
-    caricaFotoRegia();
-  } catch (err) {
-    alert('Errore eliminazione: ' + err.message);
-  }
-}
-
-async function eliminaTutteLeFoto() {
-  if (!confirm('Vuoi eliminare tutti i selfie dal Ledwall e dal database?')) return;
-  try {
-    const { error } = await _supabase
-      .from('foto_approvate')
-      .delete()
-      .neq('id', 0);
-    if (error) throw error;
-    caricaFotoRegia();
-  } catch (err) {
-    alert('Errore svuotamento: ' + err.message);
-  }
+  } catch (err) {}
 }
 
 _supabase
-  .channel('regia-controller-realtime')
+  .channel('regia-admin-sync')
   .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'regia_ledwall', filter: 'id=eq.1' }, (payload) => {
     if (payload.new && payload.new.modalita) {
-      aggiornaUI(payload.new.modalita);
+      aggiornaUiStato(payload.new.modalita);
     }
-  })
-  .on('postgres_changes', { event: '*', schema: 'public', table: 'foto_approvate' }, () => {
-    caricaFotoRegia();
   })
   .subscribe();
 
-sincronizzaStato();
-caricaFotoRegia();
-setInterval(caricaFotoRegia, 4000);
+sincronizzaStatoIniziale();
+setInterval(sincronizzaStatoIniziale, 2000);
 </script>
 </body>
 </html>
