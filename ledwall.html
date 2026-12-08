@@ -11,6 +11,7 @@
 <link rel="preload" href="Logo immacolata tondo 2.png" as="image">
 <link rel="preload" href="locandina-izzo.jpg" as="image">
 <link rel="preload" href="locandina-ddm.jpg?v=2" as="image">
+<link rel="preload" href="locandina-dirtygun.jpg" as="image">
 <link rel="preload" href="locandina-regione.jpg?v=2" as="image">
 <link rel="preload" href="locandina-babbo-natale.jpg" as="image">
 <link rel="preload" href="https://api.qrserver.com/v1/create-qr-code/?size=1000x1000&margin=4&data=https%3A%2F%2Fwww.instagram.com%2Fvillaggiodibabbonatale.capua%3Fknvt%3DMWlodzBya3dzdDh1dw%3D%3D" as="image">
@@ -151,7 +152,7 @@ video::-webkit-media-controls {
   transform: translateZ(0) scale(1.03);
 }
 
-/* AREA VIDEO CENTRALE: QUADRATO PERFETTO 1:1 */
+/* AREA VIDEO CENTRALE: QUADRATO PERFETTO 1:1 (2x2 MODULI) */
 #center-video-area {
   position: relative;
   height: 100%;
@@ -363,7 +364,7 @@ video::-webkit-media-controls {
     </div>
   </aside>
 
-  <!-- AREA VIDEO CENTRALE -->
+  <!-- AREA VIDEO CENTRALE (QUADRATO 2x2) -->
   <main id="center-video-area">
 
     <div id="countdown-flash" class="pointer-events-none gpu-layer absolute inset-0 z-[58] opacity-0" style="background: radial-gradient(circle, #ffffff 0%, #FFF2A6 55%, #FFD700 100%); transition: opacity 0.14s ease-out;"></div>
@@ -490,6 +491,19 @@ video::-webkit-media-controls {
     <!-- MODALITÀ 5: LOCANDINA DDM -->
     <div id="show-ddm" class="opacity-0 pointer-events-none gpu-layer absolute inset-0 z-0 flex items-center justify-center overflow-hidden bg-black">
       <img id="img-locandina-ddm" src="locandina-ddm.jpg?v=2" alt="Live Show DJ Set DDM" decoding="async" class="w-full h-full object-contain block gpu-layer">
+    </div>
+
+    <!-- MODALITÀ 5C: LOCANDINA DIRTYGUN (COPRE TUTTA LA PARTE CENTRALE 2x2 CON SPONSOR LATERALI) -->
+    <div id="show-dirtygun" class="opacity-0 pointer-events-none gpu-layer absolute inset-0 z-0 flex items-center justify-center overflow-hidden bg-black">
+      <img id="img-locandina-dirtygun" src="locandina-dirtygun.jpg" alt="Dirtygun Live Show" decoding="async" class="w-full h-full object-cover block gpu-layer">
+    </div>
+
+    <!-- MODALITÀ 5D: VIDEO SMASH (CON SPONSOR LATERALI E AUDIO ATTIVO) -->
+    <div id="show-smash" class="opacity-0 pointer-events-none absolute inset-0 z-0 bg-black flex items-center justify-center overflow-hidden">
+      <canvas id="smash-video-ambient" width="24" height="24" class="absolute inset-0 w-full h-full object-cover scale-125 blur-2xl brightness-75 saturate-150 opacity-95 pointer-events-none"></canvas>
+      <div class="relative z-10 w-full aspect-video border-y-[3px] border-festive-yellow/90 shadow-[0_0_45px_rgba(0,0,0,0.9)] bg-black overflow-hidden">
+        <video id="smash-video-player" src="video-ledwall.mp4" class="w-full h-full object-contain block" playsinline webkit-playsinline loop preload="auto"></video>
+      </div>
     </div>
 
     <!-- MODALITÀ 6: VIDEO SPOILER VILLAGGIO DI BABBO NATALE -->
@@ -624,6 +638,7 @@ function predecodificaLocandine() {
     'img-locandina-izzo',
     'img-locandina-ferrone',
     'img-locandina-ddm',
+    'img-locandina-dirtygun',
     'img-locandina-regione',
     'img-babbo-locandina',
     'img-babbo-qr',
@@ -822,15 +837,17 @@ bccVideoIds.forEach(id => {
     };
 });
 
-const babboInit = document.getElementById('babbo-spoiler-player');
-if (babboInit) {
-    babboInit.defaultMuted = false;
-    babboInit.muted = false;
-    babboInit.volume = 1.0;
-    babboInit.setAttribute('playsinline', '');
-    babboInit.setAttribute('webkit-playsinline', '');
-    babboInit.load();
-}
+// Pre-inizializzazione video con audio (Babbo Natale + Smash)
+['babbo-spoiler-player', 'smash-video-player'].forEach(id => {
+    const v = document.getElementById(id);
+    if (!v) return;
+    v.defaultMuted = false;
+    v.muted = false;
+    v.volume = 1.0;
+    v.setAttribute('playsinline', '');
+    v.setAttribute('webkit-playsinline', '');
+    v.load();
+});
 
 function avviaSfondoAmbientale(videoEl, canvasId = 'bcc-ambient-canvas') {
     activeAmbientVideo = videoEl;
@@ -864,7 +881,7 @@ function fermaSfondoAmbientale() {
 function eseguiPlayImmediato(player) {
     if (!player || player.dataset.attivo !== '1') return;
 
-    const vuoleAudio = (player.id === 'babbo-spoiler-player');
+    const vuoleAudio = (player.id === 'babbo-spoiler-player' || player.id === 'smash-video-player');
 
     if (vuoleAudio) {
         player.defaultMuted = false;
@@ -1245,13 +1262,17 @@ function applicaModalita(mod) {
     const showIzzo = document.getElementById('show-izzo');
     const showFerrone = document.getElementById('show-ferrone');
     const showDdm = document.getElementById('show-ddm');
+    const showDirtygun = document.getElementById('show-dirtygun');
+    const showSmash = document.getElementById('show-smash');
     const showRegione = document.getElementById('show-regione');
     const showBabboVideo = document.getElementById('show-babbo-video');
     const showBabboQr = document.getElementById('show-babbo-qr');
     const showBabboLocandina = document.getElementById('show-babbo-locandina');
     const showBccVideo = document.getElementById('show-bcc-video');
     const showCountdown = document.getElementById('show-countdown');
+
     const videoPlayer = document.getElementById('babbo-spoiler-player');
+    const smashPlayer = document.getElementById('smash-video-player');
     const bccPlayers = [
         document.getElementById('bcc-player-1'),
         document.getElementById('bcc-player-2'),
@@ -1269,6 +1290,12 @@ function applicaModalita(mod) {
         videoPlayer.dataset.attivo = '0';
         videoPlayer.muted = true;
         if (!videoPlayer.paused) videoPlayer.pause();
+    }
+
+    if (smashPlayer && mod !== 'smash') {
+        smashPlayer.dataset.attivo = '0';
+        smashPlayer.muted = true;
+        if (!smashPlayer.paused) smashPlayer.pause();
     }
 
     const isBccMode = (mod === 'bcc_video_1' || mod === 'bcc_video_2' || mod === 'bcc_video_3' || mod === 'bcc_video');
@@ -1291,7 +1318,7 @@ function applicaModalita(mod) {
         }
     });
 
-    // Nasconde o ripristina le barre sponsor laterali (nascoste solo in modalità 'regione')
+    // Nasconde le barre sponsor laterali SOLO per la locandina Regione
     const nascondiSponsor = (mod === 'regione');
     if (sidebarSx) sidebarSx.classList.toggle('hidden', nascondiSponsor);
     if (sidebarDx) sidebarDx.classList.toggle('hidden', nascondiSponsor);
@@ -1305,6 +1332,8 @@ function applicaModalita(mod) {
     impostaLivelloGpu(showIzzo, false);
     impostaLivelloGpu(showFerrone, false);
     impostaLivelloGpu(showDdm, false);
+    impostaLivelloGpu(showDirtygun, false);
+    impostaLivelloGpu(showSmash, false);
     impostaLivelloGpu(showRegione, false);
     impostaLivelloGpu(showBabboVideo, false);
     impostaLivelloGpu(showBabboQr, false);
@@ -1328,6 +1357,12 @@ function applicaModalita(mod) {
         impostaLivelloGpu(showFerrone, true);
     } else if (mod === 'ddm') {
         impostaLivelloGpu(showDdm, true);
+    } else if (mod === 'dirtygun') {
+        impostaLivelloGpu(showDirtygun, true);
+    } else if (mod === 'smash') {
+        impostaLivelloGpu(showSmash, true);
+        avviaSfondoAmbientale(smashPlayer, 'smash-video-ambient');
+        avviaVideo(smashPlayer);
     } else if (mod === 'regione') {
         impostaLivelloGpu(showRegione, true);
     } else if (mod === 'countdown_izzo' || mod === 'countdown_ddm' || mod === 'countdown_pino') {
